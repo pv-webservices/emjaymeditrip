@@ -47,6 +47,16 @@ Once the client confirms the existing approved destination and authorizes the co
 
 Selects use the themed customizable `<select>` (`appearance: base-select`) where supported and fall back to a styled native control elsewhere.
 
+## Hero video
+
+The homepage hero is a muted, looping video. The client's source is kept in `media-source/hero-source.mp4`, outside `public/`, so it is never deployed. `npm run video` (scripts/video/encode.mjs, which needs ffmpeg with libsvtav1 and libx264) encodes it without audio:
+
+- `public/video/hero-desktop.{av1.mp4,mp4}` holds the full 16:9 frame at 1280×720 (about 450 KB as AV1, about 610 KB as H.264).
+- `public/video/hero-mobile.{av1.mp4,mp4}` holds an 872×720 crop framed on the people, for phones up to 700px wide (about 400 KB as AV1).
+- `public/images/hero-poster-*.webp` are first-frame posters. The poster is the largest contentful paint. The script loads the video after the `load` event and fades it in once it plays.
+
+Phones and visitors with Data Saver or reduced-motion settings keep the poster instead of the video. The video pauses off-screen, and a visible button pauses and resumes it.
+
 ## Image generation (server-side only)
 
 `npm run images` runs `scripts/images/generate.mjs` in Node. It reads `OPENAI_API_KEY` from the environment or a local `.env`. The key is never sent to the browser and never bundled.

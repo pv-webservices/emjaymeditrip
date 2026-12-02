@@ -106,3 +106,59 @@ if (map && mapButton) {
     frame.focus();
   });
 }
+
+/* ---------- Hero background video ----------
+   Poster image paints first (LCP); the right-sized video loads after the page, then fades in once playing.
+   Skipped for reduced motion and Data Saver; paused while off-screen; user can pause/resume. */
+const heroVideo = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+const heroToggle = document.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+type NetworkInfo = { saveData?: boolean };
+const saveData = (navigator as Navigator & { connection?: NetworkInfo }).connection?.saveData === true;
+
+if (heroVideo && !reduced.matches && !saveData) {
+  const phone = matchMedia('(max-width: 700px)');
+  let userPaused = false;
+  let inView = true;
+  let loadedFor: boolean | null = null;
+
+  const loadSources = (): void => {
+    if (loadedFor === phone.matches) return;
+    loadedFor = phone.matches;
+    const base = '/video/' + (phone.matches ? 'hero-mobile' : 'hero-desktop');
+    const sources = [
+      [base + '.av1.mp4', 'video/mp4; codecs="av01.0.05M.08"'],
+      [base + '.mp4', 'video/mp4; codecs="avc1.64001F"'],
+    ].map(([src, type]) => Object.assign(document.createElement('source'), { src, type }));
+    heroVideo.classList.remove('is-playing');
+    heroVideo.replaceChildren(...sources);
+    heroVideo.muted = true;
+    heroVideo.load();
+    play();
+  };
+  const play = (): void => {
+    if (userPaused || !inView) return;
+    heroVideo.play().catch(() => { /* autoplay blocked: poster stays visible */ });
+  };
+  heroVideo.addEventListener('playing', () => {
+    heroVideo.classList.add('is-playing');
+    if (heroToggle) heroToggle.hidden = false;
+  });
+  heroToggle?.addEventListener('click', () => {
+    // Toggle the user's intent (not heroVideo.paused, which is also true while auto-paused off-screen).
+    userPaused = !userPaused;
+    heroToggle.setAttribute('aria-pressed', String(userPaused));
+    heroToggle.querySelector('.sr-only')!.textContent = userPaused ? 'Play background video' : 'Pause background video';
+    if (userPaused) heroVideo.pause(); else play();
+  });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    if (inView) play(); else heroVideo.pause();
+  }).observe(heroVideo);
+  phone.addEventListener('change', loadSources);
+
+  const start = (): void => {
+    if ('requestIdleCallback' in window) requestIdleCallback(loadSources, { timeout: 1500 });
+    else setTimeout(loadSources, 300);
+  };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+}

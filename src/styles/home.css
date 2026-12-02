@@ -2,18 +2,34 @@
    Homepage
    ========================================================================== */
 
-/* ---------- Hero: full-bleed photo, crisp on every screen (no blur) ---------- */
-.hero { position: relative; isolation: isolate; background: var(--deep); color: var(--white); }
-.hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 6%; animation: hero-zoom 1.6s var(--ease) both; }
-.hero-shade {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+/* ---------- Hero: looping video.
+   Desktop (>=1024px) = the original full-bleed design with the video as the background.
+   Tablet/mobile (<=1023px) = full-width video banner on top (people-framed crop on phones), copy below. ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; background: var(--deep); color: var(--white); }
+.hero-media { position: absolute; inset: 0; z-index: -2; overflow: hidden; background: var(--deep); }
+.hero-media::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
     linear-gradient(90deg, rgb(8 31 44 / .92) 0%, rgb(8 31 44 / .78) 30%, rgb(8 31 44 / .25) 58%, rgb(8 31 44 / 0) 75%),
     linear-gradient(0deg, rgb(8 31 44 / .55) 0%, rgb(8 31 44 / 0) 30%);
 }
-.hero-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: clamp(600px, calc(100svh - 118px), 860px); padding-block: clamp(4rem, 8vw, 6rem) clamp(7rem, 10vw, 8.5rem); }
-.hero-copy { max-width: 40rem; }
+.hero-media picture { display: contents; }
+.hero-poster, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 6%; }
+.hero-poster { animation: hero-zoom 1.6s var(--ease) both; }
+.hero-video { opacity: 0; transition: opacity .7s var(--ease); }
+.hero-video.is-playing { opacity: 1; }
+.hero-video-toggle {
+  position: absolute; z-index: 2; right: var(--gutter); top: 1.25rem; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 1px solid rgb(255 255 255 / .35); border-radius: 50%; background: rgb(8 31 44 / .55); color: var(--white);
+  transition: background .3s, transform .3s var(--ease);
+}
+@supports (backdrop-filter: blur(1px)) { .hero-video-toggle { backdrop-filter: blur(8px); } }
+.hero-video-toggle:hover { background: rgb(8 31 44 / .8); transform: scale(1.06); }
+.hero-video-toggle .icon-play, .hero-video-toggle[aria-pressed='true'] .icon-pause { display: none; }
+.hero-video-toggle[aria-pressed='true'] .icon-play { display: block; }
+.hero-stage { display: contents; }
+.hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: clamp(600px, calc(100svh - 118px), 860px); padding-block: clamp(4rem, 8vw, 6rem) clamp(7rem, 10vw, 8.5rem); }
+.hero-copy { position: relative; z-index: 1; max-width: 40rem; }
 .hero-copy > * { animation: rise .8s var(--ease) both; }
 .hero-copy > :nth-child(2) { animation-delay: .08s; }
 .hero-copy > :nth-child(3) { animation-delay: .16s; }
@@ -33,7 +49,7 @@
 .hero-call a { color: var(--white); font-weight: 700; text-decoration-color: rgb(255 255 255 / .4); }
 .hero-call a:hover { color: var(--green-soft); }
 .hero-card {
-  align-self: flex-end; width: min(19rem, 100%); flex: none; padding: 1.2rem 1.35rem 1.3rem;
+  position: relative; z-index: 1; align-self: flex-end; width: min(19rem, 100%); flex: none; padding: 1.2rem 1.35rem 1.3rem;
   border-radius: 22px; background: rgb(255 255 255 / .96); color: var(--ink); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .6);
   rotate: -2deg; animation: rise .9s .45s var(--ease) both;
 }
@@ -56,17 +72,21 @@
 .trust-strip strong { display: block; color: var(--ink); font-size: 1.02rem; line-height: 1.35; }
 .trust-strip span:not(.icon-chip) { display: block; color: var(--muted); font-size: .92rem; line-height: 1.45; }
 
-/* Tablet & mobile hero: image block on top (sharp, unblurred) + copy on navy below */
-@media (max-width: 900px) {
-  .hero { --img-h: min(calc(100vw * 3.3 / 4), 62svh); --pull: 1.6rem; display: flex; flex-direction: column; }
-  .hero-media { position: relative; inset: auto; z-index: 0; height: var(--img-h); width: 100%; }
-  .hero-media img { object-position: 72% 6%; }
-  .hero-shade { inset: 0 0 auto 0; height: var(--img-h); background: linear-gradient(0deg, var(--deep) 0%, rgb(8 31 44 / 0) 22%); }
-  .hero-inner { flex-direction: column; align-items: stretch; min-height: 0; margin-top: calc(-1 * var(--pull)); padding-block: 0 6.5rem; gap: 1.5rem; }
+/* Tablet & mobile: full-width video banner on top, copy on navy below, card in the copy flow (never over the video) */
+@media (max-width: 1023px) {
+  .hero { background: radial-gradient(55% 75% at 88% 18%, rgb(8 126 187 / .3), transparent 62%), radial-gradient(45% 60% at 0% 100%, rgb(128 197 45 / .14), transparent 60%), var(--deep); }
+  .hero-inner { position: relative; flex-direction: column; justify-content: flex-start; align-items: stretch; min-height: 0; gap: 1.5rem; padding-block: 0 6.5rem; }
+  .hero-media {
+    position: relative; inset: auto; z-index: 0; order: -1; aspect-ratio: 16 / 9;
+    margin-inline: calc(-1 * var(--gutter)); margin-bottom: -3.1rem; max-height: 64svh;
+  }
+  .hero-media::after { inset: auto 0 0; height: 26%; background: linear-gradient(0deg, var(--deep), rgb(8 31 44 / 0)); }
+  .hero-poster, .hero-video { object-position: 50% 0%; }
+  .hero-poster { animation: none; }
+  .hero-video-toggle { right: 1rem; top: 1rem; width: 40px; height: 40px; }
   .hero-kicker { margin-bottom: 1.1rem; font-size: .85rem; background: var(--deep); border-color: rgb(255 255 255 / .18); }
-  /* Card sits in the copy flow on small screens so it never covers the banner photo. */
   .hero-card {
-    position: static; align-self: stretch; width: 100%; rotate: 0deg;
+    order: 1; position: static; align-self: stretch; width: 100%; rotate: 0deg;
     display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .15rem 1rem;
     padding: 1rem 1.1rem; border-radius: 18px; box-shadow: none;
     background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .12); color: #c7d6dd;
@@ -76,9 +96,16 @@
   .hero-card-route svg:last-child { color: var(--coral); }
   .hero-card-title { font-size: 1.1rem; color: var(--white); }
   .hero-card p:not(.hero-card-title) { margin-top: 0; font-size: .9rem; color: #b5c7d0; }
+  .hero-copy { max-width: 40rem; }
+}
+@media (max-width: 900px) {
   .trust-strip { grid-template-columns: 1fr 1fr; }
   .trust-strip li:nth-child(3) { border-left: 0; }
   .trust-strip li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+/* Phones: the pre-cropped (872x720) mobile video fills the banner exactly */
+@media (max-width: 700px) {
+  .hero-media { aspect-ratio: 872 / 720; }
 }
 @media (max-width: 560px) {
   .hero h1 { font-size: clamp(2.3rem, 10.4vw, 2.9rem); }

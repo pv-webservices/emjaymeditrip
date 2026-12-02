@@ -24,10 +24,6 @@ const criteria = [
 <Site path="/" footerCta={false}>
   <!-- HERO -->
   <section class="hero" aria-labelledby="home-title">
-    <div class="hero-media">
-      <Photo name="hero-welcome" alt="A patient-care coordinator welcoming an international couple with luggage in a bright hospital lounge in India" priority sizes="100vw" />
-    </div>
-    <div class="hero-shade" aria-hidden="true"></div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="hero-kicker"><Icon name="globe" size={16} /> Medical travel coordination in India</p>
@@ -39,11 +35,23 @@ const criteria = [
         </div>
         <p class="hero-call">Prefer to talk? Call <a class="tnum" href={business.tel}>{business.phone}</a></p>
       </div>
-      <aside class="hero-card" aria-label="From travel to treatment">
-        <div class="hero-card-route" aria-hidden="true"><Icon name="plane" size={20} /><span></span><Icon name="hospital" size={20} /></div>
-        <p class="hero-card-title">From travel to treatment</p>
-        <p>Complete medical travel support under one roof.</p>
-      </aside>
+      <div class="hero-stage">
+        <div class="hero-media" data-hero-media>
+          <picture>
+            <source media="(max-width: 700px)" type="image/webp" srcset="/images/hero-poster-mobile-480.webp 480w, /images/hero-poster-mobile-872.webp 872w" sizes="100vw" width="872" height="720" />
+            <img class="hero-poster" src="/images/hero-poster-desktop-1280.webp" srcset="/images/hero-poster-desktop-640.webp 640w, /images/hero-poster-desktop-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="An Indian doctor and care coordinator discussing scan results with an international couple in a bright hospital consultation room" fetchpriority="high" decoding="sync" />
+          </picture>
+          <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video></video>
+          <button class="hero-video-toggle" type="button" aria-pressed="false" hidden data-hero-toggle>
+            <Icon name="pause" size={18} class="icon-pause" /><Icon name="play-solid" size={18} class="icon-play" /><span class="sr-only">Pause background video</span>
+          </button>
+        </div>
+        <aside class="hero-card" aria-label="From travel to treatment">
+          <div class="hero-card-route" aria-hidden="true"><Icon name="plane" size={20} /><span></span><Icon name="hospital" size={20} /></div>
+          <p class="hero-card-title">From travel to treatment</p>
+          <p>Complete medical travel support under one roof.</p>
+        </aside>
+      </div>
     </div>
   </section>
 
