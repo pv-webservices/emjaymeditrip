@@ -13,7 +13,6 @@ export const socialProfiles = [
   { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/people/Emjaymeditrip/61596394092790/' },
   { icon: 'x', label: 'X', href: 'https://x.com/emjaymeditnthe' },
   { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@emjaymeditrip' },
-  { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/emjaymeditrip/' },
 ];
 
 export const pageInfo = {

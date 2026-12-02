@@ -1,0 +1,45 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/index", "destination": "/", "statusCode": 301 },
+    { "source": "/services", "destination": "/patient-services", "statusCode": 301 },
+    { "source": "/partnerhospitals", "destination": "/hospital-network", "statusCode": 301 },
+    { "source": "/pp", "destination": "/privacy-policy", "statusCode": 301 },
+    { "source": "/tc", "destination": "/terms-and-conditions", "statusCode": 301 },
+    { "source": "/orthopedics", "destination": "/treatments/orthopedics", "statusCode": 301 },
+    { "source": "/cardiology", "destination": "/treatments/cardiology", "statusCode": 301 },
+    { "source": "/oncology", "destination": "/treatments/oncology", "statusCode": 301 },
+    { "source": "/nephrology", "destination": "/treatments/nephrology", "statusCode": 301 },
+    { "source": "/hepatology", "destination": "/treatments/liver-transplant", "statusCode": 301 },
+    { "source": "/dental", "destination": "/treatments/dental-care", "statusCode": 301 },
+    { "source": "/ent", "destination": "/treatments/ent", "statusCode": 301 },
+    { "source": "/plasticsurgery", "destination": "/treatments/plastic-surgery", "statusCode": 301 },
+    { "source": "/gastroenterology", "destination": "/treatments/gastroenterology", "statusCode": 301 }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'" }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
+  ]
+}
