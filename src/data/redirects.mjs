@@ -1,0 +1,16 @@
+export const redirects = {
+  '/index': '/',
+  '/services': '/patient-services',
+  '/partnerhospitals': '/hospital-network',
+  '/pp': '/privacy-policy',
+  '/tc': '/terms-and-conditions',
+  '/orthopedics': '/treatments/orthopedics',
+  '/cardiology': '/treatments/cardiology',
+  '/oncology': '/treatments/oncology',
+  '/nephrology': '/treatments/nephrology',
+  '/hepatology': '/treatments/liver-transplant',
+  '/dental': '/treatments/dental-care',
+  '/ent': '/treatments/ent',
+  '/plasticsurgery': '/treatments/plastic-surgery',
+  '/gastroenterology': '/treatments/gastroenterology',
+};

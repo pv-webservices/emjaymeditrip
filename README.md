@@ -1,0 +1,68 @@
+# Emjay Meditrip
+
+Static Astro business website for an India-based medical tourism consultancy. The 2026 redesign keeps the original logo, colours, routes and content, with a full-bleed photographic hero, a specialties bento grid, a four-step journey, a services section, a hospital section and an enquiry band. Type is Literata (editorial serif) with Atkinson Hyperlegible Next (body), chosen so numerals such as 1 are never confused with I or l. Both fonts are self-hosted. Interactions use CSS plus one small script: a sticky header, a right-side mobile drawer (native `<dialog>`), the desktop mega menu, below-the-fold reveals and lazy maps. All motion respects `prefers-reduced-motion`.
+
+## Run locally
+
+Requires Node.js 22.23.4 or newer. Run these commands to install dependencies and preview the build.
+
+```sh
+npm ci
+npm run check
+npm run build
+npm run preview
+```
+
+Use `npm run dev` during development. The production build writes to `dist/`.
+
+## Page list
+
+| Area | Routes |
+| --- | --- |
+| Main pages | `/`, `/about`, `/howwework`, `/hospital-network`, `/patient-services`, `/faq`, `/contact`, `/free-medical-opinion` |
+| Treatment directory | `/treatments` |
+| Specialties | `/treatments/orthopedics`, `/treatments/cardiology`, `/treatments/oncology`, `/treatments/nephrology`, `/treatments/liver-transplant`, `/treatments/dental-care`, `/treatments/ent`, `/treatments/plastic-surgery`, `/treatments/gastroenterology` |
+| Legal | `/privacy-policy`, `/terms-and-conditions`, `/disclaimer` |
+| Other | Custom 404, `/sitemap.xml`, `/robots.txt` |
+
+## Enquiry integration
+
+The existing website’s public contact form posts to its own contact page. Its storage or delivery destination and successful delivery could not be confirmed from public evidence. The existing form and any connected services were left untouched. The new site builds with sending disabled and offers a direct phone link. Phone, email and WhatsApp links are independent of the form. The contact map loads only when requested.
+
+Once the client confirms the existing approved destination and authorizes the connection, the hosting environment can expose a same-origin `POST /api/enquiry` adapter. The form posts JSON with `name`, `email`, `phone`, `country` (ISO country code), `specialty` (listed slug or `unsure`), `message`, `consent` (`yes`) and an empty `_website` honeypot. Return `{ "received": true }` with a successful JSON response only after confirmed acceptance. The adapter should validate the field allowlist and lengths, consent, format and origin, enforce server-side spam and rate controls, and avoid logging contact or treatment details. Confirm delivery with authorized test data before setting `PUBLIC_ENABLE_ENQUIRY=true`. Client-side form controls are implemented and can be exercised against a local mock.
+
+## Release checks
+
+- Confirm the scope and evidence for the reported experience, ISO 9001:2015 certification, MSME registration, and applicable NABH/JCI accreditation at individual hospital campuses. Approve current hospital relationships and permission to use any partner names, marks and photographs. The site currently uses confirmed service and location facts.
+- Review privacy, terms and medical disclaimer text against actual data handling, provider sharing, retention and contact practices. Set `PUBLIC_LEGAL_APPROVED=true` after client approval and edits. The default review build emits page-level `noindex` and omits the sitemap directive from robots.txt. Set `PUBLIC_SITE_INDEXABLE=true` for the approved release.
+- Serve `dist/` with HTTPS, extensionless URLs and a 404 response using `404.html`. The site uses the current site’s `https://www.emjaymeditrip.com` canonical host. Confirm the preferred host and HTTPS redirect at deployment.
+- Configure HTTP 301s from `dist/_redirects` where the host supports that format, or port the rules from `src/data/redirects.mjs`. Current main pages keep their paths. Legacy treatment, service, partner-hospital and policy URLs with direct equivalents have explicit rules. Review other legacy URLs before cutover, including gallery, blog, partner intake, refund policy, and legacy specialties that have no equivalent in the approved brief. The static redirect HTML for migrated pages is a fallback where the host has yet to apply HTTP redirects.
+- Apply the security and cache headers in `dist/_headers` using the active host’s syntax. Verify the host’s redirects, headers, 404, robots, sitemap and the approved integration on the deployed domain.
+
+## Enquiry form modes
+
+- **Default (`PUBLIC_ENABLE_ENQUIRY` unset or false):** the form validates the input, then opens WhatsApp with the enquiry pre-filled for the visitor to send. No server is needed.
+- **`PUBLIC_ENABLE_ENQUIRY=true`:** the form posts JSON to `POST /api/enquiry`, using the contract described below.
+
+Selects use the themed customizable `<select>` (`appearance: base-select`) where supported and fall back to a styled native control elsewhere.
+
+## Image generation (server-side only)
+
+`npm run images` runs `scripts/images/generate.mjs` in Node. It reads `OPENAI_API_KEY` from the environment or a local `.env`. The key is never sent to the browser and never bundled.
+
+- `scripts/images/config.mjs` holds the model names (`gpt-image-2.5-flare` default, `gpt-image-2.5-sunburst` premium), quality tiers, sizes and the automatic routing function. Each setting can be overridden with the `IMAGE_*` environment variables listed in `.env.example`.
+- `scripts/images/manifest.mjs` lists each generated image with its purpose, placement, orientation and prompt. There are four: `hero-welcome` (Sunburst, high), `coordinator` (Flare, high), `stay` (Sunburst, medium) and `review` (Flare, high).
+- Raw PNGs go to `.image-cache/`, which is gitignored. Optimized WebP renditions go to `public/images/<name>-<width>.webp`.
+- Useful flags: `--only=name`, `--force`, `--optimize-only`, and `--escalate=name`, which re-runs a task on the premium model.
+
+## Imagery
+
+The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller brand mark and favicon are derived from that file. Photography in `public/images/` was generated for the site, including the generic hospital exterior. The redesign adds the four images listed above and reuses all existing specialty and support photos. The four footer profiles match the supplied social links and current company website. A company-specific LinkedIn profile URL is pending.
+
+## Local verification
+
+- `astro check` reported 0 errors, 0 warnings and 0 hints, and the production build completed.
+- A link and asset check across all 35 generated HTML files found 0 broken internal links, images, srcset entries or anchors.
+- In Chromium, none of the 22 routes (21 content pages and the 404) overflowed horizontally at 320, 390, 768 or 1024px.
+- The mobile drawer (open, Treatments accordion, close, scroll position), the desktop mega menu, the themed select, and the WhatsApp form hand-off were checked in a browser.
+- Axe and Lighthouse have not been re-run since the redesign. The figures from the previous design no longer apply.

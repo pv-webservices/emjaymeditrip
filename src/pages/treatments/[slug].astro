@@ -1,0 +1,59 @@
+---
+import Site from '../../layouts/Site.astro';
+import InnerHero from '../../components/InnerHero.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import TreatmentCard from '../../components/TreatmentCard.astro';
+import Faq from '../../components/Faq.astro';
+import OpinionBand from '../../components/OpinionBand.astro';
+import { enquiry } from '../../data/site';
+import { treatments, treatmentPath, type Treatment } from '../../data/treatments';
+
+export function getStaticPaths() {
+  return treatments.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props as { item: Treatment };
+const href = enquiry + '?specialty=' + item.slug + '#enquiry';
+const related = item.related.map((slug) => treatments.find((treatment) => treatment.slug === slug)!);
+---
+<Site path={treatmentPath(item.slug)} title={item.name + ' Consultations in India'} description={item.description}
+  label={item.name} parent={['/treatments', 'Treatments']} service={item.name + ' consultation coordination'} footerCta={false}>
+  <InnerHero label="Medical specialties" title={item.name + ' in India'} description={item.description} photo={item.slug} alt={item.alt} cta href={href} />
+
+  <section class="section">
+    <div class="wrap detail-intro">
+      <div data-reveal><p class="eyebrow">Overview</p><h2>Planning your <em>consultation</em></h2><p class="lead">{item.overview}</p></div>
+      <aside class="panel-note" data-reveal><Icon name={item.icon} size={34} /><h2>Before you travel</h2><p>{item.prepare}</p></aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">{item.name}</p><h2>Consultations we can <em>help coordinate</em></h2></div><Button href={href} variant="outline">Request an opinion</Button></div>
+      <ul class="feature-grid procedure-grid">
+        {item.procedures.map(([title, text], i) => <li class={'card card--hover feature-card delay-' + i} data-reveal><span class="procedure-num tnum" aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap detail-intro">
+      <div data-reveal>
+        <p class="eyebrow">International patient support</p><h2>From first opinion <em>to hospital visit</em></h2>
+        <p class="lead">We help you request a {item.name.toLowerCase()} opinion and discuss suitable hospitals, preliminary estimates and appointment timing.</p>
+        <p>Once you have a plan, ask us about travel and accommodation arrangements.</p>
+        <Button href="/howwework" variant="text">How we work</Button>
+      </div>
+      <div data-reveal>
+        <h2 class="h-small">Before you enquire</h2>
+        <Faq items={[{ question: item.question, answer: item.answer }]} open />
+        <p class="small-note">Your specialist determines diagnosis, recommendations and medical eligibility. <a href="/disclaimer">Read the medical disclaimer.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight section--paper related-section">
+    <div class="wrap"><h2 class="h-small">Related specialties</h2><div class="specialty-grid">{related.map((treatment) => <TreatmentCard item={treatment} compact />)}</div></div>
+  </section>
+  <OpinionBand href={href} />
+</Site>

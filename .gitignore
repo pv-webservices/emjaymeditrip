@@ -1,0 +1,8 @@
+node_modules/
+.astro/
+dist/
+.playwright-cli/
+.image-cache/
+.env
+.env.*
+!.env.example

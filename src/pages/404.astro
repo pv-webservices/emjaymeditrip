@@ -1,0 +1,9 @@
+---
+import Site from '../layouts/Site.astro';
+import Button from '../components/Button.astro';
+---
+<Site path="/404" label="Page not found" title="Page not found" description="Find your way back to Emjay Meditrip’s website." noindex>
+  <section class="section not-found">
+    <div class="wrap"><p class="eyebrow">404</p><h1>Page not found</h1><p>The address may have changed. Start again from the homepage or browse our medical specialties.</p><div class="hero-actions"><Button href="/" icon="arrow-left">Back to Home</Button><Button href="/treatments" variant="outline">Explore Treatments</Button></div></div>
+  </section>
+</Site>

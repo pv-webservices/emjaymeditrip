@@ -1,0 +1,95 @@
+---
+import { business, enquiry, navigation, pageInfo } from '../data/site';
+import { treatments, treatmentPath } from '../data/treatments';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+interface Props { path: string }
+const { path } = Astro.props;
+const treatmentActive = path.startsWith('/treatments');
+const desktopNav = navigation.filter((link) => link !== '/');
+const drawerNav = [...navigation.slice(0, 5), '/patient-services', '/faq', '/contact'] as const;
+const current = (link: string) => (path === link ? 'page' as const : undefined);
+---
+<a href="#main" class="skip-link">Skip to content</a>
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="topbar-context"><Icon name="globe" size={15} /> Medical travel coordination for international patients</span>
+    <a class="topbar-phone" href={business.tel}><Icon name="phone" size={15} /> <span class="tnum">{business.phone}</span></a>
+    <div class="topbar-contact">
+      <a href={business.tel}><Icon name="phone" size={15} /> <span class="tnum">{business.phone}</span></a>
+      <a href={'mailto:' + business.email}><Icon name="mail" size={15} /> {business.email}</a>
+      <a href={business.whatsapp}><Icon name="whatsapp" size={15} /> WhatsApp</a>
+    </div>
+    <SocialLinks class="social-links--topbar" size={15} label="Social media" />
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap navbar">
+    <a class="brand" href="/" aria-label="Emjay Meditrip home">
+      <img src="/images/brand-mark.webp" alt="" width="168" height="123" />
+      <span class="brand-text"><span class="brand-name">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        {desktopNav.map((link) => link === '/treatments' ? (
+          <li class:list={['nav-item', 'nav-item--menu', { 'is-active': treatmentActive }]} data-menu>
+            <button class="nav-link" type="button" aria-expanded="false" aria-controls="treatments-menu">Treatments <Icon name="chevron" size={16} /></button>
+            <div class="menu-panel" id="treatments-menu">
+              <ul class="menu-grid">
+                {treatments.map((item) => <li><a href={treatmentPath(item.slug)} aria-current={current(treatmentPath(item.slug))}><span class="icon-chip"><Icon name={item.icon} size={20} /></span>{item.name}</a></li>)}
+              </ul>
+              <div class="menu-foot">
+                <p>Not sure which specialty fits? We'll help you find the right one.</p>
+                <a class="text-link" href={link} aria-current={current(link)}>All treatments <Icon name="arrow" size={16} /></a>
+              </div>
+            </div>
+          </li>
+        ) : (
+          <li class="nav-item"><a class="nav-link" href={link} aria-current={current(link)}>{pageInfo[link][0]}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="button button--sm nav-cta" href={enquiry} aria-current={current(enquiry)}><span>Free Medical Opinion</span><Icon name="arrow" size={17} class="icon-end" /></a>
+      <a class="icon-btn nav-call" href={business.tel} aria-label={'Call ' + business.phone}><Icon name="phone" size={21} /></a>
+      <button class="icon-btn icon-btn--solid menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-drawer" aria-expanded="false" data-drawer-open>
+        <Icon name="menu" size={24} /><span class="sr-only">Open menu</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="drawer" id="site-drawer" aria-label="Site menu">
+  <div class="drawer-head">
+    <a class="brand" href="/" aria-label="Emjay Meditrip home">
+      <img src="/images/brand-mark.webp" alt="" width="168" height="123" loading="lazy" />
+      <span class="brand-text"><span class="brand-name">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
+    </a>
+    <button class="icon-btn" type="button" data-drawer-close><Icon name="close" size={22} /><span class="sr-only">Close menu</span></button>
+  </div>
+  <div class="drawer-body">
+    <ul class="drawer-nav">
+      {drawerNav.map((link) => link === '/treatments' ? (
+        <li>
+          <details open={treatmentActive}>
+            <summary>Treatments <Icon name="chevron" size={20} /></summary>
+            <div class="drawer-sub">
+              {treatments.map((item) => <a href={treatmentPath(item.slug)} aria-current={current(treatmentPath(item.slug))}><Icon name={item.icon} size={18} />{item.name}</a>)}
+              <a class="drawer-sub-all" href={link} aria-current={current(link)}>View all treatments <Icon name="arrow" size={18} /></a>
+            </div>
+          </details>
+        </li>
+      ) : (
+        <li><a href={link} aria-current={current(link)}>{pageInfo[link][0]} <Icon name="chevron-right" size={20} /></a></li>
+      ))}
+    </ul>
+  </div>
+  <div class="drawer-foot">
+    <div class="drawer-social"><span>Follow us</span><SocialLinks class="social-links--light" size={17} label="Social media" /></div>
+    <a class="button" href={enquiry}><span>Get Free Medical Opinion</span><Icon name="arrow" size={18} class="icon-end" /></a>
+    <div class="drawer-foot-row">
+      <a class="button button--outline" href={business.tel}><Icon name="phone" size={18} /><span>Call</span></a>
+      <a class="button button--wa" href={business.whatsapp}><Icon name="whatsapp" size={19} /><span>WhatsApp</span></a>
+    </div>
+  </div>
+</dialog>

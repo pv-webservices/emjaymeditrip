@@ -1,0 +1,39 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Photo from '../components/Photo.astro';
+import { support } from '../data/site';
+---
+<Site path="/patient-services" service="International patient travel and appointment coordination" footerCta={false}>
+  <InnerHero label="International patient services" title="Care beyond the hospital" description="Get help with the practical details around your consultation, from planning your trip to arranging transport and accommodation in India." photo="stay" alt="Calm serviced-apartment living room with morning light, prepared for a recovering patient" cta />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">What we coordinate</p><h2>Support before and <em>during your visit</em></h2><p class="lead">Tell us about your appointment schedule, mobility needs and any family members travelling with you.</p></div></div>
+      <ul class="feature-grid">{support.map(({ icon, title, text }, i) => <li class={'card card--hover feature-card delay-' + (i % 3)} data-reveal><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap split split--reverse">
+      <div class="media media--portrait" data-reveal><Photo name="coordinator" alt="Patient-care coordinator smiling while speaking with a patient on a call" sizes="(max-width: 900px) 94vw, 44vw" /></div>
+      <div class="split-copy" data-reveal>
+        <p class="eyebrow">Travelling with family</p>
+        <h2>Plan for the people <em>coming with you</em></h2>
+        <p class="lead">Share how many people are travelling and whether anyone needs accessible transport or accommodation.</p>
+        <p>We can discuss local arrangements and help you ask the hospital about companion and visitor policies.</p>
+        <aside class="panel-note">
+          <Icon name="calendar" size={30} />
+          <h3>After treatment</h3>
+          <p>Your treating team will explain discharge and follow-up. Where available, we can coordinate practical arrangements or help schedule a follow-up your hospital has recommended.</p>
+        </aside>
+        <Button href="/contact" variant="text">Talk to our team</Button>
+      </div>
+    </div>
+  </section>
+
+  <OpinionBand />
+</Site>

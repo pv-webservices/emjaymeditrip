@@ -1,0 +1,51 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import Photo from '../components/Photo.astro';
+import { support } from '../data/site';
+---
+<Site path="/about" footerCta={false}>
+  <InnerHero label="About Emjay Meditrip" title="A team in India to help plan your care" description="Based in Chandigarh with a branch in Gurugram, we help international patients request specialist opinions, compare options and arrange a hospital visit." photo="consultation" alt="Indian doctor talking with a patient in a light-filled clinic" cta />
+
+  <section class="section">
+    <div class="wrap detail-intro">
+      <div data-reveal>
+        <p class="eyebrow">Our role</p>
+        <h2>Make the next step <em>clear</em></h2>
+        <p class="lead">Our purpose is to help patients travelling to India reach an appropriate specialist and understand what their visit may involve.</p>
+        <p>A first conversation helps us learn where you’re travelling from, what kind of support you need and which questions are most important to you. We work alongside patients, companions and hospital teams to coordinate practical details. Your healthcare professionals remain responsible for clinical decisions and care.</p>
+      </div>
+      <aside class="panel-note" data-reveal>
+        <Icon name="pin" size={34} />
+        <h2>Where we’re based</h2>
+        <p>Our team is based in Chandigarh and has a branch in Gurugram. You can reach us before you travel to discuss specialist appointments and practical arrangements in India.</p>
+        <Button href="/contact" variant="text">Contact our team</Button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">How we support you</p><h2>Medical travel coordination, <em>step by step</em></h2></div></div>
+      <ul class="feature-grid">{support.map(({ icon, title, text }, i) => <li class={'card card--hover feature-card delay-' + (i % 3)} data-reveal><span class="icon-chip"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="media" data-reveal><Photo name="travel" alt="Two travellers arriving at an airport with luggage" /></div>
+      <div class="split-copy" data-reveal>
+        <p class="eyebrow">Our approach</p>
+        <h2>Plan the visit around <em>your needs</em></h2>
+        <p class="lead">People travel with different schedules, budgets and family needs.</p>
+        <p>We help you ask the hospital about appointment timing and what an estimate covers, then discuss where to stay and how to get there.</p>
+        <Button href="/howwework" variant="text">See how we work</Button>
+      </div>
+    </div>
+  </section>
+
+  <OpinionBand />
+</Site>

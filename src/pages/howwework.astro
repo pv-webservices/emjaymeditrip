@@ -1,0 +1,44 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import Icon from '../components/Icon.astro';
+import Button from '../components/Button.astro';
+import { journey } from '../data/site';
+---
+<Site path="/howwework" footerCta={false}>
+  <InnerHero label="The patient journey" title="How medical travel to India works" description="See how we help you move from a first enquiry to specialist review, hospital planning and practical support during your stay." photo="travel" alt="International travellers arriving at an airport" cta />
+
+  <section class="section">
+    <div class="wrap process-layout">
+      <div class="process-intro">
+        <p class="eyebrow">From enquiry to consultation</p>
+        <h2>Four steps to <em>plan your visit</em></h2>
+        <p class="lead">We’ll help you confirm what each stage involves so you can decide when to move forward.</p>
+        <Button href="/patient-services" variant="text">Explore patient services</Button>
+      </div>
+      <ol class="process-list">{journey.map((step, i) => <li class={'card delay-' + (i % 2)} data-reveal>
+        <span class="process-number tnum" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <div><span class="icon-chip icon-chip--blue"><Icon name={step.icon} size={24} /></span><h3><span class="sr-only">Step {i + 1}: </span>{step.title}</h3><p>{step.detail}</p></div>
+      </li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap detail-intro">
+      <div data-reveal>
+        <p class="eyebrow">Planning before booking</p>
+        <h2>What to ask <em>before you travel</em></h2>
+        <p class="lead">Confirm the dates of your appointments and ask your specialist if you need to arrive early or keep your return date flexible.</p>
+        <p>We can help you find out what accommodation and local travel options are available near the hospital.</p>
+      </div>
+      <aside class="panel-note" data-reveal>
+        <Icon name="clipboard" size={30} />
+        <h2>Understand the estimate</h2>
+        <p>Ask the provider which consultations, procedures, medicines and follow-up are included. Estimates may change if the treating team recommends further tests or a different plan.</p>
+      </aside>
+    </div>
+  </section>
+
+  <OpinionBand />
+</Site>

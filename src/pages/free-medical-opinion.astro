@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+const steps = [
+  ['clipboard', 'Tell us what you need', 'Share your contact information, country, preferred specialty and a short message about the support you’re looking for.'],
+  ['stethoscope', 'Arrange a specialist review', 'We’ll help identify a suitable specialist. If further information is needed, we can discuss a secure way to share it.'],
+  ['calendar', 'Discuss your next step', 'Ask about possible appointment dates, preliminary estimates and travel if you decide to proceed.'],
+];
+---
+<Site path="/free-medical-opinion" service="Preliminary medical opinion coordination" footerCta={false}>
+  <InnerHero label="Start your enquiry" title="Get free medical opinion" description="We’ll help you request a preliminary opinion from an appropriate specialist in India. Share a few basic details so we can discuss the next step." photo="review" alt="Indian specialist reviewing medical scans and taking notes during a remote case review" />
+  <section class="section">
+    <div class="wrap form-page-layout">
+      <div>
+        <p class="eyebrow">What happens next</p>
+        <h2>Three simple steps</h2>
+        <ol class="enquiry-steps">{steps.map(([icon, title, text]) => <li><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+        <div class="media form-aside-media"><Photo name="opinion" alt="Doctor discussing next steps with a patient" sizes="(max-width: 1000px) 94vw, 40vw" /></div>
+        <p class="small-note">A preliminary opinion helps you plan. Any diagnosis, treatment recommendation or eligibility decision rests with the treating specialist. <a href="/disclaimer">Read the medical disclaimer.</a></p>
+      </div>
+      <div class="form-page-panel card" id="enquiry"><h2>Your enquiry details</h2><EnquiryForm /></div>
+    </div>
+  </section>
+</Site>

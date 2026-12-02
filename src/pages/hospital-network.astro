@@ -1,0 +1,43 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+const criteria = [
+  ['stethoscope', 'Specialty and care team', 'We help direct your enquiry based on the kind of consultation you need and ask which team can review it.'],
+  ['shield', 'Facility and accreditation', 'Ask about current accreditation for the specific facility and confirm which services are available at that campus.'],
+  ['pin', 'Location and logistics', 'Consider appointment availability, travel to the hospital, accommodation and support for anyone travelling with you.'],
+];
+---
+<Site path="/hospital-network" service="Hospital appointment and selection coordination" footerCta={false}>
+  <InnerHero label="Our hospital network" title="Find the right hospital for your care" description="Compare multispecialty hospitals in India by the care you need, their location and the practical details of your stay." photo="hospital" alt="Illustrative image of a contemporary hospital building" cta />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Hospital selection</p><h2>What to compare <em>before you choose</em></h2><p class="lead">We help you put the same questions to each facility so that you can consider your options on equal terms.</p></div></div>
+      <ul class="feature-grid">{criteria.map(([icon, title, text], i) => <li class={'card card--hover feature-card delay-' + i} data-reveal><span class="icon-chip"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap split">
+      <div class="media" data-reveal><Photo name="review" alt="Specialist reviewing a patient's scans and notes at a clinic workstation" /></div>
+      <div class="split-copy" data-reveal>
+        <p class="eyebrow">Planning a hospital visit</p>
+        <h2>Confirm the details <em>for your appointment</em></h2>
+        <p class="lead">Ask us for options that fit your specialty and preferred location.</p>
+        <p>We can help you confirm the intended campus, the consultation team, likely appointment timing and any information the hospital needs before seeing you.</p>
+        <aside class="panel-note">
+          <Icon name="hospital" size={30} />
+          <h3>Accreditation applies to the hospital</h3>
+          <p>When relevant, request confirmation of the accreditation body, the named facility and the scope and current validity of the accreditation directly from the hospital.</p>
+        </aside>
+        <Button href="/treatments" variant="text">Explore medical specialties</Button>
+      </div>
+    </div>
+  </section>
+
+  <OpinionBand />
+</Site>

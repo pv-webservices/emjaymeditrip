@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/site';
+import { treatments } from '../data/treatments';
+
+/** api: POST /api/enquiry (requires approved server adapter). whatsapp: pre-filled WhatsApp hand-off (no server needed). */
+const mode = import.meta.env.PUBLIC_ENABLE_ENQUIRY === 'true' ? 'api' : 'whatsapp';
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const codes = 'AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW';
+const consentId = 'consent-' + Math.random().toString(36).slice(2, 8);
+const countries = codes.split(' ').map((code) => [code, regionNames.of(code) ?? code]).sort((a, b) => a[1].localeCompare(b[1], 'en'));
+---
+<form class="enquiry-form" method="post" action="/api/enquiry" data-enquiry={mode} data-whatsapp={business.whatsapp} aria-describedby="enquiry-note">
+  <p class="form-note" id="enquiry-note">
+    {mode === 'whatsapp'
+      ? 'All fields are required. Submitting opens WhatsApp with your enquiry ready to send. Please keep medical records out of this first message.'
+      : 'All fields are required. Keep your message brief — share medical records only through an agreed secure channel.'}
+  </p>
+  <fieldset class="form-fields" disabled>
+    <legend class="sr-only">Your enquiry details</legend>
+    <label>Full name <span aria-hidden="true">*</span><input name="name" autocomplete="name" maxlength="120" placeholder="Your full name" required /></label>
+    <label>Email address <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required /></label>
+    <label>Phone with country code <span aria-hidden="true">*</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="\+(?=(?:\D*\d){7,15}\D*$)[1-9][0-9 \(\)\-]{6,22}" title="Start with + and include your country code." placeholder="+44 7700 900123" required /></label>
+    <label>Your country <span aria-hidden="true">*</span><select name="country" autocomplete="country" required><option value="">Select country</option>{countries.map(([code, name]) => <option value={code}>{name}</option>)}</select></label>
+    <label class="field-wide">Preferred treatment specialty <span aria-hidden="true">*</span><select name="specialty" required><option value="">Select a specialty</option>{treatments.map((item) => <option value={item.slug}>{item.name}</option>)}<option value="unsure">Other / Not sure yet</option></select></label>
+    <label class="field-wide">Message <span aria-hidden="true">*</span><textarea name="message" rows="3" maxlength="800" placeholder="Briefly tell us what support you need" required></textarea></label>
+    <div hidden><label>Website <input name="_website" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="consent field-wide"><input type="checkbox" name="consent" id={consentId} value="yes" required /><label for={consentId}>I agree to be contacted about this enquiry. <a href="/privacy-policy">Privacy Policy</a></label></div>
+    <button class="button form-submit field-wide" type="submit">
+      {mode === 'whatsapp' ? <Icon name="whatsapp" size={20} /> : <Icon name="send" size={19} />}
+      <span>{mode === 'whatsapp' ? 'Send Enquiry via WhatsApp' : 'Submit Enquiry'}</span>
+    </button>
+  </fieldset>
+  <noscript><p class="form-notice">Enable JavaScript to use this form, or call <a href={business.tel}>{business.phone}</a>.</p></noscript>
+  <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<script>
+  import '../scripts/enquiry';
+</script>

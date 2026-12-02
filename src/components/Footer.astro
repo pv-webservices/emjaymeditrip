@@ -1,0 +1,52 @@
+---
+import { business, enquiry, navigation, pageInfo } from '../data/site';
+import { treatments, treatmentPath } from '../data/treatments';
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import SocialLinks from './SocialLinks.astro';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const year = new Date().getFullYear();
+const quick = [...navigation.slice(1, 5), '/patient-services', '/faq', '/contact', '/free-medical-opinion'] as const;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    {cta && <div class="footer-cta">
+      <h2>Planning treatment in India? Start with a free opinion.</h2>
+      <div class="actions">
+        <Button href={enquiry} variant="light">Get Free Medical Opinion</Button>
+        <Button href={business.whatsapp} variant="glass" lead="whatsapp" icon={false}>Chat on WhatsApp</Button>
+      </div>
+    </div>}
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Emjay Meditrip home">
+          <img src="/images/brand-mark.webp" width="168" height="123" alt="" loading="lazy" />
+          <span class="brand-text"><span class="brand-name">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
+        </a>
+        <p>Medical travel coordination for international patients seeking specialist care in India.</p>
+        <SocialLinks class="footer-social" label="Social media" />
+      </div>
+      <div><h2>Explore</h2><ul class="footer-links">{quick.map((link) => <li><a href={link}>{pageInfo[link][0]}</a></li>)}</ul></div>
+      <div><h2>Specialties</h2><ul class="footer-links">{treatments.slice(0, 6).map((item) => <li><a href={treatmentPath(item.slug)}>{item.name}</a></li>)}<li><a href="/treatments">All specialties →</a></li></ul></div>
+      <div class="footer-contact">
+        <h2>Contact us</h2>
+        <address>
+          <a href={business.tel}><Icon name="phone" size={18} /> <span class="tnum">{business.phone}</span></a>
+          <a href={business.whatsapp}><Icon name="whatsapp" size={18} /> <span>WhatsApp us</span></a>
+          <a href={'mailto:' + business.email}><Icon name="mail" size={18} /> <span>{business.email}</span></a>
+          <a href={business.map} target="_blank" rel="noopener"><Icon name="pin" size={18} /> <span>{business.address}</span></a>
+          <p><Icon name="building" size={18} /> <span>Branch in {business.branch}</span></p>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© <span class="tnum">{year}</span> Emjay Meditrip. All rights reserved.</small>
+      <nav aria-label="Legal">{(['/privacy-policy', '/terms-and-conditions', '/disclaimer'] as const).map((link) => <a href={link}>{pageInfo[link][0]}</a>)}</nav>
+    </div>
+  </div>
+</footer>
+<div class="float-actions">
+  <a class="float-btn float-btn--call" href={business.tel} aria-label={'Call Emjay Meditrip on ' + business.phone}><Icon name="phone" size={26} /></a>
+  <a class="float-btn wa-float" href={business.whatsapp} aria-label="Chat with Emjay Meditrip on WhatsApp"><Icon name="whatsapp" size={32} /></a>
+</div>

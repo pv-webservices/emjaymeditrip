@@ -1,0 +1,24 @@
+---
+import Button from './Button.astro';
+import Photo from './Photo.astro';
+import { business, enquiry } from '../data/site';
+import { photoSet } from '../data/images';
+interface Props { title: string; description: string; label?: string; photo?: string; alt?: string; cta?: boolean; href?: string }
+const { title, description, label, photo, alt = '', cta = false, href = enquiry } = Astro.props;
+// Small source images are shown at (near) native size so they stay sharp.
+const compact = photo ? (photoSet(photo).widths.at(-1) ?? 0) < 600 : false;
+---
+<section class:list={['inner-hero', { 'inner-hero--split': photo }]}>
+  <div class="wrap inner-hero-grid">
+    <div class="inner-hero-copy">
+      {label && <p class="eyebrow">{label}</p>}
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+      {cta && <div class="actions">
+        <Button href={href}>Get Free Medical Opinion</Button>
+        <Button href={business.whatsapp} variant="outline" lead="whatsapp" icon={false}>WhatsApp us</Button>
+      </div>}
+    </div>
+    {photo && <div class:list={['inner-hero-photo', 'media', { 'inner-hero-photo--compact': compact }]}><Photo name={photo} alt={alt} priority sizes="(max-width: 900px) 94vw, 46vw" /></div>}
+  </div>
+</section>

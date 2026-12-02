@@ -1,0 +1,12 @@
+---
+import { socialProfiles } from '../data/site';
+interface Props { class?: string; size?: number; label?: string }
+const { class: className, size = 18, label = 'Emjay Meditrip on social media' } = Astro.props;
+---
+<nav class:list={['social-links', className]} aria-label={label}>
+  {socialProfiles.map(({ icon, label: name, href }) => (
+    <a href={href} target="_blank" rel="noopener" aria-label={'Emjay Meditrip on ' + name} title={name}>
+      <img src={'/social-icons/' + icon + '.svg'} width={size} height={size} alt="" loading="lazy" />
+    </a>
+  ))}
+</nav>

@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import { legal } from '../data/legal';
+import { pageInfo } from '../data/site';
+
+export function getStaticPaths() {
+  return Object.keys(legal).map((policy) => ({ params: { policy } }));
+}
+const policy = Astro.params.policy as keyof typeof legal;
+const path = '/' + policy as '/privacy-policy' | '/terms-and-conditions' | '/disclaimer';
+const [label, , description] = pageInfo[path];
+const approved = import.meta.env.PUBLIC_LEGAL_APPROVED === 'true';
+---
+<Site path={path} noindex={!approved}>
+  <InnerHero title={label} description={description} />
+  <article class="wrap section legal-content">
+    {!approved && <p class="form-notice">Draft for client review before publication.</p>}
+    {legal[policy].map(([heading, text]) => <section><h2>{heading}</h2><p>{text}</p></section>)}
+  </article>
+</Site>

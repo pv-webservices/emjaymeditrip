@@ -1,0 +1,182 @@
+---
+import Site from '../layouts/Site.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import Faq from '../components/Faq.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import { business, enquiry, faqs, journey, support } from '../data/site';
+import { treatments } from '../data/treatments';
+
+const trust = [
+  ['pin', 'India-based team', 'Chandigarh and Gurugram'],
+  ['stethoscope', 'Specialist opinions', 'Discuss care options in India'],
+  ['clipboard', 'Treatment planning', 'Request a preliminary estimate'],
+  ['plane', 'Medical travel support', 'From arrival to your appointment'],
+];
+const criteria = [
+  ['stethoscope', 'Specialty and care team', 'We direct your enquiry to the team suited to the consultation you need.'],
+  ['shield', 'Facility and accreditation', 'Ask about current accreditation for the specific campus and its services.'],
+  ['pin', 'Location and logistics', 'Weigh appointment availability, travel, accommodation and companion needs.'],
+];
+---
+<Site path="/" footerCta={false}>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-media">
+      <Photo name="hero-welcome" alt="A patient-care coordinator welcoming an international couple with luggage in a bright hospital lounge in India" priority sizes="100vw" />
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><Icon name="globe" size={16} /> Medical travel coordination in India</p>
+        <h1 id="home-title">World-class healthcare. <em>A journey without borders.</em></h1>
+        <p class="hero-lead">Connecting international patients with leading hospitals and specialists in India for quality, affordable medical treatment.</p>
+        <div class="actions">
+          <Button href={enquiry}>Get Free Medical Opinion</Button>
+          <Button href={business.whatsapp} variant="glass" lead="whatsapp" icon={false}>Chat on WhatsApp</Button>
+        </div>
+        <p class="hero-call">Prefer to talk? Call <a class="tnum" href={business.tel}>{business.phone}</a></p>
+      </div>
+      <aside class="hero-card" aria-label="From travel to treatment">
+        <div class="hero-card-route" aria-hidden="true"><Icon name="plane" size={20} /><span></span><Icon name="hospital" size={20} /></div>
+        <p class="hero-card-title">From travel to treatment</p>
+        <p>Complete medical travel support under one roof.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap trust-wrap">
+    <ul class="trust-strip" aria-label="How Emjay Meditrip supports you">
+      {trust.map(([icon, title, detail]) => <li><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><div><strong>{title}</strong><span>{detail}</span></div></li>)}
+    </ul>
+  </div>
+
+  <!-- SPECIALTY MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => <ul>{treatments.map((item) => <li><Icon name={item.icon} size={22} />{item.name}</li>)}</ul>)}
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="section intro" aria-labelledby="about-heading">
+    <div class="wrap intro-grid">
+      <div class="intro-visual" data-reveal>
+        <div class="media intro-main"><Photo name="consultation" alt="Indian doctor listening to a patient in a sunlit clinic" sizes="(max-width: 900px) 80vw, 38vw" /></div>
+        <div class="media intro-sub"><Photo name="travel" alt="Two international travellers with luggage in an airport arrivals hall" sizes="(max-width: 900px) 45vw, 18vw" /></div>
+        <div class="intro-badge"><Icon name="care" size={26} /><span><strong>One point of contact</strong>from enquiry to appointment</span></div>
+      </div>
+      <div class="intro-copy" data-reveal>
+        <p class="eyebrow">Medical tourism consultancy</p>
+        <h2 id="about-heading">Your journey to better care <em>in India</em></h2>
+        <p class="lead">Emjay Meditrip is a medical tourism consultancy based in Chandigarh, with a branch in Gurugram. We help international patients request specialist opinions, plan hospital visits and coordinate travel in India.</p>
+        <ul class="intro-list">
+          {support.slice(0, 4).map(({ icon, title, text }) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}
+        </ul>
+        <Button href="/about" variant="text">Learn more about us</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS -->
+  <section class="section section--paper treatments" aria-labelledby="treatments-heading">
+    <div class="wrap treatments-bento">
+      <div class="treatments-intro">
+        <div>
+        <p class="eyebrow eyebrow--light">Our treatments</p>
+        <h2 id="treatments-heading">Comprehensive care across key specialties</h2>
+        <p>Find specialist care for a wide range of medical needs. We’ll help you arrange the right consultation in India.</p>
+        <div class="treatments-intro-actions">
+          <Button href="/treatments" variant="light">View all specialties</Button>
+        </div>
+        </div>
+        <div class="treatments-help">
+          <strong>Not sure which specialty?</strong>
+          <p>Tell us what you need and we’ll point you to the right team.</p>
+          <div class="treatments-help-links">
+            <a href={business.whatsapp}><Icon name="whatsapp" size={20} /> Ask on WhatsApp</a>
+            <a href={business.tel}><Icon name="phone" size={20} /> <span class="tnum">{business.phone}</span></a>
+          </div>
+        </div>
+      </div>
+      {treatments.map((item, i) => <TreatmentCard item={item} delay={i} />)}
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="section journey" aria-labelledby="journey-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow eyebrow--light">How we work</p><h2 id="journey-heading">Your patient journey, <em>in four clear steps</em></h2></div>
+        <Button href="/howwework" variant="glass">See every step</Button>
+      </div>
+      <ol class="journey-steps">
+        {journey.map(({ icon, title, text }, i) => <li class={'delay-' + i} data-reveal>
+          <div class="journey-top"><span class="journey-num tnum" aria-hidden="true">0{i + 1}</span><span class="journey-icon"><Icon name={icon} size={26} /></span></div>
+          <h3><span class="sr-only">Step {i + 1}: </span>{title}</h3><p>{text}</p>
+        </li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CARE BEYOND THE HOSPITAL -->
+  <section class="section care" aria-labelledby="care-heading">
+    <div class="wrap care-grid">
+      <div class="care-copy" data-reveal>
+        <p class="eyebrow">International patient services</p>
+        <h2 id="care-heading">Care beyond <em>the hospital</em></h2>
+        <p class="lead">From finding a place to stay to getting to an appointment, we help with practical arrangements throughout your visit.</p>
+        <Button href="/patient-services" variant="outline">Explore patient services</Button>
+      </div>
+      <figure class="care-media media" data-reveal>
+        <Photo name="stay" alt="Calm serviced-apartment living room with morning light, prepared for a patient and companion" sizes="(max-width: 900px) 94vw, 56vw" />
+        <figcaption><Icon name="bed" size={20} /> Stays near your appointments, planned around you and your companion</figcaption>
+      </figure>
+      <ul class="care-cards">
+        {support.map(({ icon, title, text }, i) => <li class={'card card--hover feature-card delay-' + (i % 3)} data-reveal><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOSPITAL NETWORK -->
+  <section class="section section--mint hospitals" aria-labelledby="hospital-heading">
+    <div class="wrap hospitals-grid">
+      <div class="media hospitals-media" data-reveal><Photo name="hospital" alt="Illustrative view of a contemporary multispecialty hospital building" sizes="(max-width: 900px) 94vw, 46vw" /></div>
+      <div class="hospitals-copy" data-reveal>
+        <p class="eyebrow">Our hospital network</p>
+        <h2 id="hospital-heading">Find the right hospital <em>for your care</em></h2>
+        <p class="lead">We help you explore multispecialty hospitals in India, ask about applicable accreditation and identify which facilities can support your specialist and travel needs.</p>
+        <ul class="criteria-list">{criteria.map(([icon, title, text]) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}</ul>
+        <Button href="/hospital-network" variant="text">Explore our hospital network</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + CONTACT -->
+  <section class="section faq-contact" aria-labelledby="faq-heading">
+    <div class="wrap faq-contact-grid">
+      <div class="faq-home" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-heading">Common questions</h2>
+        <Faq items={[faqs[0], faqs[1], faqs[2], faqs[3]]} open />
+        <Button href="/faq" variant="text">View all FAQs</Button>
+      </div>
+      <aside class="contact-card" data-reveal aria-labelledby="contact-card-heading">
+        <div class="contact-card-photo"><Photo name="coordinator" alt="Emjay Meditrip patient-care coordinator smiling while on a call at her desk" sizes="(max-width: 900px) 94vw, 34vw" /></div>
+        <div class="contact-card-body">
+          <h2 id="contact-card-heading">Talk to our team in India</h2>
+          <p>Questions about specialists, hospitals or travel? Reach us the way that suits you.</p>
+          <div class="contact-card-links">
+            <a href={business.tel}><Icon name="phone" size={20} /><span><small>Call</small><span class="tnum">{business.phone}</span></span></a>
+            <a href={business.whatsapp}><Icon name="whatsapp" size={20} /><span><small>WhatsApp</small>Message us directly</span></a>
+            <a href={'mailto:' + business.email}><Icon name="mail" size={20} /><span><small>Email</small>{business.email}</span></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <OpinionBand form />
+</Site>

@@ -1,0 +1,101 @@
+---
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+import '../styles/site.css';
+import '../styles/home.css';
+import '../styles/inner.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { business, pageInfo, socialProfiles } from '../data/site';
+
+interface Props {
+  path: string;
+  title?: string;
+  description?: string;
+  label?: string;
+  parent?: [string, string];
+  noindex?: boolean;
+  service?: string;
+  footerCta?: boolean;
+}
+const { path, label, parent, noindex, service, footerCta = true } = Astro.props;
+const entry = pageInfo[path as keyof typeof pageInfo];
+const title = (Astro.props.title || entry?.[1]) + ' | ' + business.name;
+const description = Astro.props.description || entry?.[2];
+const canonical = new URL(path, Astro.site);
+const social = new URL('/images/social.jpg', Astro.site);
+const crumbs = path === '/' ? [] : [
+  ['/', 'Home'],
+  ...(parent ? [parent] : []),
+  [path, label || entry?.[0] || 'Page'],
+];
+const indexable = import.meta.env.PUBLIC_SITE_INDEXABLE === 'true' && !noindex;
+const org = {
+  '@type': 'LocalBusiness',
+  '@id': new URL('/#organization', Astro.site).href,
+  name: business.name,
+  url: Astro.site?.href,
+  logo: new URL('/emjay-meditrip-logo.webp', Astro.site).href,
+  telephone: '+918699903616',
+  email: business.email,
+  sameAs: socialProfiles.map((profile) => profile.href),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '#1394, Progressive Society, Sector 50B',
+    addressLocality: 'Chandigarh',
+    postalCode: '160047',
+    addressCountry: 'IN',
+  },
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    org,
+    ...(path === '/' ? [{ '@type': 'WebSite', name: business.name, url: canonical.href, publisher: { '@id': org['@id'] } }] : []),
+    ...(crumbs.length && !noindex ? [{
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map(([url, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(url, Astro.site).href })),
+    }] : []),
+    ...(service ? [{ '@type': 'Service', name: service, description, url: canonical.href, provider: { '@id': org['@id'] } }] : []),
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0d2a3a" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content={indexable ? 'index, follow' : 'noindex, follow'} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+  <link rel="preload" href="/images/brand-mark.webp" as="image" type="image/webp" />
+  <meta property="og:site_name" content={business.name} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={social} />
+  <meta property="og:image:alt" content="Indian medical specialist consulting with two international patients." />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <Header path={path} />
+  <main id="main" tabindex="-1">
+    {crumbs.length > 0 && <nav class="breadcrumbs" aria-label="Breadcrumb"><ol class="wrap">{crumbs.map(([url, name], i) => (
+      <li>{i > 0 && <Icon name="chevron-right" size={14} />}{i === crumbs.length - 1 ? <span aria-current="page">{name}</span> : <a href={url}>{name}</a>}</li>
+    ))}</ol></nav>}
+    <slot />
+  </main>
+  <Footer cta={footerCta} />
+  <script>
+    import '../scripts/site';
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { question: string; answer: string; link?: readonly string[] }[]; open?: boolean }
+const { items, open = false } = Astro.props;
+---
+<div class="faq-list">
+  {items.map(({ question, answer, link }, i) => <details class="faq-item" open={open && i === 0}>
+    <summary>{question}<span class="faq-icon"><Icon name="chevron" size={18} /></span></summary>
+    <div class="faq-answer"><p>{answer}</p>{link && <a href={link[0]}>{link[1]} <Icon name="arrow" size={15} /></a>}</div>
+  </details>)}
+</div>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emjay Meditrip | Logo and social links</title>
+  <link rel="icon" href="public/emjay-meditrip-logo.webp" type="image/webp">
+  <style>
+    body {
+      margin: 0;
+      padding: clamp(1rem, 5vw, 4rem);
+      background: #f5f9f8;
+      color: #102d40;
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    main { max-width: 40rem; margin-inline: auto; }
+    h1 { margin-block: 0 1.25rem; font-size: clamp(1.4rem, 4vw, 2rem); }
+
+    .brand {
+      display: grid;
+      justify-items: center;
+      padding: 2rem;
+      background: #fff;
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    .brand img { display: block; width: min(100%, 12rem); height: auto; }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .625rem;
+      padding: 1.25rem;
+      background: #102d40;
+      border-radius: 0 0 1rem 1rem;
+    }
+
+    .social-links a {
+      display: grid;
+      place-items: center;
+      box-sizing: border-box;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 1px solid #547484;
+      border-radius: 50%;
+    }
+
+    .social-links a:hover { background: #24536c; }
+    .social-links a:focus-visible { outline: 2px solid #a9db60; outline-offset: 3px; }
+    .social-links img { filter: invert(1); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Logo and social links</h1>
+    <div class="brand">
+      <img src="public/emjay-meditrip-logo.webp" width="620" height="555" alt="Emjay Meditrip">
+    </div>
+    <nav class="social-links" aria-label="Social media and WhatsApp">
+      <a href="https://www.facebook.com/profile.php?id=61596394092790" aria-label="Facebook">
+        <img src="public/social-icons/facebook.svg" width="24" height="24" alt="">
+      </a>
+      <a href="https://x.com/emjaymeditnthe" aria-label="X">
+        <img src="public/social-icons/x.svg" width="24" height="24" alt="">
+      </a>
+      <a href="https://www.youtube.com/@emjaymeditrip" aria-label="YouTube">
+        <img src="public/social-icons/youtube.svg" width="24" height="24" alt="">
+      </a>
+      <a href="https://www.instagram.com/emjaymeditrip/" aria-label="Instagram">
+        <img src="public/social-icons/instagram.svg" width="24" height="24" alt="">
+      </a>
+      <a href="https://www.linkedin.com/feed/" aria-label="LinkedIn feed">
+        <img src="public/social-icons/linkedin.svg" width="24" height="24" alt="">
+      </a>
+      <a href="https://wa.me/918699903616" aria-label="WhatsApp">
+        <img src="public/social-icons/whatsapp.svg" width="24" height="24" alt="">
+      </a>
+    </nav>
+  </main>
+</body>
+</html>

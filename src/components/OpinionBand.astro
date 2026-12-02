@@ -1,0 +1,37 @@
+---
+import Button from './Button.astro';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import EnquiryForm from './EnquiryForm.astro';
+import { business, enquiry } from '../data/site';
+interface Props { form?: boolean; href?: string }
+const { form = false, href = enquiry } = Astro.props;
+const steps = [
+  ['clipboard', 'Share a few details', 'Your country, preferred specialty and what you need.'],
+  ['stethoscope', 'Specialist review', 'We help request a preliminary opinion and estimate.'],
+  ['calendar', 'Plan your next step', 'Appointments, travel and stay — when you’re ready.'],
+];
+---
+<section class:list={['opinion-band', { 'opinion-band--form': form }]} id={form ? 'enquiry' : undefined} aria-labelledby="opinion-heading">
+  <div class="wrap opinion-inner">
+    <div class="opinion-copy">
+      <p class="eyebrow eyebrow--light">Free medical opinion</p>
+      <h2 id="opinion-heading">Tell us what you need. <em>We’ll take it from there.</em></h2>
+      <p>Share your treatment requirements and we’ll help you request an opinion from an appropriate specialist in India.</p>
+      {form ? (
+        <>
+          <ol class="opinion-steps">{steps.map(([icon, title, text], i) => <li><span class="opinion-step-num tnum">{i + 1}</span><div><strong>{title}</strong><span>{text}</span></div><Icon name={icon} size={22} /></li>)}</ol>
+          <div class="opinion-photo media"><Photo name="review" alt="Indian specialist reviewing medical scans and taking notes during a remote case review" sizes="(max-width: 1000px) 90vw, 40vw" /></div>
+        </>
+      ) : (
+        <div class="actions">
+          <Button href={href} variant="light">Start your enquiry</Button>
+          <Button href={business.whatsapp} variant="glass" lead="whatsapp" icon={false}>Chat on WhatsApp</Button>
+        </div>
+      )}
+    </div>
+    {form ? <div class="opinion-form card"><h3>Request your free opinion</h3><EnquiryForm /></div> : (
+      <ul class="opinion-points">{steps.map(([icon, title, text]) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}</ul>
+    )}
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import { photoFocus, photoSet } from '../data/images';
+interface Props { name: string; alt: string; priority?: boolean; sizes?: string; class?: string }
+const { name, alt, priority = false, sizes = '(max-width: 760px) 94vw, 50vw', class: className } = Astro.props;
+const set = photoSet(name);
+const image = (w: number) => '/images/' + name + '-' + w + '.webp';
+const width = set.widths.at(-1)!;
+const props = {
+  class: [className, photoFocus(name)].filter(Boolean).join(' ') || undefined,
+  src: image(width),
+  srcset: set.widths.map((w) => image(w) + ' ' + w + 'w').join(', '),
+  sizes, width, height: Math.round(width / set.ratio), alt,
+  loading: priority ? 'eager' as const : 'lazy' as const,
+  fetchpriority: priority ? 'high' as const : 'auto' as const,
+  decoding: priority ? 'sync' as const : 'async' as const,
+};
+---
+<img {...props} />

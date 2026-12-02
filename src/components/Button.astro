@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+type Variant = 'primary' | 'outline' | 'light' | 'glass' | 'wa' | 'text';
+interface Props { href: string; variant?: Variant; icon?: string | false; lead?: string; class?: string; size?: 'sm' }
+const { href, variant = 'primary', icon = 'arrow', lead, class: className, size } = Astro.props;
+const isText = variant === 'text';
+---
+<a class:list={[isText ? 'text-link' : ['button', variant !== 'primary' && 'button--' + variant, size && 'button--' + size], className]} href={href}>
+  {lead && <Icon name={lead} size={20} />}
+  <span><slot /></span>
+  {icon && <Icon name={icon} size={18} class="icon-end" />}
+</a>

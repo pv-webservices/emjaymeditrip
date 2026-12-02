@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import Faq from '../components/Faq.astro';
+import Button from '../components/Button.astro';
+import { faqGroups, faqs } from '../data/site';
+const id = (group: string) => group.toLowerCase().replaceAll(' ', '-');
+---
+<Site path="/faq">
+  <InnerHero label="Frequently asked questions" title="Questions about medical travel" description="Find out how to request a medical opinion, what a hospital estimate covers and how we can assist with travel arrangements." />
+  <div class="section wrap faq-directory">
+    <nav class="faq-topics" aria-label="FAQ topics"><p class="eyebrow">Browse by topic</p><ul>{faqGroups.map((group) => <li><a href={'#' + id(group)}>{group}</a></li>)}</ul><Button href="/contact" variant="text">Talk to our team</Button></nav>
+    <div class="faq-categories">{faqGroups.map((group) => <section id={id(group)} aria-label={group}><h2>{group}</h2><Faq items={faqs.filter((faq) => faq.group === group)} /></section>)}</div>
+  </div>
+</Site>

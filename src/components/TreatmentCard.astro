@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { treatmentPath, type Treatment } from '../data/treatments';
+interface Props { item: Treatment; compact?: boolean; delay?: number }
+const { item, compact = false, delay = 0 } = Astro.props;
+---
+{compact ? (
+  <a class="specialty-tile card card--hover" href={treatmentPath(item.slug)}>
+    <span class="icon-chip"><Icon name={item.icon} size={22} /></span><span>{item.name}</span><Icon name="arrow" size={18} class="tile-arrow" />
+  </a>
+) : (
+  <article class={'treatment-card card card--hover delay-' + (delay % 4)} data-reveal>
+    <a href={treatmentPath(item.slug)}>
+      <div class="treatment-image">
+        <Photo name={item.slug} alt={item.alt} sizes="(max-width: 560px) 46vw, (max-width: 1000px) 31vw, 24vw" />
+      </div>
+      <div class="treatment-content">
+        <span class="treatment-icon"><Icon name={item.icon} size={22} /></span>
+        <h3>{item.name}</h3>
+        <p>{item.description}</p>
+        <span class="treatment-link">Explore <span class="treatment-link-full">treatment</span> <Icon name="arrow" size={16} /></span>
+      </div>
+    </a>
+  </article>
+)}
