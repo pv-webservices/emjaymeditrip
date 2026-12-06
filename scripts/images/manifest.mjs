@@ -52,4 +52,25 @@ export const imageTasks = [
     prompt: 'Photograph of an Indian specialist doctor in a white coat sitting at a desk in a modern clinic office, attentively reviewing generic medical scan images '
       + 'on a large monitor while taking notes, a video-call window visible but blurred on a second screen. Shot from a three-quarter angle, soft daylight. ' + style,
   },
+  // Specialty cards + specialty page heroes for the five specialties added from the client corrections doc.
+  ...[
+    ['bone-marrow-transplant', 'Close-up photograph of a clinician in a white coat holding a small rack of unlabelled blood sample tubes beside a microscope in a bright, clean haematology laboratory; '
+      + 'a soft-focus model of a human bone cross-section on the bench. Calm, hopeful mood, no needles, no blood visible on skin.'],
+    ['neurosurgery', 'Close-up photograph of the hands of a neurosurgeon in a white coat holding a detailed human brain and spine anatomy teaching model, '
+      + 'with a softly blurred MRI scan on a lightbox in the background of a modern clinic.'],
+    ['urology', 'Close-up photograph of a clinician in a white coat holding a human kidney and urinary tract anatomy teaching model, '
+      + 'pointing gently at the bladder with a pen, in a bright modern consultation room.'],
+    ['pulmonology', 'Close-up photograph of a clinician in a white coat holding a human lungs anatomy teaching model, with a stethoscope around the neck, '
+      + 'a softly blurred chest X-ray on a lightbox behind, bright modern clinic.'],
+    ['fertility-ivf', 'Photograph of a warm, hopeful consultation: a smiling Indian female fertility specialist in a white coat explaining a simple diagram on a tablet to a happy couple '
+      + 'seen from over their shoulders, faces of the couple not visible, bright modern clinic with plants.'],
+  ].map(([name, prompt]) => ({
+    name,
+    purpose: 'Specialty card image and specialty page hero.',
+    placement: 'supporting',
+    orientation: 'landscape',
+    traits: [],
+    widths: [480, 1024],
+    prompt: prompt + ' Subject centred with comfortable margins so it survives a 4:3 or 1.4:1 crop. ' + style,
+  })),
 ];
