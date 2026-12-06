@@ -519,7 +519,7 @@ body > .skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-fram
 .contact-icon--wa:hover { color: #053319; }
 .contact-icon--mail { background: var(--blue-ink); color: var(--white); }
 .contact-icon--mail:hover { color: var(--white); background: var(--ink); }
-.footer-icons .contact-icon { width: 46px; height: 46px; padding: 0; justify-content: center; }
+.footer-icons .contact-icon { width: 46px; height: 46px; padding: 0; align-items: center; justify-content: center; line-height: 1; }
 .site-footer .contact-icon--wa { color: #053319; }
 .footer-disclaimer { padding-block: 1.25rem; border-top: 1px solid rgb(255 255 255 / .1); font-size: .88rem; line-height: 1.6; color: #a9bcc6; max-width: 80rem; }
 .footer-disclaimer strong { color: #dbe6eb; }
@@ -552,3 +552,4 @@ body > .skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-fram
   margin: 0; font: 560 clamp(1.75rem, 1.3rem + 1.9vw, 2.8rem)/1.14 var(--serif);
   letter-spacing: -.018em; text-transform: none; color: var(--white);
 }
+.panel-note .text-link svg, .panel-note .button svg { margin-bottom: 0; }
