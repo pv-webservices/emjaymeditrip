@@ -91,22 +91,6 @@ for (const scroller of document.querySelectorAll<HTMLElement>('[data-scroller]')
   sync();
 }
 
-/* ---------- Lazy Google Map (contact page) ---------- */
-const map = document.querySelector<HTMLElement>('[data-map]');
-const mapButton = map?.querySelector('button');
-if (map && mapButton) {
-  mapButton.hidden = false;
-  mapButton.addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.title = 'Google Maps map of the Emjay Meditrip Chandigarh office address';
-    frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(map.dataset.location ?? '') + '&output=embed';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.loading = 'lazy';
-    map.replaceChildren(frame);
-    frame.focus();
-  });
-}
-
 /* ---------- Hero background video ----------
    Poster image paints first (LCP); the right-sized video loads after the page, then fades in once playing.
    Skipped for reduced motion and Data Saver; paused while off-screen; user can pause/resume. */

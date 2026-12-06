@@ -1,13 +1,10 @@
 import type { APIRoute } from 'astro';
 import { pageInfo } from '../data/site';
-import { legal } from '../data/legal';
 import { treatments, treatmentPath } from '../data/treatments';
 
 export const GET: APIRoute = ({ site }) => {
-  const legalPaths = Object.keys(legal).map((policy) => '/' + policy);
-  const approved = import.meta.env.PUBLIC_LEGAL_APPROVED === 'true';
   const paths = [
-    ...Object.keys(pageInfo).filter((path) => approved || !legalPaths.includes(path)),
+    ...Object.keys(pageInfo),
     ...treatments.map((item) => treatmentPath(item.slug)),
   ];
   return new Response(

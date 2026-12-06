@@ -18,7 +18,7 @@ const related = item.related.map((slug) => treatments.find((treatment) => treatm
 ---
 <Site path={treatmentPath(item.slug)} title={item.name + ' Consultations in India'} description={item.description}
   label={item.name} parent={['/treatments', 'Treatments']} service={item.name + ' consultation coordination'} footerCta={false}>
-  <InnerHero label="Medical specialties" title={item.name + ' in India'} description={item.description} photo={item.slug} alt={item.alt} cta href={href} />
+  <InnerHero label="Medical specialties" title={item.name + ' in India'} description={item.description} photo={item.photo} alt={item.alt} cta href={href} />
 
   <section class="section">
     <div class="wrap detail-intro">

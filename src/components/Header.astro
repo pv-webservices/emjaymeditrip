@@ -1,25 +1,29 @@
 ---
-import { business, enquiry, navigation, pageInfo } from '../data/site';
+import { business, enquiry, mailto, navigation, pageInfo } from '../data/site';
 import { treatments, treatmentPath } from '../data/treatments';
 import Icon from './Icon.astro';
 import SocialLinks from './SocialLinks.astro';
+import LanguagePicker from './LanguagePicker.astro';
 interface Props { path: string }
 const { path } = Astro.props;
 const treatmentActive = path.startsWith('/treatments');
 const desktopNav = navigation.filter((link) => link !== '/');
-const drawerNav = [...navigation.slice(0, 5), '/patient-services', '/faq', '/contact'] as const;
+const drawerNav = [...navigation.slice(0, 6), '/howwework', '/faq', '/contact'] as const;
 const current = (link: string) => (path === link ? 'page' as const : undefined);
 ---
 <a href="#main" class="skip-link">Skip to content</a>
 <div class="topbar">
   <div class="wrap topbar-inner">
     <span class="topbar-context"><Icon name="globe" size={15} /> Medical travel coordination for international patients</span>
-    <a class="topbar-phone" href={business.tel}><Icon name="phone" size={15} /> <span class="tnum">{business.phone}</span></a>
     <div class="topbar-contact">
-      <a href={business.tel}><Icon name="phone" size={15} /> <span class="tnum">{business.phone}</span></a>
-      <a href={'mailto:' + business.email}><Icon name="mail" size={15} /> {business.email}</a>
-      <a href={business.whatsapp}><Icon name="whatsapp" size={15} /> WhatsApp</a>
+      <a href={business.whatsapp}><Icon name="whatsapp" size={15} /> <span class="tnum">{business.phone}</span></a>
+      <a href={mailto('Website enquiry')}><Icon name="mail" size={15} /> {business.email}</a>
     </div>
+    <div class="topbar-icons">
+      <a href={business.whatsapp} aria-label="WhatsApp Emjay Meditrip"><Icon name="whatsapp" size={17} /></a>
+      <a href={mailto('Website enquiry')} aria-label={'Email ' + business.email}><Icon name="mail" size={17} /></a>
+    </div>
+    <LanguagePicker />
     <SocialLinks class="social-links--topbar" size={15} label="Social media" />
   </div>
 </div>
@@ -27,7 +31,7 @@ const current = (link: string) => (path === link ? 'page' as const : undefined);
   <div class="wrap navbar">
     <a class="brand" href="/" aria-label="Emjay Meditrip home">
       <img src="/images/brand-mark.webp" alt="" width="168" height="123" />
-      <span class="brand-text"><span class="brand-name">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
+      <span class="brand-text"><span class="brand-name" translate="no">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
     </a>
     <nav class="site-nav" aria-label="Main navigation">
       <ul class="nav-list">
@@ -51,7 +55,7 @@ const current = (link: string) => (path === link ? 'page' as const : undefined);
     </nav>
     <div class="nav-actions">
       <a class="button button--sm nav-cta" href={enquiry} aria-current={current(enquiry)}><span>Free Medical Opinion</span><Icon name="arrow" size={17} class="icon-end" /></a>
-      <a class="icon-btn nav-call" href={business.tel} aria-label={'Call ' + business.phone}><Icon name="phone" size={21} /></a>
+      <a class="icon-btn icon-btn--wa nav-call" href={business.whatsapp} aria-label="WhatsApp Emjay Meditrip"><Icon name="whatsapp" size={22} /></a>
       <button class="icon-btn icon-btn--solid menu-toggle" type="button" aria-haspopup="dialog" aria-controls="site-drawer" aria-expanded="false" data-drawer-open>
         <Icon name="menu" size={24} /><span class="sr-only">Open menu</span>
       </button>
@@ -63,7 +67,7 @@ const current = (link: string) => (path === link ? 'page' as const : undefined);
   <div class="drawer-head">
     <a class="brand" href="/" aria-label="Emjay Meditrip home">
       <img src="/images/brand-mark.webp" alt="" width="168" height="123" loading="lazy" />
-      <span class="brand-text"><span class="brand-name">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
+      <span class="brand-text"><span class="brand-name" translate="no">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
     </a>
     <button class="icon-btn" type="button" data-drawer-close><Icon name="close" size={22} /><span class="sr-only">Close menu</span></button>
   </div>
@@ -85,11 +89,12 @@ const current = (link: string) => (path === link ? 'page' as const : undefined);
     </ul>
   </div>
   <div class="drawer-foot">
+    <div class="drawer-social"><span>Language</span><LanguagePicker class="lang-picker--drawer" /></div>
     <div class="drawer-social"><span>Follow us</span><SocialLinks class="social-links--light" size={17} label="Social media" /></div>
     <a class="button" href={enquiry}><span>Get Free Medical Opinion</span><Icon name="arrow" size={18} class="icon-end" /></a>
     <div class="drawer-foot-row">
-      <a class="button button--outline" href={business.tel}><Icon name="phone" size={18} /><span>Call</span></a>
       <a class="button button--wa" href={business.whatsapp}><Icon name="whatsapp" size={19} /><span>WhatsApp</span></a>
+      <a class="button button--outline" href={mailto('Website enquiry')}><Icon name="mail" size={18} /><span>Email</span></a>
     </div>
   </div>
 </dialog>

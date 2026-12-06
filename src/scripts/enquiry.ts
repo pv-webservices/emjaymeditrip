@@ -1,37 +1,70 @@
-type EnquiryValues = Record<string, string>;
+/**
+ * Shared handler for the enquiry and partner forms (form[data-enquiry]).
+ * - "direct" mode: the visitor picks WhatsApp or Email (submit buttons with data-channel) and the
+ *   message opens pre-filled in that app. No server needed.
+ * - "api" mode: POST /api/enquiry (requires an approved server adapter).
+ * Message lines are built from every control with a data-label, in document order.
+ */
+type Channel = 'whatsapp' | 'email';
 
 const SUCCESS_API = 'Your enquiry has been received. Our team will contact you about next steps.';
-const SUCCESS_WA = 'WhatsApp has opened with your enquiry. Press send in WhatsApp to share it with our team.';
-const ERROR_API = 'We could not confirm receipt of your enquiry. Your details are still here. Try again or call our team.';
-const ERROR_SPAM = 'Your enquiry could not be sent. Please call our team for assistance.';
+const SUCCESS: Record<Channel, string> = {
+  whatsapp: 'WhatsApp has opened with your message. Press send in WhatsApp to share it with our team.',
+  email: 'Your email app has opened with your message. Press send to share it with our team.',
+};
+const ERROR_API = 'We could not confirm receipt of your enquiry. Your details are still here. Try again or contact us on WhatsApp.';
+const ERROR_SPAM = 'Your message could not be sent. Please contact our team on WhatsApp or email.';
+const FALLBACK_WHATSAPP = 'https://wa.me/918699903616';
 
-function optionLabel(form: HTMLFormElement, name: string, value: string): string {
-  const select = form.elements.namedItem(name);
-  if (!(select instanceof HTMLSelectElement)) return value;
-  return [...select.options].find((option) => option.value === value)?.text ?? value;
+function controlText(control: Element, value: string): string {
+  if (control instanceof HTMLSelectElement) return [...control.options].find((option) => option.value === value)?.text ?? value;
+  return value;
 }
 
-function whatsappUrl(form: HTMLFormElement, base: string, values: EnquiryValues): string {
-  const lines = [
-    'Hello Emjay Meditrip, I would like a free medical opinion.',
-    '',
-    'Name: ' + values.name,
-    'Email: ' + values.email,
-    'Phone: ' + values.phone,
-    'Country: ' + optionLabel(form, 'country', values.country),
-    'Specialty: ' + optionLabel(form, 'specialty', values.specialty),
-    'Message: ' + values.message,
-  ];
-  return base + '?text=' + encodeURIComponent(lines.join('\n'));
+/** "Label: value" lines for every labelled control; checkbox groups are joined. */
+function messageLines(form: HTMLFormElement): string[] {
+  const data = new FormData(form);
+  const seen = new Set<string>();
+  const lines: string[] = [];
+  for (const control of form.querySelectorAll<HTMLElement>('[data-label][name]')) {
+    const name = control.getAttribute('name') ?? '';
+    if (seen.has(name)) continue;
+    seen.add(name);
+    const values = data.getAll(name).map((value) => controlText(control, String(value).trim())).filter(Boolean);
+    if (values.length) lines.push(control.dataset.label + ': ' + values.join(', '));
+  }
+  return lines;
 }
 
-async function sendToApi(values: EnquiryValues): Promise<void> {
+function directUrl(form: HTMLFormElement, channel: Channel): string {
+  const intro = form.dataset.intro ?? 'Hello Emjay Meditrip,';
+  const body = [intro, '', ...messageLines(form)].join('\n');
+  if (channel === 'email') {
+    const subject = form.dataset.subject ?? 'Website enquiry';
+    return 'mailto:' + (form.dataset.email ?? '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  return (form.dataset.whatsapp ?? FALLBACK_WHATSAPP) + '?text=' + encodeURIComponent(body);
+}
+
+function openDirect(url: string, channel: Channel): void {
+  if (channel === 'email') {
+    location.href = url;
+    return;
+  }
+  // 'noopener' would make window.open return null, so detach the opener manually instead.
+  const opened = window.open(url, '_blank');
+  if (opened) opened.opener = null;
+  else location.href = url;
+}
+
+async function sendToApi(form: HTMLFormElement): Promise<void> {
+  const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value).trim()]));
   const response = await fetch('/api/enquiry', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     credentials: 'same-origin',
     redirect: 'error',
-    body: JSON.stringify(values),
+    body: JSON.stringify({ ...values, form: form.dataset.subject ?? 'enquiry' }),
     signal: AbortSignal.timeout(12000),
   });
   if (!response.ok || !(response.headers.get('content-type') ?? '').startsWith('application/json')) throw new Error('Bad response');
@@ -44,42 +77,60 @@ function setStatus(status: HTMLElement, text: string, state: 'success' | 'error'
   status.dataset.state = state;
 }
 
-for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry]')) {
-  const mode = form.dataset.enquiry;
-  const fields = form.querySelector('fieldset');
-  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-  const status = form.querySelector<HTMLElement>('.form-status');
-  if (!fields || !button || !status) continue;
-  const buttonText = button.querySelector('span');
-  const idleText = buttonText?.textContent ?? '';
+/** Checkbox groups marked data-required-group need at least one ticked box. */
+function syncGroup(group: Element): void {
+  const boxes = [...group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+  boxes[0]?.setCustomValidity(boxes.some((box) => box.checked) ? '' : 'Please choose at least one option.');
+}
 
+function groupsValid(form: HTMLFormElement): boolean {
+  form.querySelectorAll('[data-required-group]').forEach(syncGroup);
+  return form.reportValidity();
+}
+
+function preselectSpecialty(form: HTMLFormElement): void {
   const specialty = form.elements.namedItem('specialty');
   const selection = new URLSearchParams(location.search).get('specialty');
   if (selection && specialty instanceof HTMLSelectElement && [...specialty.options].some((o) => o.value === selection)) specialty.value = selection;
+}
+
+for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry]')) {
+  const mode = form.dataset.enquiry;
+  const fields = form.querySelector('fieldset');
+  const status = form.querySelector<HTMLElement>('.form-status');
+  const buttons = [...form.querySelectorAll<HTMLButtonElement>('button[type="submit"]')];
+  if (!fields || !status || !buttons.length) continue;
+  preselectSpecialty(form);
+  form.addEventListener('change', (event) => {
+    const group = event.target instanceof HTMLInputElement ? event.target.closest('[data-required-group]') : null;
+    if (group) syncGroup(group);
+  });
+  // Validate groups right before the browser's own constraint check runs on submit.
+  for (const button of buttons) button.addEventListener('click', () => form.querySelectorAll('[data-required-group]').forEach(syncGroup));
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (button.disabled || !form.reportValidity()) return;
-    const values = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()])) as EnquiryValues;
-    if (values._website) return setStatus(status, ERROR_SPAM, 'error');
+    if (buttons.some((button) => button.disabled) || !groupsValid(form)) return;
+    if (String(new FormData(form).get('_website') ?? '')) return setStatus(status, ERROR_SPAM, 'error');
 
-    if (mode === 'whatsapp') {
-      const url = whatsappUrl(form, form.dataset.whatsapp ?? 'https://wa.me/918699903616', values);
-      // 'noopener' would make window.open return null, so detach the opener manually instead.
-      const opened = window.open(url, '_blank');
-      if (opened) opened.opener = null;
-      else location.href = url;
-      setStatus(status, SUCCESS_WA, 'success');
+    if (mode !== 'api') {
+      const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
+      const channel: Channel = submitter?.dataset.channel === 'email' ? 'email' : 'whatsapp';
+      openDirect(directUrl(form, channel), channel);
+      setStatus(status, SUCCESS[channel], 'success');
       return;
     }
 
+    const button = buttons[0];
+    const buttonText = button.querySelector('span');
+    const idleText = buttonText?.textContent ?? '';
     button.disabled = true;
     form.setAttribute('aria-busy', 'true');
     status.textContent = '';
     delete status.dataset.state;
-    if (buttonText) buttonText.textContent = 'Sending enquiry…';
+    if (buttonText) buttonText.textContent = 'Sending…';
     try {
-      await sendToApi(values);
+      await sendToApi(form);
       form.reset();
       setStatus(status, SUCCESS_API, 'success');
     } catch {

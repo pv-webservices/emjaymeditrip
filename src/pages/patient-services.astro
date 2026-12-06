@@ -12,8 +12,13 @@ import { support } from '../data/site';
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">What we coordinate</p><h2>Support before and <em>during your visit</em></h2><p class="lead">Tell us about your appointment schedule, mobility needs and any family members travelling with you.</p></div></div>
-      <ul class="feature-grid">{support.map(({ icon, title, text }, i) => <li class={'card card--hover feature-card delay-' + (i % 3)} data-reveal><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+      <div class="section-head"><div><p class="eyebrow">What we coordinate</p><h2>Our patient <em>services</em></h2><p class="lead">From your first medical opinion to follow-up after you return home, here is how we support you.</p></div></div>
+      <div class="service-table-wrap card" data-reveal>
+        <table class="service-table">
+          <thead><tr><th scope="col">Service</th><th scope="col">What we do</th></tr></thead>
+          <tbody>{support.map(({ icon, title, text }) => <tr><th scope="row"><span class="icon-chip icon-chip--blue"><Icon name={icon} size={22} /></span>{title}</th><td>{text}</td></tr>)}</tbody>
+        </table>
+      </div>
     </div>
   </section>
 

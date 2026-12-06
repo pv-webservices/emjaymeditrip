@@ -1,0 +1,76 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import TreatmentCard from '../components/TreatmentCard.astro';
+import { business, mailto } from '../data/site';
+import { treatments } from '../data/treatments';
+
+const standards = [
+  ['shield', 'Accredited hospitals', 'We work with multispecialty hospitals holding recognised accreditation such as NABH (India) or JCI (international). Ask us to confirm the accreditation of the specific campus.'],
+  ['hospital', 'International patient departments', 'Hospitals with dedicated teams for international patients, including help with admission, billing, interpreters and medical visa letters.'],
+  ['microscope', 'Advanced diagnostics and technology', 'Facilities with modern imaging, laboratories, operating theatres and intensive care to support complex treatment.'],
+];
+const doctorCriteria = [
+  ['award', 'Qualified specialists', 'Doctors with recognised postgraduate and super-specialty qualifications, such as MD, MS, DM or MCh, in their field.'],
+  ['badge', 'Experience in their specialty', 'Senior consultants with years of experience in the procedures relevant to your case.'],
+  ['message', 'Clear communication', 'Specialists who explain your diagnosis, options, risks and recovery in English, with translation support when you need it.'],
+];
+const cities = ['Delhi NCR', 'Mumbai', 'Chennai', 'Bengaluru', 'Hyderabad', 'Kolkata'];
+const steps = [
+  ['file', 'Send your reports', 'Share your recent reports and the treatment you are looking for, on WhatsApp or by email.'],
+  ['users', 'We match hospitals and doctors', 'We forward your case to suitable hospitals and specialists for your condition.'],
+  ['clipboard', 'Receive profiles and opinions', 'You receive hospital and doctor profiles, preliminary opinions and cost estimates to compare.'],
+  ['calendar', 'Choose and plan your visit', 'Once you decide, we arrange appointments, your medical visa letter, travel and stay.'],
+];
+---
+<Site path="/hospitals-and-doctors" service="Hospital and doctor selection for international patients" footerCta={false}>
+  <InnerHero label="Hospitals & Doctors" title="Accredited hospitals and experienced specialists in India" description="We connect you with suitable hospitals and specialists for your condition, and share their profiles, opinions and estimates so you can choose with confidence." photo="hospital" alt="Illustrative image of a contemporary hospital building" cta />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Our hospitals</p><h2>Hospitals we <em>work with</em></h2><p class="lead">We help you choose from leading multispecialty and super-specialty hospitals in India's major medical cities.</p></div></div>
+      <ul class="feature-grid">{standards.map(([icon, title, text], i) => <li class={'card card--hover feature-card delay-' + i} data-reveal><span class="icon-chip"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+      <div class="city-strip" data-reveal>
+        <strong><Icon name="pin" size={20} /> Medical cities</strong>
+        <ul>{cities.map((city) => <li>{city}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap split">
+      <div class="media" data-reveal><Photo name="review" alt="Specialist reviewing a patient's scans and notes at a clinic workstation" /></div>
+      <div class="split-copy" data-reveal>
+        <p class="eyebrow">Our doctors</p>
+        <h2>Specialists chosen <em>for your condition</em></h2>
+        <p class="lead">Your reports are reviewed by specialists in the relevant field — not a general enquiry desk.</p>
+        <ul class="criteria-list">{doctorCriteria.map(([icon, title, text]) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">How it works</p><h2>Get hospital and doctor <em>profiles for your case</em></h2></div></div>
+      <ol class="feature-grid steps-grid">{steps.map(([icon, title, text], i) => <li class={'card feature-card delay-' + (i % 4)} data-reveal><span class="procedure-num tnum" aria-hidden="true">0{i + 1}</span><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      <div class="actions actions--center">
+        <Button href={business.whatsapp} variant="wa" lead="whatsapp" icon={false}>Request profiles on WhatsApp</Button>
+        <Button href={mailto('Request for hospital and doctor profiles')} variant="outline" lead="mail" icon={false}>Request profiles by email</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Doctors by specialty</p><h2>Find specialists <em>in your field</em></h2></div><Button href="/treatments" variant="outline">All treatments</Button></div>
+      <div class="specialty-grid">{treatments.map((item) => <TreatmentCard item={item} compact />)}</div>
+      <p class="small-note">Accreditation applies to a named hospital campus. Ask us to confirm the accrediting body, scope and validity for any hospital you consider. Clinical decisions are made by your treating doctors. <a href="/disclaimer">Read the medical disclaimer.</a></p>
+    </div>
+  </section>
+
+  <OpinionBand />
+</Site>

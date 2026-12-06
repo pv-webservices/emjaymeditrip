@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { languages } from '../data/languages';
+interface Props { class?: string }
+const { class: className } = Astro.props;
+const id = 'lang-' + Math.random().toString(36).slice(2, 8);
+---
+<div class:list={['lang-picker', 'notranslate', className]} translate="no">
+  <label for={id}><Icon name="languages" size={16} /><span class="sr-only">Translate this website</span></label>
+  <select id={id} data-lang-picker aria-label="Translate this website">
+    {languages.map(([code, name]) => <option value={code}>{name}</option>)}
+  </select>
+</div>

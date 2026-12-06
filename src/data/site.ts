@@ -4,26 +4,28 @@ export const business = {
   tel: 'tel:+918699903616',
   email: 'emjaymeditrip@gmail.com',
   whatsapp: 'https://wa.me/918699903616',
-  address: '#1394, Progressive Society, Sector 50B, Chandigarh – 160047, India',
-  branch: 'Gurugram, India',
-  map: 'https://www.google.com/maps/search/?api=1&query=%231394%2C+Progressive+Society%2C+Sector+50B%2C+Chandigarh+160047%2C+India',
+  address: 'India',
 } as const;
+
+export const mailto = (subject: string): string => 'mailto:' + business.email + '?subject=' + encodeURIComponent(subject);
 
 export const socialProfiles = [
   { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/people/Emjaymeditrip/61596394092790/' },
   { icon: 'x', label: 'X', href: 'https://x.com/emjaymeditnthe' },
   { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@emjaymeditrip' },
+  // Add LinkedIn and Instagram here once the client shares the profile URLs (icons already exist in public/social-icons).
 ];
 
 export const pageInfo = {
   '/': ['Home', 'Medical Tourism in India', 'Emjay Meditrip helps international patients coordinate specialist opinions, hospital appointments and medical travel in India.'],
-  '/about': ['About Us', 'About Our Medical Travel Consultancy', 'Meet Emjay Meditrip, a Chandigarh-based medical tourism consultancy with a presence in Gurugram, and learn how we support international patients.'],
-  '/treatments': ['Treatments', 'Medical Specialties and Treatments in India', 'Explore nine medical specialties and learn how to request a specialist opinion or plan a hospital consultation in India.'],
+  '/about': ['About EMJAY', 'About Our Medical Travel Consultancy', 'Meet Emjay Meditrip, an India-based medical tourism consultancy, and learn how we support international patients.'],
+  '/treatments': ['Treatments', 'Medical Specialties and Treatments in India', 'Explore twelve medical specialties and learn how to request a specialist opinion or plan a hospital consultation in India.'],
   '/howwework': ['How We Work', 'How Medical Travel to India Works', 'Follow the steps from your first medical enquiry to specialist review, treatment planning, travel and hospital consultation in India.'],
-  '/hospital-network': ['Hospital Network', 'Hospital Selection for International Patients', 'See how Emjay Meditrip helps international patients compare hospitals in India by specialty, location and applicable accreditation.'],
+  '/hospitals-and-doctors': ['Hospitals & Doctors', 'Hospitals and Doctors in India', 'See how Emjay Meditrip connects international patients with accredited hospitals and experienced specialists in India, and request hospital and doctor profiles for your case.'],
   '/patient-services': ['Patient Services', 'International Patient Services in India', 'Get help coordinating medical opinions, hospital appointments, travel, accommodation and practical support during your stay in India.'],
   '/faq': ['FAQ', 'Medical Tourism FAQs', 'Find answers about medical opinions, hospital selection, cost estimates, medical travel and accommodation for international patients in India.'],
-  '/contact': ['Contact', 'Contact Our Medical Travel Team', 'Call or contact Emjay Meditrip in Chandigarh for medical travel coordination, with a branch presence in Gurugram, India.'],
+  '/partner-with-us': ['Partner With Us', 'Partner With Emjay Meditrip', 'Hospitals, clinics, facilitators, insurers and travel partners can work with Emjay Meditrip to support international patients travelling to India.'],
+  '/contact': ['Contact', 'Contact Our Medical Travel Team', 'Contact Emjay Meditrip in India on WhatsApp, email or phone for medical travel coordination.'],
   '/free-medical-opinion': ['Free Medical Opinion', 'Request a Free Medical Opinion', 'Start an enquiry for a preliminary medical opinion from an appropriate specialist in India and learn what to prepare for a review.'],
   '/privacy-policy': ['Privacy Policy', 'Privacy Policy', 'Read the Emjay Meditrip privacy policy for website enquiries and medical travel coordination.'],
   '/terms-and-conditions': ['Terms and Conditions', 'Terms and Conditions', 'Read the terms for using the Emjay Meditrip website and requesting medical travel coordination.'],
@@ -32,15 +34,19 @@ export const pageInfo = {
 export type PagePath = keyof typeof pageInfo;
 
 export const enquiry = '/free-medical-opinion';
-export const navigation: PagePath[] = ['/', '/about', '/treatments', '/howwework', '/hospital-network', '/faq', '/contact'];
+export const navigation: PagePath[] = ['/', '/about', '/treatments', '/hospitals-and-doctors', '/patient-services', '/partner-with-us', '/contact'];
 
+/** Patient services, as listed by the client: service and what we explain/do. */
 export const support = [
-  { icon: 'stethoscope', title: 'Specialist opinions', text: 'Coordinate a preliminary medical opinion with an appropriate specialist in India.' },
-  { icon: 'clipboard', title: 'Treatment planning', text: 'Request an initial plan and ask the hospital which services its estimate includes.' },
-  { icon: 'plane', title: 'Arrival and local travel', text: 'Discuss airport pickup and travel between your accommodation and hospital.' },
-  { icon: 'hospital', title: 'Hospital appointments', text: 'Arrange appointments and confirm where to go, when to arrive and what to bring.' },
-  { icon: 'bed', title: 'Travel and accommodation', text: 'Discuss places to stay near your appointments and tell us if a companion will travel.' },
-  { icon: 'headset', title: 'Patient concierge support', text: 'Ask for help with practical arrangements during your stay in India.' },
+  { icon: 'stethoscope', title: 'Medical opinion coordination', text: 'We forward your reports to the relevant specialists in India and share their preliminary opinion with you.' },
+  { icon: 'hospital', title: 'Hospital selection', text: 'We help you compare suitable hospitals by specialty, accreditation, location and practical needs.' },
+  { icon: 'wallet', title: 'Cost estimates', text: 'We coordinate treatment estimates from hospitals and help you understand what each estimate includes.' },
+  { icon: 'calendar', title: 'Doctor appointments', text: 'We arrange consultations with the specialist and confirm where to go, when to arrive and what to bring.' },
+  { icon: 'stamp', title: 'Medical visa assistance', text: 'We guide you on the documents and process for a medical visa, including the hospital invitation letter.' },
+  { icon: 'plane', title: 'Airport pickup', text: 'We coordinate your arrival in India and transport from the airport to your accommodation or hospital.' },
+  { icon: 'bed', title: 'Accommodation', text: 'We help arrange suitable accommodation near the hospital for you and anyone travelling with you.' },
+  { icon: 'languages', title: 'Translation', text: 'We arrange language assistance so you can communicate clearly with doctors and hospital staff.' },
+  { icon: 'headset', title: 'Follow-up', text: 'We coordinate communication with your treating team after treatment, including after you return home.' },
 ];
 
 export const journey = [
@@ -53,10 +59,10 @@ export const journey = [
 export const faqs = [
   { group: 'Medical consultations', question: 'How do I request a medical opinion?', answer: 'Start on the free medical opinion page or call our team. Share your contact details, country, preferred specialty and a brief description of the support you need.', link: ['/free-medical-opinion', 'Free medical opinion'] },
   { group: 'Treatment costs', question: 'Can I get a treatment cost estimate before I travel?', answer: 'We can help request a preliminary estimate from the hospital. Ask what is included and allow for changes if assessment, tests or the treatment plan differ after you arrive.' },
-  { group: 'Hospital selection', question: 'How do you help me choose a hospital?', answer: 'We discuss your specialty, preferred location and practical needs. We can help you ask about the appropriate care team, applicable accreditation and appointment availability.', link: ['/hospital-network', 'How we help compare hospitals'] },
+  { group: 'Hospital selection', question: 'How do you help me choose a hospital?', answer: 'We discuss your specialty, preferred location and practical needs. We can help you ask about the appropriate care team, applicable accreditation and appointment availability.', link: ['/hospitals-and-doctors', 'Hospitals & doctors'] },
   { group: 'Medical travel', question: 'Will you assist with travel arrangements?', answer: 'We can help coordinate airport arrival, accommodation and local transport around your appointments. Confirm travel and entry requirements with the appropriate authorities before booking.', link: ['/patient-services', 'International patient services'] },
   { group: 'Accommodation', question: 'Can a family member accompany me?', answer: 'Tell us who plans to travel with you so we can discuss accommodation and transport needs. Check the hospital’s visitor rules and each traveller’s entry requirements before booking.' },
-  { group: 'General enquiries', question: 'How do I contact Emjay Meditrip?', answer: 'You can call the Chandigarh team at +91 8699903616, email emjaymeditrip@gmail.com or use the direct WhatsApp link on our contact page.', link: ['/contact', 'Contact details'] },
+  { group: 'General enquiries', question: 'How do I contact Emjay Meditrip?', answer: 'Message us on WhatsApp at +91 8699903616, email emjaymeditrip@gmail.com or use the WhatsApp and email buttons on our contact page.', link: ['/contact', 'Contact details'] },
   { group: 'Treatment planning', question: 'What information do I need for my first enquiry?', answer: 'Share your name, email, phone number with country code, country, preferred specialty and a short message. Keep medical records, passport information and other confidential documents out of your initial enquiry.' },
   { group: 'Patient assistance', question: 'What support can I request after treatment?', answer: 'Speak with your treating team about discharge instructions and follow-up. Where available, we can help coordinate appointments and practical arrangements before or after you return home.' },
 ];

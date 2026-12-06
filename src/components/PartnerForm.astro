@@ -1,0 +1,29 @@
+---
+import FormActions from './FormActions.astro';
+import { treatments } from '../data/treatments';
+import { countries } from '../data/countries';
+import { partnershipTypes } from '../data/partners';
+
+const mode = import.meta.env.PUBLIC_ENABLE_ENQUIRY === 'true' ? 'api' : 'direct';
+const consentId = 'partner-consent-' + Math.random().toString(36).slice(2, 8);
+---
+<FormActions mode={mode} subject="Partnership enquiry" intro="Hello Emjay Meditrip, we would like to discuss a partnership."
+  note="Fields marked * are required. Choose WhatsApp or Email — your details open ready to send.">
+  <legend class="sr-only">Partnership details</legend>
+  <label class="field-wide">Organisation name <span aria-hidden="true">*</span><input name="organisation" data-label="Organisation" autocomplete="organization" maxlength="160" placeholder="Hospital, clinic or company name" required /></label>
+  <label>Country <span aria-hidden="true">*</span><select name="country" data-label="Country" autocomplete="country" required><option value="">Select country</option>{countries.map(([code, name]) => <option value={code}>{name}</option>)}</select></label>
+  <label>Contact person's name <span aria-hidden="true">*</span><input name="contact" data-label="Contact person" autocomplete="name" maxlength="120" placeholder="Full name" required /></label>
+  <label>Email <span aria-hidden="true">*</span><input name="email" data-label="Email" type="email" autocomplete="email" maxlength="254" placeholder="name@organisation.com" required /></label>
+  <label>WhatsApp number <span aria-hidden="true">*</span><input name="whatsapp" data-label="WhatsApp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="\+(?=(?:\D*\d){7,15}\D*$)[1-9][0-9 \(\)\-]{6,22}" title="Start with + and include your country code." placeholder="+971 50 123 4567" required /></label>
+  <label class="field-wide">Type of partnership <span aria-hidden="true">*</span><select name="partnership" data-label="Type of partnership" required><option value="">Select partnership type</option>{partnershipTypes.map((type) => <option>{type}</option>)}</select></label>
+  <fieldset class="check-group field-wide" data-required-group>
+    <legend>Areas of medical interest <span aria-hidden="true">*</span></legend>
+    <div class="check-grid">
+      {[...treatments.map((item) => item.name), 'Other'].map((name, i) => (
+        <label class="check"><input type="checkbox" name="interests" data-label="Areas of medical interest" value={name} id={'interest-' + i} />{name}</label>
+      ))}
+    </div>
+  </fieldset>
+  <label class="field-wide">Message <textarea name="message" data-label="Message" rows="3" maxlength="800" placeholder="Tell us briefly about your organisation and how you would like to work together"></textarea></label>
+  <div class="consent field-wide"><input type="checkbox" name="consent" id={consentId} value="yes" required /><label for={consentId}>I agree to be contacted about this partnership enquiry. <a href="/privacy-policy">Privacy Policy</a></label></div>
+</FormActions>

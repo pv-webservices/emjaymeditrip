@@ -19,7 +19,7 @@ Use `npm run dev` during development. The production build writes to `dist/`.
 
 | Area | Routes |
 | --- | --- |
-| Main pages | `/`, `/about`, `/howwework`, `/hospital-network`, `/patient-services`, `/faq`, `/contact`, `/free-medical-opinion` |
+| Main pages | `/`, `/about`, `/howwework`, `/hospitals-and-doctors`, `/patient-services`, `/partner-with-us`, `/faq`, `/contact`, `/free-medical-opinion` |
 | Treatment directory | `/treatments` |
 | Specialties | `/treatments/orthopedics`, `/treatments/cardiology`, `/treatments/oncology`, `/treatments/nephrology`, `/treatments/liver-transplant`, `/treatments/dental-care`, `/treatments/ent`, `/treatments/plastic-surgery`, `/treatments/gastroenterology` |
 | Legal | `/privacy-policy`, `/terms-and-conditions`, `/disclaimer` |
@@ -34,7 +34,7 @@ Once the client confirms the existing approved destination and authorizes the co
 ## Release checks
 
 - Confirm the scope and evidence for the reported experience, ISO 9001:2015 certification, MSME registration, and applicable NABH/JCI accreditation at individual hospital campuses. Approve current hospital relationships and permission to use any partner names, marks and photographs. The site currently uses confirmed service and location facts.
-- Review privacy, terms and medical disclaimer text against actual data handling, provider sharing, retention and contact practices. Set `PUBLIC_LEGAL_APPROVED=true` after client approval and edits. The default review build emits page-level `noindex` and omits the sitemap directive from robots.txt. Set `PUBLIC_SITE_INDEXABLE=true` for the approved release.
+- Review privacy, terms and medical disclaimer text against actual data handling, provider sharing, retention and contact practices. The legal pages are published; have them reviewed by a lawyer. The default review build emits page-level `noindex` and omits the sitemap directive from robots.txt. Set `PUBLIC_SITE_INDEXABLE=true` for the approved release.
 - **Vercel:** `vercel.json` enables `cleanUrls` (the build writes `about.html` and similar, while links are extensionless), the 301 redirects and the security and cache headers. Vercel ignores `_redirects` and `_headers`. The build fails if `vercel.json` redirects drift from `src/data/redirects.mjs`.
 - Serve `dist/` with HTTPS, extensionless URLs and a 404 response using `404.html`. The site uses the current site’s `https://www.emjaymeditrip.com` canonical host. Confirm the preferred host and HTTPS redirect at deployment.
 - Configure HTTP 301s from `dist/_redirects` where the host supports that format, or port the rules from `src/data/redirects.mjs`. Current main pages keep their paths. Legacy treatment, service, partner-hospital and policy URLs with direct equivalents have explicit rules. Review other legacy URLs before cutover, including gallery, blog, partner intake, refund policy, and legacy specialties that have no equivalent in the approved brief. The static redirect HTML for migrated pages is a fallback where the host has yet to apply HTTP redirects.
@@ -77,3 +77,7 @@ The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller br
 - In Chromium, none of the 22 routes (21 content pages and the 404) overflowed horizontally at 320, 390, 768 or 1024px.
 - The mobile drawer (open, Treatments accordion, close, scroll position), the desktop mega menu, the themed select, and the WhatsApp form hand-off were checked in a browser.
 - Axe and Lighthouse have not been re-run since the redesign. The figures from the previous design no longer apply.
+
+## Translator
+
+The language picker (topbar and mobile menu) uses the Google Translate element. The Google script loads only after a visitor picks a non-English language; the choice is kept in Google's `googtrans` cookie. The CSP in `vercel.json` and `public/_headers` allows the Google Translate hosts.

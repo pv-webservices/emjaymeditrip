@@ -153,3 +153,29 @@
 @media (max-width: 900px) { .inner-hero-photo--compact { justify-self: start; } }
 .contact-social { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.25rem; margin-top: 1.5rem; padding: 1rem 1.2rem; border-radius: 18px; background: var(--paper); }
 .contact-social strong { color: var(--ink); }
+
+/* ---------- Patient services table ---------- */
+.service-table-wrap { padding: 0; overflow: hidden; border-radius: var(--radius-lg); }
+.service-table { width: 100%; border-collapse: collapse; }
+.service-table thead th { padding: 1rem 1.5rem; background: var(--ink); color: var(--white); font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; text-align: left; }
+.service-table tbody tr:nth-child(even) { background: var(--paper); }
+.service-table tbody th, .service-table td { padding: 1.1rem 1.5rem; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.service-table tbody th { width: 36%; color: var(--ink); font-size: 1.05rem; }
+.service-table tbody th .icon-chip { width: 44px; height: 44px; border-radius: 14px; margin-right: .9rem; vertical-align: middle; display: inline-grid; }
+.service-table td { color: var(--text); }
+@media (max-width: 640px) {
+  .service-table thead { display: none; }
+  .service-table tbody tr { display: block; padding: 1rem 1.1rem; border-top: 1px solid var(--line); }
+  .service-table tbody th, .service-table td { display: block; width: auto; padding: 0; border: 0; }
+  .service-table td { margin-top: .5rem; }
+}
+
+/* ---------- Hospitals & doctors ---------- */
+.city-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; padding: 1.1rem 1.4rem; border-radius: 20px; background: var(--mint); }
+.city-strip strong { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); }
+.city-strip strong svg { color: var(--green-ink); }
+.city-strip ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.city-strip li { padding: .35rem .9rem; border-radius: 999px; background: var(--white); color: var(--ink); font-weight: 600; font-size: .95rem; }
+.steps-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.steps-grid .feature-card { display: grid; gap: .75rem; align-content: start; }
+.actions--center { justify-content: center; margin-top: 2.5rem; }

@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/site';
+interface Props { mode: 'api' | 'direct'; subject: string; intro: string; note: string }
+const { mode, subject, intro, note } = Astro.props;
+const noteId = 'form-note-' + Math.random().toString(36).slice(2, 8);
+---
+<form class="enquiry-form" method="post" action="/api/enquiry" data-enquiry={mode} data-whatsapp={business.whatsapp} data-email={business.email}
+  data-subject={subject} data-intro={intro} aria-describedby={noteId}>
+  <p class="form-note" id={noteId}>{note}</p>
+  <fieldset class="form-fields" disabled>
+    <slot />
+    <div hidden><label>Website <input name="_website" tabindex="-1" autocomplete="off" /></label></div>
+    {mode === 'api'
+      ? <button class="button form-submit field-wide" type="submit"><Icon name="send" size={19} /><span>Submit</span></button>
+      : <div class="form-submit-row field-wide">
+          <button class="button button--wa form-submit" type="submit" data-channel="whatsapp"><Icon name="whatsapp" size={20} /><span>Send via WhatsApp</span></button>
+          <button class="button button--outline form-submit" type="submit" data-channel="email"><Icon name="mail" size={20} /><span>Send via Email</span></button>
+        </div>}
+  </fieldset>
+  <noscript><p class="form-notice">Enable JavaScript to use this form, or message us on <a href={business.whatsapp}>WhatsApp</a> or <a href={'mailto:' + business.email}>{business.email}</a>.</p></noscript>
+  <p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</form>
+<script>
+  import '../scripts/enquiry';
+</script>

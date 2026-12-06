@@ -10,12 +10,10 @@ export function getStaticPaths() {
 const policy = Astro.params.policy as keyof typeof legal;
 const path = '/' + policy as '/privacy-policy' | '/terms-and-conditions' | '/disclaimer';
 const [label, , description] = pageInfo[path];
-const approved = import.meta.env.PUBLIC_LEGAL_APPROVED === 'true';
 ---
-<Site path={path} noindex={!approved}>
+<Site path={path}>
   <InnerHero title={label} description={description} />
   <article class="wrap section legal-content">
-    {!approved && <p class="form-notice">Draft for client review before publication.</p>}
     {legal[policy].map(([heading, text]) => <section><h2>{heading}</h2><p>{text}</p></section>)}
   </article>
 </Site>

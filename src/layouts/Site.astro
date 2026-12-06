@@ -40,13 +40,7 @@ const org = {
   telephone: '+918699903616',
   email: business.email,
   sameAs: socialProfiles.map((profile) => profile.href),
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '#1394, Progressive Society, Sector 50B',
-    addressLocality: 'Chandigarh',
-    postalCode: '160047',
-    addressCountry: 'IN',
-  },
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
 };
 const schema = {
   '@context': 'https://schema.org',
@@ -96,6 +90,7 @@ const schema = {
   <Footer cta={footerCta} />
   <script>
     import '../scripts/site';
+    import '../scripts/translate';
   </script>
 </body>
 </html>

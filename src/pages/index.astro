@@ -6,11 +6,11 @@ import Photo from '../components/Photo.astro';
 import TreatmentCard from '../components/TreatmentCard.astro';
 import Faq from '../components/Faq.astro';
 import OpinionBand from '../components/OpinionBand.astro';
-import { business, enquiry, faqs, journey, support } from '../data/site';
+import { business, enquiry, faqs, journey, mailto, support } from '../data/site';
 import { treatments } from '../data/treatments';
 
 const trust = [
-  ['pin', 'India-based team', 'Chandigarh and Gurugram'],
+  ['pin', 'India-based team', 'Local support across India'],
   ['stethoscope', 'Specialist opinions', 'Discuss care options in India'],
   ['clipboard', 'Treatment planning', 'Request a preliminary estimate'],
   ['plane', 'Medical travel support', 'From arrival to your appointment'],
@@ -27,13 +27,13 @@ const criteria = [
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="hero-kicker"><Icon name="globe" size={16} /> Medical travel coordination in India</p>
-        <h1 id="home-title">World-class healthcare. <em>A journey without borders.</em></h1>
-        <p class="hero-lead">Connecting international patients with leading hospitals and specialists in India for quality, affordable medical treatment.</p>
+        <h1 id="home-title">Quality Healthcare in India. <em>Personalized Guidance at Every Step.</em></h1>
+        <p class="hero-lead">Emjay Meditrip helps international patients connect with suitable hospitals and specialists in India, while coordinating their medical travel journey.</p>
         <div class="actions">
           <Button href={enquiry}>Get Free Medical Opinion</Button>
           <Button href={business.whatsapp} variant="glass" lead="whatsapp" icon={false}>Chat on WhatsApp</Button>
         </div>
-        <p class="hero-call">Prefer to talk? Call <a class="tnum" href={business.tel}>{business.phone}</a></p>
+        <p class="hero-call">Prefer email? Write to <a href={mailto('Website enquiry')}>{business.email}</a></p>
       </div>
       <div class="hero-stage">
         <div class="hero-media" data-hero-media>
@@ -79,7 +79,7 @@ const criteria = [
       <div class="intro-copy" data-reveal>
         <p class="eyebrow">Medical tourism consultancy</p>
         <h2 id="about-heading">Your journey to better care <em>in India</em></h2>
-        <p class="lead">Emjay Meditrip is a medical tourism consultancy based in Chandigarh, with a branch in Gurugram. We help international patients request specialist opinions, plan hospital visits and coordinate travel in India.</p>
+        <p class="lead">Emjay Meditrip is a medical tourism consultancy based in India. We help international patients request specialist opinions, plan hospital visits and coordinate travel in India.</p>
         <ul class="intro-list">
           {support.slice(0, 4).map(({ icon, title, text }) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}
         </ul>
@@ -105,7 +105,7 @@ const criteria = [
           <p>Tell us what you need and we’ll point you to the right team.</p>
           <div class="treatments-help-links">
             <a href={business.whatsapp}><Icon name="whatsapp" size={20} /> Ask on WhatsApp</a>
-            <a href={business.tel}><Icon name="phone" size={20} /> <span class="tnum">{business.phone}</span></a>
+            <a href={mailto('Which specialty do I need?')}><Icon name="mail" size={20} /> Ask by email</a>
           </div>
         </div>
       </div>
@@ -153,11 +153,11 @@ const criteria = [
     <div class="wrap hospitals-grid">
       <div class="media hospitals-media" data-reveal><Photo name="hospital" alt="Illustrative view of a contemporary multispecialty hospital building" sizes="(max-width: 900px) 94vw, 46vw" /></div>
       <div class="hospitals-copy" data-reveal>
-        <p class="eyebrow">Our hospital network</p>
-        <h2 id="hospital-heading">Find the right hospital <em>for your care</em></h2>
+        <p class="eyebrow">Hospitals &amp; doctors</p>
+        <h2 id="hospital-heading">The right hospital and doctor <em>for your care</em></h2>
         <p class="lead">We help you explore multispecialty hospitals in India, ask about applicable accreditation and identify which facilities can support your specialist and travel needs.</p>
         <ul class="criteria-list">{criteria.map(([icon, title, text]) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}</ul>
-        <Button href="/hospital-network" variant="text">Explore our hospital network</Button>
+        <Button href="/hospitals-and-doctors" variant="text">Explore hospitals &amp; doctors</Button>
       </div>
     </div>
   </section>
@@ -177,9 +177,8 @@ const criteria = [
           <h2 id="contact-card-heading">Talk to our team in India</h2>
           <p>Questions about specialists, hospitals or travel? Reach us the way that suits you.</p>
           <div class="contact-card-links">
-            <a href={business.tel}><Icon name="phone" size={20} /><span><small>Call</small><span class="tnum">{business.phone}</span></span></a>
-            <a href={business.whatsapp}><Icon name="whatsapp" size={20} /><span><small>WhatsApp</small>Message us directly</span></a>
-            <a href={'mailto:' + business.email}><Icon name="mail" size={20} /><span><small>Email</small>{business.email}</span></a>
+            <a href={business.whatsapp}><Icon name="whatsapp" size={20} /><span><small>WhatsApp</small><span class="tnum">{business.phone}</span></span></a>
+            <a href={mailto('Website enquiry')}><Icon name="mail" size={20} /><span><small>Email</small>{business.email}</span></a>
           </div>
         </div>
       </aside>

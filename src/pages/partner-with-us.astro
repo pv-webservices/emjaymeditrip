@@ -1,0 +1,31 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import PartnerForm from '../components/PartnerForm.astro';
+import Icon from '../components/Icon.astro';
+import { business, mailto } from '../data/site';
+import { partnerBenefits } from '../data/partners';
+---
+<Site path="/partner-with-us">
+  <InnerHero label="Partner With Us" title="Partner with Emjay Meditrip" description="We work with hospitals, clinics, medical facilitators, insurers, employers and travel partners to help international patients access quality healthcare in India." />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <ul class="feature-grid">{partnerBenefits.map(({ icon, title, text }, i) => <li class={'card card--hover feature-card delay-' + (i % 4)} data-reveal><span class="icon-chip"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="partner-form">
+    <div class="wrap form-page-layout">
+      <div class="contact-details">
+        <h2>Tell us about your organisation</h2>
+        <p class="lead">Fill in the form and send it on WhatsApp or by email. Our partnerships team will get back to you.</p>
+        <div class="contact-icons">
+          <a class="contact-icon contact-icon--wa" href={business.whatsapp} aria-label="WhatsApp Emjay Meditrip"><Icon name="whatsapp" size={26} /><span>WhatsApp</span></a>
+          <a class="contact-icon contact-icon--mail" href={mailto('Partnership enquiry')} aria-label={'Email ' + business.email}><Icon name="mail" size={26} /><span>Email</span></a>
+        </div>
+      </div>
+      <div class="form-page-panel card"><h2>Partnership enquiry</h2><PartnerForm /></div>
+    </div>
+  </section>
+</Site>

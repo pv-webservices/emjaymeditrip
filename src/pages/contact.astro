@@ -3,9 +3,8 @@ import Site from '../layouts/Site.astro';
 import InnerHero from '../components/InnerHero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
-import Button from '../components/Button.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { business } from '../data/site';
+import { business, mailto } from '../data/site';
 ---
 <Site path="/contact">
   <InnerHero label="Contact Emjay Meditrip" title="Talk to our team in India" description="Ask about specialist opinions, hospital appointments or the practical details of travelling to India for care." photo="coordinator" alt="Emjay Meditrip patient-care coordinator smiling while on a call at her desk" />
@@ -14,35 +13,18 @@ import { business } from '../data/site';
     <div class="wrap form-page-layout">
       <div class="contact-details">
         <h2>Reach us directly</h2>
-        <address class="contact-list">
-          <a href={business.tel}><span class="icon-chip icon-chip--blue"><Icon name="phone" size={22} /></span><span><strong>Phone</strong><span class="tnum">{business.phone}</span></span></a>
-          <a href={'mailto:' + business.email}><span class="icon-chip icon-chip--blue"><Icon name="mail" size={22} /></span><span><strong>Email</strong>{business.email}</span></a>
-          <a href={business.map} target="_blank" rel="noopener"><span class="icon-chip"><Icon name="pin" size={22} /></span><span><strong>Chandigarh office</strong>{business.address}</span></a>
-          <p><span class="icon-chip"><Icon name="building" size={22} /></span><span><strong>Branch</strong>{business.branch}</span></p>
-        </address>
-        <div class="contact-actions">
-          <Button href={business.whatsapp} variant="wa" lead="whatsapp" icon={false}>Chat on WhatsApp</Button>
-          <Button href={business.tel} variant="outline" lead="phone" icon={false}>Call now</Button>
+        <div class="contact-icons">
+          <a class="contact-icon contact-icon--wa" href={business.whatsapp} aria-label="Chat with Emjay Meditrip on WhatsApp"><Icon name="whatsapp" size={30} /><span>WhatsApp</span></a>
+          <a class="contact-icon contact-icon--mail" href={mailto('Website enquiry')} aria-label={'Email Emjay Meditrip at ' + business.email}><Icon name="mail" size={30} /><span>Email</span></a>
         </div>
+        <address class="contact-list">
+          <a href={business.whatsapp}><span class="icon-chip icon-chip--blue"><Icon name="whatsapp" size={22} /></span><span><strong>WhatsApp</strong><span class="tnum">{business.phone}</span></span></a>
+          <a href={mailto('Website enquiry')}><span class="icon-chip icon-chip--blue"><Icon name="mail" size={22} /></span><span><strong>Email</strong>{business.email}</span></a>
+          <p><span class="icon-chip"><Icon name="pin" size={22} /></span><span><strong>Office</strong>Based in {business.address}</span></p>
+        </address>
         <div class="contact-social"><strong>Follow Emjay Meditrip</strong><SocialLinks class="social-links--outline" size={18} label="Social media" /></div>
       </div>
       <div class="form-page-panel card"><h2>Send an enquiry</h2><EnquiryForm /></div>
-    </div>
-  </section>
-
-  <section class="section section--paper">
-    <div class="wrap map-grid">
-      <div>
-        <p class="eyebrow">Chandigarh office</p>
-        <h2>Find us in <em>Sector 50B</em></h2>
-        <p class="lead">{business.address}</p>
-        <Button href={business.map} variant="outline" icon="external">Open in Google Maps</Button>
-      </div>
-      <div class="map-preview" data-map data-location={business.address}>
-        <Icon name="pin" size={44} />
-        <p>Emjay Meditrip<br /><span>Sector 50B, Chandigarh</span></p>
-        <button class="button button--sm" type="button" hidden><span>Load Google Maps</span><Icon name="arrow" size={16} class="icon-end" /></button>
-      </div>
     </div>
   </section>
 </Site>
