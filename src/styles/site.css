@@ -125,7 +125,7 @@ main:focus { outline: none; }
 .button--outline { --bg: transparent; --fg: var(--ink); --bd: #bfcbcf; --fill: var(--ink); }
 .button--light { --bg: var(--white); --fg: var(--ink); --fill: var(--green); --fill-fg: var(--ink); }
 .button--glass { --bg: rgb(255 255 255 / .1); --fg: var(--white); --bd: rgb(255 255 255 / .42); --fill: var(--white); --fill-fg: var(--ink); }
-.button--wa { --bg: var(--wa); --fg: #053319; --fill: #1aa851; --fill-fg: var(--white); }
+.button--wa { --bg: var(--wa); --fg: #053319; --fill: #1aa851; --fill-fg: #031f0f; }
 .button--sm { min-height: 44px; padding: .55rem 1.1rem; font-size: .95rem; }
 .button--block { width: 100%; }
 .text-link {
@@ -506,7 +506,7 @@ body > .skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-fram
 
 /* ---------- WhatsApp / Email contact icons ---------- */
 .icon-btn--wa { background: var(--wa); border-color: var(--wa); color: #053319; }
-.icon-btn--wa:hover { background: #1aa851; border-color: #1aa851; color: var(--white); }
+.icon-btn--wa:hover { background: #1aa851; border-color: #1aa851; color: #031f0f; }
 .contact-icons, .footer-icons { display: flex; flex-wrap: wrap; gap: .9rem; }
 .contact-icons { margin-block: .25rem 1.5rem; }
 .footer-icons { margin-top: 1.25rem; }
@@ -540,3 +540,15 @@ body > .skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-fram
 .nav-cta span { white-space: nowrap; }
 .footer-icons .contact-icon svg { color: inherit; margin: 0; }
 @media (max-width: 480px) { .social-links--topbar { display: none; } }
+
+/* Buttons and contact icons keep their own text colour, even inside areas that restyle links
+   (e.g. `.site-footer a`, `.topbar a`), so text never ends up light grey on a white button. */
+.button.button { color: var(--fg); }
+.button.button:hover { color: var(--fill-fg); }
+.contact-icon.contact-icon--wa, .contact-icon.contact-icon--wa:hover { color: #053319; }
+.contact-icon.contact-icon--mail, .contact-icon.contact-icon--mail:hover { color: var(--white); }
+/* The footer CTA headline is a real heading, not one of the small uppercase column titles. */
+.site-footer .footer-cta h2 {
+  margin: 0; font: 560 clamp(1.75rem, 1.3rem + 1.9vw, 2.8rem)/1.14 var(--serif);
+  letter-spacing: -.018em; text-transform: none; color: var(--white);
+}
