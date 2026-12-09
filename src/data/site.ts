@@ -10,16 +10,17 @@ export const business = {
 export const mailto = (subject: string): string => 'mailto:' + business.email + '?subject=' + encodeURIComponent(subject);
 
 export const socialProfiles = [
+  { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/emja.ymeditrip/' },
   { icon: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/people/Emjaymeditrip/61596394092790/' },
   { icon: 'x', label: 'X', href: 'https://x.com/emjaymeditnthe' },
   { icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@emjaymeditrip' },
-  // Add LinkedIn and Instagram here once the client shares the profile URLs (icons already exist in public/social-icons).
+  // Add LinkedIn here once the client shares the profile URL (icon already exists in public/social-icons).
 ];
 
 export const pageInfo = {
   '/': ['Home', 'Medical Tourism in India', 'Emjay Meditrip helps international patients coordinate specialist opinions, hospital appointments and medical travel in India.'],
   '/about': ['About EMJAY', 'About Our Medical Travel Consultancy', 'Meet Emjay Meditrip, an India-based medical tourism consultancy, and learn how we support international patients.'],
-  '/treatments': ['Treatments', 'Medical Specialties and Treatments in India', 'Explore twelve medical specialties and learn how to request a specialist opinion or plan a hospital consultation in India.'],
+  '/treatments': ['Treatments', 'Medical Specialties and Treatments in India', 'Explore fifteen medical specialties and learn how to request a specialist opinion or plan a hospital consultation in India.'],
   '/howwework': ['How We Work', 'How Medical Travel to India Works', 'Follow the steps from your first medical enquiry to specialist review, treatment planning, travel and hospital consultation in India.'],
   '/hospitals-and-doctors': ['Hospitals & Doctors', 'Hospitals and Doctors in India', 'See how Emjay Meditrip connects international patients with accredited hospitals and experienced specialists in India, and request hospital and doctor profiles for your case.'],
   '/patient-services': ['Patient Services', 'International Patient Services in India', 'Get help coordinating medical opinions, hospital appointments, travel, accommodation and practical support during your stay in India.'],
@@ -61,6 +62,7 @@ export const faqs = [
   { group: 'Treatment costs', question: 'Can I get a treatment cost estimate before I travel?', answer: 'We can help request a preliminary estimate from the hospital. Ask what is included and allow for changes if assessment, tests or the treatment plan differ after you arrive.' },
   { group: 'Hospital selection', question: 'How do you help me choose a hospital?', answer: 'We discuss your specialty, preferred location and practical needs. We can help you ask about the appropriate care team, applicable accreditation and appointment availability.', link: ['/hospitals-and-doctors', 'Hospitals & doctors'] },
   { group: 'Medical travel', question: 'Will you assist with travel arrangements?', answer: 'We can help coordinate airport arrival, accommodation and local transport around your appointments. Confirm travel and entry requirements with the appropriate authorities before booking.', link: ['/patient-services', 'International patient services'] },
+  { group: 'Medical travel', question: 'Can you arrange an air ambulance?', answer: 'Yes. If a patient is too unwell to travel on a scheduled flight, we help arrange an air ambulance with a medical team on board and coordinate admission with the hospital in India. Share the patient’s condition and location on WhatsApp so we can check options and costs.', link: ['/contact', 'Contact our team'] },
   { group: 'Accommodation', question: 'Can a family member accompany me?', answer: 'Tell us who plans to travel with you so we can discuss accommodation and transport needs. Check the hospital’s visitor rules and each traveller’s entry requirements before booking.' },
   { group: 'General enquiries', question: 'How do I contact Emjay Meditrip?', answer: 'Message us on WhatsApp at +91 8699903616, email emjaymeditrip@gmail.com or use the WhatsApp and email buttons on our contact page.', link: ['/contact', 'Contact details'] },
   { group: 'Treatment planning', question: 'What information do I need for my first enquiry?', answer: 'Share your name, email, phone number with country code, country, preferred specialty and a short message. Keep medical records, passport information and other confidential documents out of your initial enquiry.' },

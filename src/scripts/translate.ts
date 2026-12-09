@@ -43,9 +43,15 @@ function loadGoogleTranslate(): void {
 }
 
 const pickers = [...document.querySelectorAll<HTMLSelectElement>('[data-lang-picker]')];
-const active = currentLanguage();
+const offered = new Set(pickers.flatMap((picker) => [...picker.options].map((option) => option.value)));
+let active = currentLanguage();
+// A language chosen before the list was shortened falls back to the English default.
+if (pickers.length && !offered.has(active)) {
+  writeCookie('', 0);
+  active = 'en';
+}
 for (const picker of pickers) {
-  if ([...picker.options].some((option) => option.value === active)) picker.value = active;
+  picker.value = active;
   picker.addEventListener('change', () => {
     const language = picker.value;
     if (language === 'en') writeCookie('', 0);

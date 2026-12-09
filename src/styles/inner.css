@@ -171,6 +171,16 @@
 }
 
 /* ---------- Hospitals & doctors ---------- */
+/* Hospital groups with links to their official websites. */
+.hospital-list-title { margin-top: clamp(2.5rem, 5vw, 3.5rem); font: 600 clamp(1.3rem, 1.1rem + .6vw, 1.6rem)/1.25 var(--serif); color: var(--ink); }
+.hospital-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1.1rem; }
+.hospital-link { display: flex; align-items: center; gap: .9rem; height: 100%; padding: 1rem 1.15rem; color: inherit; text-decoration: none; }
+.hospital-link strong { display: block; color: var(--ink); font-size: 1.05rem; }
+.hospital-link small { display: block; color: var(--text); font-size: .9rem; }
+.hospital-link-arrow { margin-left: auto; flex: none; color: var(--blue-ink); transition: transform .3s var(--ease); }
+.hospital-link:hover .hospital-link-arrow { transform: translate(2px, -2px); }
+@media (max-width: 900px) { .hospital-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .hospital-list { grid-template-columns: 1fr; } }
 .city-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; padding: 1.1rem 1.4rem; border-radius: 20px; background: var(--mint); }
 .city-strip strong { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); }
 .city-strip strong svg { color: var(--green-ink); }

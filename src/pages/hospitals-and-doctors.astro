@@ -8,6 +8,7 @@ import Photo from '../components/Photo.astro';
 import TreatmentCard from '../components/TreatmentCard.astro';
 import { business, mailto } from '../data/site';
 import { treatments } from '../data/treatments';
+import { hospitals } from '../data/hospitals';
 
 const standards = [
   ['shield', 'Accredited hospitals', 'We work with multispecialty hospitals holding recognised accreditation such as NABH (India) or JCI (international). Ask us to confirm the accreditation of the specific campus.'],
@@ -34,6 +35,16 @@ const steps = [
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">Our hospitals</p><h2>Hospitals we <em>work with</em></h2><p class="lead">We help you choose from leading multispecialty and super-specialty hospitals in India's major medical cities.</p></div></div>
       <ul class="feature-grid">{standards.map(([icon, title, text], i) => <li class={'card card--hover feature-card delay-' + i} data-reveal><span class="icon-chip"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+      <h3 class="hospital-list-title" data-reveal>Leading hospitals in our network</h3>
+      <ul class="hospital-list">
+        {hospitals.map(({ name, location, href }, i) => <li class={'delay-' + (i % 3)} data-reveal>
+          <a class="card card--hover hospital-link" href={href} target="_blank" rel="noopener">
+            <span class="icon-chip"><Icon name="hospital" size={22} /></span>
+            <span><strong translate="no">{name}</strong><small>{location}</small></span>
+            <Icon name="external" size={18} class="hospital-link-arrow" /><span class="sr-only"> (official website, opens in a new tab)</span>
+          </a>
+        </li>)}
+      </ul>
       <div class="city-strip" data-reveal>
         <strong><Icon name="pin" size={20} /> Medical cities</strong>
         <ul>{cities.map((city) => <li>{city}</li>)}</ul>

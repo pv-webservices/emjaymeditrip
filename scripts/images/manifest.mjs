@@ -52,6 +52,18 @@ export const imageTasks = [
     prompt: 'Photograph of an Indian specialist doctor in a white coat sitting at a desk in a modern clinic office, attentively reviewing generic medical scan images '
       + 'on a large monitor while taking notes, a video-call window visible but blurred on a second screen. Shot from a three-quarter angle, soft daylight. ' + style,
   },
+  {
+    name: 'air-ambulance',
+    purpose: 'Homepage air ambulance band: shows that air ambulance transfers can be arranged.',
+    placement: 'feature',
+    orientation: 'landscape',
+    traits: ['photoreal-detail'],
+    widths: [640, 1024, 1536],
+    prompt: 'Wide editorial photograph of a modern white air ambulance helicopter with a red medical stripe and a plain red cross, parked on the rooftop helipad of a contemporary hospital in India '
+      + 'at golden hour, rotor blades still, side door open showing a stretcher and medical equipment inside. Two paramedics in dark flight suits and a doctor in a white coat '
+      + 'stand calmly beside a wheeled stretcher. The helicopter sits in the right two-thirds of the frame; the left third is open evening sky over a softly blurred city skyline, leaving clean negative space. '
+      + 'Eye-level, 35mm lens. ' + style,
+  },
   // Specialty cards + specialty page heroes for the five specialties added from the client corrections doc.
   ...[
     ['bone-marrow-transplant', 'Close-up photograph of a clinician in a white coat holding a small rack of unlabelled blood sample tubes beside a microscope in a bright, clean haematology laboratory; '
@@ -64,6 +76,13 @@ export const imageTasks = [
       + 'a softly blurred chest X-ray on a lightbox behind, bright modern clinic.'],
     ['fertility-ivf', 'Photograph of a warm, hopeful consultation: a smiling Indian female fertility specialist in a white coat explaining a simple diagram on a tablet to a happy couple '
       + 'seen from over their shoulders, faces of the couple not visible, bright modern clinic with plants.'],
+    // Added from the December client feedback.
+    ['heart-transplant', 'Close-up photograph of the hands of a cardiac surgeon in a white coat holding a detailed human heart anatomy teaching model with visible major vessels, '
+      + 'a softly blurred cardiac monitor and echo image in the background of a modern cardiac clinic.'],
+    ['prostate-cancer', 'Photograph of a calm consultation: an Indian male urologist-oncologist in a white coat pointing with a pen to a male pelvic anatomy teaching model showing the prostate and bladder, '
+      + 'a light-blue awareness ribbon pinned to his coat, an older patient seen from behind the shoulder, bright modern clinic.'],
+    ['multivisceral-transplant', 'Close-up photograph of a transplant surgeon in a white coat holding a detailed human abdominal organs anatomy teaching model showing the small intestine, '
+      + 'stomach, liver and pancreas, in a bright modern transplant clinic, softly blurred medical scans on a lightbox behind.'],
   ].map(([name, prompt]) => ({
     name,
     purpose: 'Specialty card image and specialty page hero.',

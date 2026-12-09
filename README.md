@@ -21,7 +21,7 @@ Use `npm run dev` during development. The production build writes to `dist/`.
 | --- | --- |
 | Main pages | `/`, `/about`, `/howwework`, `/hospitals-and-doctors`, `/patient-services`, `/partner-with-us`, `/faq`, `/contact`, `/free-medical-opinion` |
 | Treatment directory | `/treatments` |
-| Specialties | `/treatments/orthopedics`, `/treatments/cardiology`, `/treatments/oncology`, `/treatments/nephrology`, `/treatments/liver-transplant`, `/treatments/dental-care`, `/treatments/ent`, `/treatments/plastic-surgery`, `/treatments/gastroenterology` |
+| Specialties | Fifteen pages generated from `src/data/treatments.ts` at `/treatments/<slug>`, including `heart-transplant`, `prostate-cancer` and `multivisceral-transplant` |
 | Legal | `/privacy-policy`, `/terms-and-conditions`, `/disclaimer` |
 | Other | Custom 404, `/sitemap.xml`, `/robots.txt` |
 
@@ -68,7 +68,7 @@ Phones and visitors with Data Saver or reduced-motion settings keep the poster i
 
 ## Imagery
 
-The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller brand mark and favicon are derived from that file. Photography in `public/images/` was generated for the site, including the generic hospital exterior. The redesign adds the four images listed above and reuses all existing specialty and support photos. The four footer profiles match the supplied social links and current company website. A company-specific LinkedIn profile URL is pending.
+The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller brand mark and favicon are derived from that file. Photography in `public/images/` was generated for the site, including the generic hospital exterior. The redesign adds the four images listed above and reuses all existing specialty and support photos. The social links (Instagram, Facebook, X, YouTube) are set in `src/data/site.ts`. A company-specific LinkedIn profile URL is pending. The homepage air ambulance photo and the three newest specialty photos are generated from `scripts/images/manifest.mjs`. The Hospitals & Doctors page links six hospital groups (`src/data/hospitals.ts`) to their official websites, by name only, with no logos.
 
 ## Local verification
 
@@ -80,4 +80,4 @@ The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller br
 
 ## Translator
 
-The language picker (topbar and mobile menu) uses the Google Translate element. The Google script loads only after a visitor picks a non-English language; the choice is kept in Google's `googtrans` cookie. The CSP in `vercel.json` and `public/_headers` allows the Google Translate hosts.
+The language picker (topbar and mobile menu) offers English (default), Arabic and Russian, set in `src/data/languages.ts`, and uses the Google Translate element. Arabic text is translated but the layout stays left-to-right. The Google script loads only after a visitor picks a non-English language; the choice is kept in Google's `googtrans` cookie. The CSP in `vercel.json` and `public/_headers` allows the Google Translate hosts.

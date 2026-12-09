@@ -1,21 +1,6 @@
-/** Languages offered by the site translator: [Google Translate code, native name]. */
+/** Languages offered by the site translator: [Google Translate code, native name]. English is the default. */
 export const languages: [string, string][] = [
   ['en', 'English'],
   ['ar', 'العربية (Arabic)'],
-  ['fr', 'Français (French)'],
   ['ru', 'Русский (Russian)'],
-  ['es', 'Español (Spanish)'],
-  ['pt', 'Português (Portuguese)'],
-  ['bn', 'বাংলা (Bengali)'],
-  ['ne', 'नेपाली (Nepali)'],
-  ['hi', 'हिन्दी (Hindi)'],
-  ['fa', 'فارسی (Persian)'],
-  ['uz', 'Oʻzbek (Uzbek)'],
-  ['kk', 'Қазақ (Kazakh)'],
-  ['tr', 'Türkçe (Turkish)'],
-  ['sw', 'Kiswahili (Swahili)'],
-  ['am', 'አማርኛ (Amharic)'],
-  ['so', 'Soomaali (Somali)'],
-  ['my', 'မြန်မာ (Burmese)'],
-  ['zh-CN', '中文 (Chinese)'],
 ];
