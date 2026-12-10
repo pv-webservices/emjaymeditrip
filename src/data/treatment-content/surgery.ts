@@ -1,0 +1,76 @@
+import type { Treatment } from './types';
+
+export const surgery: Treatment[] = [
+  {
+    slug: 'orthopedics', name: 'Orthopedics and Joint Replacement', icon: 'bone', photo: 'orthopedics',
+    alt: 'Person holding their knee, with the joint highlighted',
+    description: 'Hip and knee replacement, bone and joint conditions, and muscle and cartilage concerns.',
+    seoTitle: 'Knee Replacement, Hip Replacement and Orthopedic Surgery in India',
+    seoDescription: 'Orthopedic surgery in India: total knee replacement, hip replacement, robotic joint surgery, arthroscopy and sports injury care for international patients.',
+    overview: 'Orthopedic specialists assess concerns involving bones, joints, muscles and cartilage. If limited mobility or joint pain has prompted you to explore care in India, we can help arrange a specialist review and plan around your visit.',
+    about: [
+      'Orthopedics treats the musculoskeletal system: bones, joints, ligaments, tendons and muscles. Orthopedic surgeons treat arthritis, injuries, deformities and bone infections, with or without surgery.',
+      'Joint replacement (arthroplasty) is one of the most common reasons patients travel to India. Worn hip or knee surfaces are replaced with metal, ceramic or plastic implants. Many hospitals now offer computer-navigated and robotic-assisted joint replacement, followed by a structured physiotherapy programme.',
+    ],
+    conditions: ['Knee and hip osteoarthritis', 'Rheumatoid arthritis', 'Avascular necrosis of the hip', 'Sports injuries: ACL, meniscus and rotator cuff tears', 'Shoulder pain and frozen shoulder', 'Fractures and non-healing fractures', 'Bone deformities in children and adults', 'Failed previous joint replacement'],
+    procedures: [
+      ['Total knee replacement (TKR)', 'Worn knee surfaces are replaced with an implant to relieve pain and restore movement. One or both knees can be treated.'],
+      ['Partial knee replacement', 'Only the damaged part of the knee is replaced, which may mean faster recovery for suitable patients.'],
+      ['Total hip replacement (THR)', 'The ball and socket of the hip are replaced to relieve arthritis pain and improve walking.'],
+      ['Robotic-assisted joint replacement', 'Robotic systems help plan and position the implant precisely, available at selected hospitals.'],
+      ['Arthroscopy and ligament reconstruction', 'Keyhole surgery for ACL reconstruction, meniscus repair and shoulder injuries.'],
+      ['Revision joint replacement', 'Replacement of a worn, loose or infected implant from a previous operation.'],
+    ],
+    diagnosis: ['X-rays of the joint', 'MRI scan for ligaments and cartilage', 'CT scan for surgical planning', 'Bone density (DEXA) scan', 'Blood tests for infection and inflammation'],
+    stay: [['Knee or hip replacement', 'About 3–5 days in hospital, around 2–3 weeks in India'], ['Both knees', 'About 5–7 days in hospital, around 3 weeks in India'], ['Arthroscopy', 'Usually 1–2 days in hospital']],
+    whyIndia: [
+      ['Experienced joint surgeons', 'Leading orthopedic departments perform large numbers of knee and hip replacements every year.'],
+      ['Implant choice', 'Ask the surgeon which implant brands and types are offered and how they compare.'],
+      ['Physiotherapy built in', 'Rehabilitation starts in hospital and continues before you fly home.'],
+    ],
+    prepare: 'An orthopedic team may ask about daily activity, previous treatments and existing scans through a secure channel. Let us know if you need accessible transport.',
+    faqs: [
+      { question: 'Can I plan my return flight before a joint consultation?', answer: 'Ask the treating team about mobility and clearance to travel before committing to a return date.' },
+      { question: 'What is the cost of knee replacement in India?', answer: 'It depends on the hospital, the implant chosen and whether one or both knees are treated. We request written estimates that show the implant and what is included.' },
+      { question: 'Can both knees be replaced at the same time?', answer: 'Some patients have both knees replaced in one operation. The surgeon decides based on your health and fitness.' },
+      { question: 'How soon can I walk after knee replacement?', answer: 'Most patients stand and walk with support within a day or two, guided by the physiotherapy team.' },
+    ],
+    related: ['neurosurgery', 'cardiology', 'nephrology'],
+  },
+  {
+    slug: 'neurosurgery', name: 'Neurosurgery and Spine Surgery', icon: 'brain', photo: 'neurosurgery',
+    alt: 'Neurosurgeon holding a brain and spine teaching model in front of MRI scans',
+    description: 'Brain, spine and nerve specialist opinions, including spine surgery evaluation.',
+    seoTitle: 'Brain Tumour Surgery and Spine Surgery in India: Neurosurgery Treatment',
+    seoDescription: 'Neurosurgery in India: brain tumour surgery, spine surgery, disc replacement, spinal fusion, DBS and epilepsy surgery for international patients. Free opinion.',
+    overview: 'Neurosurgeons and spine specialists assess conditions of the brain, spinal cord and nerves. We help direct your reports to the appropriate team and coordinate consultations and travel around a proposed review.',
+    about: [
+      'Neurosurgery is the surgical treatment of conditions affecting the brain, spinal cord and nerves. Neurologists diagnose and manage these conditions with medicines, and work with neurosurgeons when surgery may help.',
+      'Spine surgery treats problems such as slipped discs, narrowing of the spinal canal and instability. Many operations are now done with minimally invasive and endoscopic techniques. Leading centres also use neuronavigation, intraoperative monitoring and, in some cases, radiosurgery for brain tumours.',
+    ],
+    conditions: ['Brain tumours, benign and malignant', 'Slipped (herniated) disc and sciatica', 'Spinal stenosis and spondylolisthesis', 'Neck pain with nerve compression (cervical myelopathy)', 'Brain aneurysms and vascular malformations', 'Epilepsy not controlled by medicines', 'Parkinson’s disease and movement disorders', 'Hydrocephalus and spinal deformities (scoliosis)'],
+    procedures: [
+      ['Brain tumour surgery', 'Removal of tumours using microscopes, neuronavigation and monitoring to protect healthy brain tissue.'],
+      ['Minimally invasive spine surgery', 'Microdiscectomy and endoscopic surgery through small incisions for disc and nerve problems.'],
+      ['Spinal fusion and disc replacement', 'Stabilises or replaces damaged spinal segments to relieve pain and protect nerves.'],
+      ['Deep brain stimulation (DBS)', 'Implanted electrodes help control symptoms of Parkinson’s disease and some movement disorders.'],
+      ['Epilepsy surgery', 'For selected patients whose seizures are not controlled by medicines, after detailed evaluation.'],
+      ['Aneurysm clipping and coiling', 'Surgery or a catheter procedure to treat weakened blood vessels in the brain.'],
+    ],
+    diagnosis: ['MRI of the brain or spine', 'CT scan', 'EEG and video EEG', 'Nerve conduction studies and EMG', 'Cerebral angiography', 'PET scan for some tumours'],
+    stay: [['Spine surgery', 'About 3–7 days in hospital, around 2–3 weeks in India'], ['Brain surgery', 'About 7–10 days in hospital, around 3–4 weeks in India'], ['Rehabilitation', 'Physiotherapy starts in hospital']],
+    whyIndia: [
+      ['Advanced neurosurgical technology', 'Neuronavigation, intraoperative monitoring and radiosurgery are available at leading centres.'],
+      ['Minimally invasive spine care', 'Many spine conditions can be treated through small incisions with faster recovery.'],
+      ['Neuro-rehabilitation', 'Physiotherapy and rehabilitation teams support recovery before you go home.'],
+    ],
+    prepare: 'The team may request MRI or CT scans and previous reports through a secure channel. Ask your current doctor about fitness to travel.',
+    faqs: [
+      { question: 'Will I be able to fly home soon after spine surgery?', answer: 'Ask the treating surgeon about recovery and clearance to fly before booking a return date.' },
+      { question: 'Does every slipped disc need surgery?', answer: 'No. Many improve with medicines, physiotherapy or injections. Surgery is considered when pain or weakness persists or nerves are at risk.' },
+      { question: 'What is the cost of brain tumour surgery in India?', answer: 'It depends on the tumour, the type of surgery and further treatment such as radiation. We request written estimates once a neurosurgeon has reviewed your MRI.' },
+      { question: 'Should I send my MRI images or only the report?', answer: 'Send both if you can. Surgeons usually want to see the images themselves. We can tell you how to share them securely.' },
+    ],
+    related: ['orthopedics', 'oncology', 'cardiology'],
+  },
+];

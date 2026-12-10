@@ -63,15 +63,15 @@ const criteria = [
     </div>
   </section>
 
-  <div class="wrap trust-wrap">
-    <ul class="trust-strip" aria-label="How Emjay Meditrip supports you">
-      {trust.map(([icon, title, detail]) => <li><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><div><strong>{title}</strong><span>{detail}</span></div></li>)}
-    </ul>
-  </div>
-
   <!-- AIR AMBULANCE -->
-  <section class="section air" id="air-ambulance" aria-labelledby="air-heading">
-    <div class="wrap air-grid">
+  <section class="section air" aria-labelledby="air-heading">
+    <!-- Trust strip: sits across the hero edge, on the dark band, so no white shows behind it -->
+    <div class="wrap trust-wrap">
+      <ul class="trust-strip" aria-label="How Emjay Meditrip supports you">
+        {trust.map(([icon, title, detail]) => <li><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><div><strong>{title}</strong><span>{detail}</span></div></li>)}
+      </ul>
+    </div>
+    <div class="wrap air-grid" id="air-ambulance">
       <div class="air-copy" data-reveal>
         <p class="air-badge"><span class="air-pulse" aria-hidden="true"></span> Air ambulance facility available</p>
         <h2 id="air-heading">Too unwell to fly? <em>We arrange an air ambulance.</em></h2>
@@ -122,6 +122,7 @@ const criteria = [
   <section class="section section--paper treatments" aria-labelledby="treatments-heading">
     <div class="wrap treatments-bento">
       <div class="treatments-intro" style={'--rows: ' + Math.ceil(treatments.length / 3)}>
+        <div class="treatments-intro-inner">
         <div>
         <p class="eyebrow eyebrow--light">Our treatments</p>
         <h2 id="treatments-heading">Comprehensive care across key specialties</h2>
@@ -137,6 +138,7 @@ const criteria = [
             <a href={business.whatsapp}><Icon name="whatsapp" size={20} /> Ask on WhatsApp</a>
             <a href={mailto('Which specialty do I need?')}><Icon name="mail" size={20} /> Ask by email</a>
           </div>
+        </div>
         </div>
       </div>
       {treatments.map((item, i) => <TreatmentCard item={item} delay={i} />)}
@@ -187,7 +189,7 @@ const criteria = [
         <h2 id="hospital-heading">The right hospital and doctor <em>for your care</em></h2>
         <p class="lead">We help you explore multispecialty hospitals in India, ask about applicable accreditation and identify which facilities can support your specialist and travel needs.</p>
         <ul class="criteria-list">{criteria.map(([icon, title, text]) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}</ul>
-        <ul class="hospital-chips" aria-label="Leading hospitals in our network">{hospitals.map(({ name, href }) => <li><a href={href} target="_blank" rel="noopener" translate="no">{name}<Icon name="external" size={14} /></a></li>)}</ul>
+        <ul class="hospital-logos" aria-label="Leading hospitals in our network">{hospitals.map(({ name, href, logo, width, height }) => <li><a href={href} target="_blank" rel="noopener" title={name}><img src={logo} width={width} height={height} alt={name} loading="lazy" decoding="async" /></a></li>)}</ul>
         <Button href="/hospitals-and-doctors" variant="text">Explore hospitals &amp; doctors</Button>
       </div>
     </div>

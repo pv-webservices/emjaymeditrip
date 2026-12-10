@@ -274,10 +274,15 @@ img.focus-top { object-position: 50% 6%; }
 .icon-btn--solid { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .icon-btn--solid:hover { background: var(--blue-ink); border-color: var(--blue-ink); color: var(--white); }
 @media (min-width: 700px) { .nav-cta { display: inline-flex; } }
-@media (min-width: 1200px) {
+/* Desktop menu from 1320px (the full menu plus the call-to-action needs about that width); keep in step with src/scripts/site.ts. */
+@media (min-width: 1320px) {
   .site-nav { display: block; }
   .nav-actions { margin-left: 0; }
   .menu-toggle, .nav-call { display: none; }
+}
+@media (min-width: 1320px) and (max-width: 1440px) {
+  .navbar { gap: .6rem; }
+  .nav-link { padding-inline: .6rem; font-size: .95rem; }
 }
 @media (max-width: 420px) {
   :root { --header: 68px; }

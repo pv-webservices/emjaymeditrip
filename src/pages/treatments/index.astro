@@ -3,14 +3,28 @@ import Site from '../../layouts/Site.astro';
 import InnerHero from '../../components/InnerHero.astro';
 import TreatmentCard from '../../components/TreatmentCard.astro';
 import OpinionBand from '../../components/OpinionBand.astro';
+import Icon from '../../components/Icon.astro';
 import { treatments } from '../../data/treatments';
+
+const reasons = [
+  ['shield', 'Accredited hospitals', 'Leading hospitals hold NABH or JCI accreditation and have international patient departments.'],
+  ['award', 'Experienced specialists', 'Senior surgeons and physicians with super-specialty training see large numbers of patients in their field.'],
+  ['calendar', 'Shorter waiting times', 'Consultations and planned procedures can often be scheduled within days or weeks of a decision.'],
+  ['languages', 'English-speaking care', 'Doctors and staff speak English, and we arrange translation in other languages when needed.'],
+];
 ---
 <Site path="/treatments" footerCta={false}>
   <InnerHero label="Medical specialties" title="Explore treatments in India" description="Find the right specialty for your enquiry and learn what to prepare for a first conversation with a specialist." photo="hero" alt="Doctor meeting with two international patients" cta />
   <section class="section" aria-labelledby="all-heading">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">{treatments.length} specialties</p><h2 id="all-heading">Specialist care <em>we coordinate</em></h2><p class="lead">We coordinate specialist opinions and hospital visits for a range of medical needs.</p></div></div>
+      <div class="section-head"><div><p class="eyebrow">{treatments.length} specialties</p><h2 id="all-heading">Medical treatment in India <em>we coordinate</em></h2><p class="lead">From heart surgery and cancer treatment to organ transplants, joint replacement and IVF, we coordinate specialist opinions, written estimates and hospital visits for international patients.</p></div></div>
       <div class="directory-grid">{treatments.map((item, i) => <TreatmentCard item={item} delay={i % 3} />)}</div>
+    </div>
+  </section>
+  <section class="section section--paper" aria-labelledby="why-heading">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Why India</p><h2 id="why-heading">Why international patients choose <em>treatment in India</em></h2><p class="lead">India is one of the leading destinations for medical tourism, with patients travelling from Africa, the Middle East, Central Asia and beyond for specialist care.</p></div></div>
+      <ul class="feature-grid">{reasons.map(([icon, title, text], i) => <li class={'card feature-card delay-' + i} data-reveal><span class="icon-chip"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
     </div>
   </section>
   <OpinionBand />

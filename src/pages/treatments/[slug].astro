@@ -6,7 +6,7 @@ import Icon from '../../components/Icon.astro';
 import TreatmentCard from '../../components/TreatmentCard.astro';
 import Faq from '../../components/Faq.astro';
 import OpinionBand from '../../components/OpinionBand.astro';
-import { enquiry } from '../../data/site';
+import { business, enquiry } from '../../data/site';
 import { treatments, treatmentPath, type Treatment } from '../../data/treatments';
 
 export function getStaticPaths() {
@@ -15,24 +15,55 @@ export function getStaticPaths() {
 const { item } = Astro.props as { item: Treatment };
 const href = enquiry + '?specialty=' + item.slug + '#enquiry';
 const related = item.related.map((slug) => treatments.find((treatment) => treatment.slug === slug)!);
+const whatsapp = business.whatsapp + '?text=' + encodeURIComponent('Hello Emjay Meditrip, I would like an opinion on ' + item.name + ' in India.');
 ---
-<Site path={treatmentPath(item.slug)} title={item.name + ' Consultations in India'} description={item.description}
-  label={item.name} parent={['/treatments', 'Treatments']} service={item.name + ' consultation coordination'} footerCta={false}>
+<Site path={treatmentPath(item.slug)} title={item.seoTitle} description={item.seoDescription}
+  label={item.name} parent={['/treatments', 'Treatments']} service={item.name + ' in India for international patients'} faq={item.faqs} footerCta={false}>
   <InnerHero label="Medical specialties" title={item.name + ' in India'} description={item.description} photo={item.photo} alt={item.alt} cta href={href} />
 
-  <section class="section">
+  <section class="section" aria-labelledby="about-heading">
     <div class="wrap detail-intro">
-      <div data-reveal><p class="eyebrow">Overview</p><h2>Planning your <em>consultation</em></h2><p class="lead">{item.overview}</p></div>
+      <div data-reveal>
+        <p class="eyebrow">About the treatment</p>
+        <h2 id="about-heading">Understanding <em>{item.name.toLowerCase()}</em></h2>
+        <p class="lead">{item.overview}</p>
+        <div class="prose">{item.about.map((paragraph) => <p>{paragraph}</p>)}</div>
+      </div>
       <aside class="panel-note" data-reveal><Icon name={item.icon} size={34} /><h2>Before you travel</h2><p>{item.prepare}</p></aside>
     </div>
   </section>
 
-  <section class="section section--paper">
+  <section class="section section--paper" aria-labelledby="conditions-heading">
+    <div class="wrap conditions-grid">
+      <div data-reveal>
+        <p class="eyebrow">Conditions</p>
+        <h2 id="conditions-heading">Conditions <em>commonly treated</em></h2>
+        <ul class="check-list check-list--two">{item.conditions.map((condition) => <li><Icon name="check" size={18} />{condition}</li>)}</ul>
+      </div>
+      <aside class="card tests-card" data-reveal aria-labelledby="tests-heading">
+        <span class="icon-chip icon-chip--blue"><Icon name="clipboard" size={22} /></span>
+        <h3 id="tests-heading">Tests and evaluation</h3>
+        <p>The specialist may ask for some of these tests, or arrange them when you arrive:</p>
+        <ul class="tag-list">{item.diagnosis.map((test) => <li>{test}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="procedures-heading">
     <div class="wrap">
-      <div class="section-head"><div><p class="eyebrow">{item.name}</p><h2>Consultations we can <em>help coordinate</em></h2></div><Button href={href} variant="outline">Request an opinion</Button></div>
+      <div class="section-head"><div><p class="eyebrow">{item.name}</p><h2 id="procedures-heading">Treatments and procedures <em>available in India</em></h2></div><Button href={href} variant="outline">Request an opinion</Button></div>
       <ul class="feature-grid procedure-grid">
-        {item.procedures.map(([title, text], i) => <li class={'card card--hover feature-card delay-' + i} data-reveal><span class="procedure-num tnum" aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
+        {item.procedures.map(([title, text], i) => <li class={'card card--hover feature-card delay-' + (i % 3)} data-reveal><span class="procedure-num tnum" aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
       </ul>
+    </div>
+  </section>
+
+  <section class="section section--mint" aria-labelledby="stay-heading">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Planning your trip</p><h2 id="stay-heading">How long to plan <em>for your stay</em></h2><p class="lead">Typical durations, to help you plan travel and accommodation. Your treating team confirms the timings for your case.</p></div></div>
+      <ul class="stay-grid">{item.stay.map(([label, value], i) => <li class={'card delay-' + i} data-reveal><Icon name="calendar" size={22} /><strong>{label}</strong><span>{value}</span></li>)}</ul>
+      <h3 class="h-small why-title" data-reveal>Why choose India for {item.name.toLowerCase()}</h3>
+      <ul class="feature-grid">{item.whyIndia.map(([title, text], i) => <li class={'card feature-card delay-' + i} data-reveal><span class="icon-chip"><Icon name={['award', 'shield', 'care'][i % 3]} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
     </div>
   </section>
 
@@ -40,13 +71,16 @@ const related = item.related.map((slug) => treatments.find((treatment) => treatm
     <div class="wrap detail-intro">
       <div data-reveal>
         <p class="eyebrow">International patient support</p><h2>From first opinion <em>to hospital visit</em></h2>
-        <p class="lead">We help you request a {item.name.toLowerCase()} opinion and discuss suitable hospitals, preliminary estimates and appointment timing.</p>
-        <p>Once you have a plan, ask us about travel and accommodation arrangements.</p>
-        <Button href="/howwework" variant="text">How we work</Button>
+        <p class="lead">We help you request a {item.name.toLowerCase()} opinion and discuss suitable hospitals, written estimates and appointment timing.</p>
+        <p>Once you have a plan, we help with your medical visa letter, airport pickup, accommodation near the hospital and translation.</p>
+        <div class="actions">
+          <Button href={whatsapp} variant="wa" lead="whatsapp" icon={false}>Ask on WhatsApp</Button>
+          <Button href="/howwework" variant="text">How we work</Button>
+        </div>
       </div>
       <div data-reveal>
-        <h2 class="h-small">Before you enquire</h2>
-        <Faq items={[{ question: item.question, answer: item.answer }]} open />
+        <h2 class="h-small">Frequently asked questions</h2>
+        <Faq items={item.faqs} open />
         <p class="small-note">Your specialist determines diagnosis, recommendations and medical eligibility. <a href="/disclaimer">Read the medical disclaimer.</a></p>
       </div>
     </div>

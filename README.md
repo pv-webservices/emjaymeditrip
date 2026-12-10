@@ -21,7 +21,7 @@ Use `npm run dev` during development. The production build writes to `dist/`.
 | --- | --- |
 | Main pages | `/`, `/about`, `/howwework`, `/hospitals-and-doctors`, `/patient-services`, `/partner-with-us`, `/faq`, `/contact`, `/free-medical-opinion` |
 | Treatment directory | `/treatments` |
-| Specialties | Fifteen pages generated from `src/data/treatments.ts` at `/treatments/<slug>`, including `heart-transplant`, `prostate-cancer` and `multivisceral-transplant` |
+| Specialties | Fifteen pages at `/treatments/<slug>`. Their content (overview, conditions, procedures, tests, typical stay, why India, FAQs and the SEO title and description) lives in `src/data/treatment-content/`; `src/data/treatments.ts` sets the order |
 | Legal | `/privacy-policy`, `/terms-and-conditions`, `/disclaimer` |
 | Other | Custom 404, `/sitemap.xml`, `/robots.txt` |
 
@@ -68,7 +68,7 @@ Phones and visitors with Data Saver or reduced-motion settings keep the poster i
 
 ## Imagery
 
-The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller brand mark and favicon are derived from that file. Photography in `public/images/` was generated for the site, including the generic hospital exterior. The redesign adds the four images listed above and reuses all existing specialty and support photos. The social links (Instagram, Facebook, X, YouTube) are set in `src/data/site.ts`. A company-specific LinkedIn profile URL is pending. The homepage air ambulance photo and the three newest specialty photos are generated from `scripts/images/manifest.mjs`. The Hospitals & Doctors page links six hospital groups (`src/data/hospitals.ts`) to their official websites, by name only, with no logos.
+The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller brand mark and favicon are derived from that file. Photography in `public/images/` was generated for the site, including the generic hospital exterior. The redesign adds the four images listed above and reuses all existing specialty and support photos. The social links (Instagram, Facebook, X, YouTube) are set in `src/data/site.ts`. A company-specific LinkedIn profile URL is pending. The homepage air ambulance photo and the three newest specialty photos are generated from `scripts/images/manifest.mjs`. The Hospitals & Doctors page and the homepage show six hospital groups (`src/data/hospitals.ts`) with the client-supplied logos in `public/images/logos/`, linked to their official websites.
 
 ## Local verification
 

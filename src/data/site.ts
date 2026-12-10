@@ -18,11 +18,11 @@ export const socialProfiles = [
 ];
 
 export const pageInfo = {
-  '/': ['Home', 'Medical Tourism in India', 'Emjay Meditrip helps international patients coordinate specialist opinions, hospital appointments and medical travel in India.'],
+  '/': ['Home', 'Medical Tourism Company in India for International Patients', 'Emjay Meditrip is a medical tourism company in India: free medical opinions, top accredited hospitals, cost estimates, medical visa help and air ambulance support.'],
   '/about': ['About EMJAY', 'About Our Medical Travel Consultancy', 'Meet Emjay Meditrip, an India-based medical tourism consultancy, and learn how we support international patients.'],
-  '/treatments': ['Treatments', 'Medical Specialties and Treatments in India', 'Explore fifteen medical specialties and learn how to request a specialist opinion or plan a hospital consultation in India.'],
+  '/treatments': ['Treatments', 'Medical Treatment in India for International Patients', 'Medical treatment in India across fifteen specialties: heart surgery, cancer treatment, organ transplants, joint replacement, spine surgery, IVF and more. Free opinion.'],
   '/howwework': ['How We Work', 'How Medical Travel to India Works', 'Follow the steps from your first medical enquiry to specialist review, treatment planning, travel and hospital consultation in India.'],
-  '/hospitals-and-doctors': ['Hospitals & Doctors', 'Hospitals and Doctors in India', 'See how Emjay Meditrip connects international patients with accredited hospitals and experienced specialists in India, and request hospital and doctor profiles for your case.'],
+  '/hospitals-and-doctors': ['Hospitals & Doctors', 'Best Hospitals and Doctors in India for International Patients', 'Top hospitals in India for international patients, including Medanta, Fortis, Artemis, Max, Apollo and MGM Healthcare. Request hospital and doctor profiles for your case.'],
   '/patient-services': ['Patient Services', 'International Patient Services in India', 'Get help coordinating medical opinions, hospital appointments, travel, accommodation and practical support during your stay in India.'],
   '/faq': ['FAQ', 'Medical Tourism FAQs', 'Find answers about medical opinions, hospital selection, cost estimates, medical travel and accommodation for international patients in India.'],
   '/partner-with-us': ['Partner With Us', 'Partner With Emjay Meditrip', 'Hospitals, clinics, facilitators, insurers and travel partners can work with Emjay Meditrip to support international patients travelling to India.'],

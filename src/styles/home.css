@@ -62,7 +62,9 @@
 @keyframes hero-zoom { from { transform: scale(1.06); } to { transform: scale(1); } }
 
 /* Trust strip overlapping the hero */
-.trust-wrap { position: relative; z-index: 2; margin-top: clamp(-4.5rem, -5vw, -3rem); }
+/* The strip is the first child of the dark air ambulance band: half over the hero, half over the band. */
+.trust-wrap { position: relative; z-index: 2; margin-top: -3rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+@media (min-width: 1024px) { .trust-wrap { margin-top: -3.5rem; } }
 .trust-strip {
   display: grid; grid-template-columns: repeat(4, 1fr);
   background: var(--white); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow-lg);
@@ -162,7 +164,11 @@
   padding: clamp(1.75rem, 3vw, 2.75rem); border-radius: var(--radius-lg);
   background: radial-gradient(120% 80% at 0% 100%, rgb(128 197 45 / .22), transparent 60%), var(--ink); color: #c7d6dd;
 }
-@media (min-width: 1201px) { .treatments-intro > div:first-child { position: sticky; top: calc(var(--header) + 1.5rem); } }
+/* Desktop: heading and help box travel together, so they never overlap while the tall panel scrolls. */
+.treatments-intro-inner { display: contents; }
+@media (min-width: 1201px) {
+  .treatments-intro-inner { position: sticky; top: calc(var(--header) + 1.5rem); display: flex; flex-direction: column; gap: 2rem; }
+}
 .treatments-intro h2 { color: var(--white); font-size: clamp(1.9rem, 1.3rem + 1.6vw, 2.75rem); }
 .treatments-intro p:not(.eyebrow) { margin-top: 1rem; color: #c7d6dd; }
 .treatments-intro-actions { display: grid; gap: .5rem; margin-top: 2rem; justify-items: start; }
@@ -345,7 +351,7 @@
 .hero-air:hover { background: #ff9a9d; color: var(--deep); transform: translateY(-2px); }
 .hero-air + .hero-call { margin-top: 1rem; }
 
-.air { position: relative; overflow: hidden; background: radial-gradient(90% 120% at 100% 0%, rgb(8 126 187 / .35), transparent 60%), var(--deep); color: #c7d6dd; }
+.air { position: relative; padding-top: 0; background: radial-gradient(90% 120% at 100% 0%, rgb(8 126 187 / .35), transparent 60%), var(--deep); color: #c7d6dd; }
 .air-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .air-badge {
   display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1rem .45rem .8rem; border-radius: 999px;
@@ -376,11 +382,12 @@
   .air-media { order: -1; }
 }
 
-/* Hospital names in the homepage hospital section, linked to their official websites. */
-.hospital-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1.5rem; }
-.hospital-chips a {
-  display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .85rem; border-radius: 999px; border: 1px solid #cfe2c4;
-  background: var(--white); color: var(--ink); font-weight: 600; font-size: .92rem; text-decoration: none; transition: border-color .3s, background .3s;
+/* Hospital logos in the homepage hospital section, linked to their official websites. */
+.hospital-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-block: 1.5rem; }
+.hospital-logos a {
+  display: grid; place-items: center; height: 76px; padding: .7rem 1rem; border-radius: 16px; border: 1px solid #d6e6cd;
+  background: var(--white); transition: border-color .3s, transform .3s var(--ease), box-shadow .3s;
 }
-.hospital-chips a:hover { border-color: var(--green); background: var(--mint); color: var(--ink); }
-.hospital-chips svg { color: var(--blue-ink); }
+.hospital-logos a:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.hospital-logos img { width: auto; height: 42px; max-width: 100%; object-fit: contain; }
+@media (max-width: 420px) { .hospital-logos { grid-template-columns: 1fr 1fr; } }

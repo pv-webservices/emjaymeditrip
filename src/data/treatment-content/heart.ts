@@ -1,0 +1,76 @@
+import type { Treatment } from './types';
+
+export const heart: Treatment[] = [
+  {
+    slug: 'cardiology', name: 'Cardiology and Cardiac Surgery', icon: 'heart', photo: 'cardiology',
+    alt: 'Clinician holding a heart anatomy teaching model',
+    description: 'Heart specialist opinions, bypass evaluation and assessment of structural heart concerns.',
+    seoTitle: 'Heart Surgery and Cardiology Treatment in India: Bypass, Angioplasty, Valve Replacement',
+    seoDescription: 'Heart surgery in India for international patients: CABG bypass, angioplasty, valve replacement, TAVI and pacemakers at accredited cardiac hospitals. Get a free opinion.',
+    overview: 'Cardiology and cardiac surgery teams assess heart and circulation concerns. We can help direct your enquiry to the appropriate cardiac team and coordinate appointments, estimates and travel arrangements around a consultation.',
+    about: [
+      'Cardiology covers the diagnosis and medical treatment of heart and blood vessel disease, while cardiac (cardiothoracic) surgery covers operations on the heart and major vessels. Interventional cardiologists treat many blockages and valve problems through a thin tube (catheter) passed through an artery, without opening the chest.',
+      'Leading heart hospitals in India have dedicated cath labs, cardiac operating theatres and cardiac intensive care units, and perform high volumes of bypass, valve and catheter procedures. Many international patients travel for coronary artery bypass grafting (CABG), angioplasty, valve repair or replacement, and treatment of heart rhythm problems.',
+    ],
+    conditions: ['Coronary artery disease and blocked arteries', 'Angina and previous heart attack', 'Heart valve disease (aortic stenosis, mitral regurgitation)', 'Heart failure and weak heart muscle (cardiomyopathy)', 'Irregular heartbeat (arrhythmia, atrial fibrillation)', 'Congenital heart defects in children and adults (ASD, VSD)', 'Aortic aneurysm', 'Peripheral artery disease'],
+    procedures: [
+      ['Coronary artery bypass grafting (CABG)', 'Heart bypass surgery uses a vein or artery from elsewhere in the body to route blood around blocked coronary arteries. Beating-heart and minimally invasive options may be offered.'],
+      ['Coronary angioplasty and stenting', 'A balloon opens a narrowed artery through a catheter and a stent keeps it open. Most patients go home within a few days.'],
+      ['Heart valve repair and replacement', 'Surgeons repair or replace a damaged mitral or aortic valve with a mechanical or tissue valve, through open or minimally invasive surgery.'],
+      ['TAVI / TAVR', 'Transcatheter aortic valve implantation replaces a narrowed aortic valve through an artery in the leg, often for older or higher-risk patients.'],
+      ['Pacemaker and ICD implantation', 'Small devices placed under the skin regulate a slow heartbeat or correct dangerous rhythms. Electrophysiology studies and ablation treat other arrhythmias.'],
+      ['Paediatric cardiac surgery', 'Repair of congenital heart defects such as ASD and VSD closure, by surgery or catheter device, in specialist paediatric cardiac units.'],
+    ],
+    diagnosis: ['ECG and echocardiogram', 'Treadmill (stress) test', 'Coronary angiography', 'CT coronary angiogram', 'Cardiac MRI', 'Holter monitoring'],
+    stay: [['Bypass or valve surgery', 'About 7–10 days in hospital, around 3–4 weeks in India'], ['Angioplasty or pacemaker', 'About 2–3 days in hospital, around 1 week in India'], ['Follow-up', 'Wound and recovery check before you fly home']],
+    whyIndia: [
+      ['High-volume cardiac centres', 'Major hospitals perform large numbers of bypass, angioplasty and valve procedures each year, with experienced surgical and cath-lab teams.'],
+      ['Modern technology', 'Hybrid cath labs, minimally invasive and robotic-assisted options and dedicated cardiac ICUs are available at leading centres.'],
+      ['Transparent estimates', 'Ask for a written estimate before travelling. We help you compare what each hospital package includes.'],
+    ],
+    prepare: 'The cardiac team may request prior tests through a secure channel. Ask your current clinician about fitness to travel before planning an international trip.',
+    faqs: [
+      { question: 'Does a preliminary cardiac opinion confirm my procedure?', answer: 'A preliminary opinion guides planning. The cardiac team makes recommendations after reviewing your history, investigations and in-person assessment as needed.' },
+      { question: 'What is the cost of heart bypass surgery in India?', answer: 'Cost depends on the hospital, the type of surgery, room category and your recovery. Share your angiography report and we will request written estimates from suitable hospitals so you can compare what each includes.' },
+      { question: 'How soon can I fly home after heart surgery?', answer: 'Many patients are advised to stay in India for a few weeks after open-heart surgery so the team can check healing. Your surgeon confirms when it is safe to fly.' },
+      { question: 'Can I have angioplasty instead of bypass surgery?', answer: 'It depends on how many arteries are blocked, where and how severely. The cardiac team reviews your angiogram and explains which option suits you.' },
+    ],
+    related: ['heart-transplant', 'nephrology', 'pulmonology'],
+  },
+  {
+    slug: 'heart-transplant', name: 'Heart Transplant', icon: 'heart-plus', photo: 'heart-transplant',
+    alt: 'Cardiac surgeon holding a heart anatomy teaching model',
+    description: 'Heart transplant opinions and coordination of transplant-centre evaluation for advanced heart failure.',
+    seoTitle: 'Heart Transplant in India for International Patients',
+    seoDescription: 'Heart transplant in India: evaluation for end-stage heart failure, LVAD options and transplant-centre coordination for international patients. Request a free opinion.',
+    overview: 'A heart transplant is considered for advanced heart failure when other treatments are no longer enough. We help you contact an experienced cardiac transplant centre in India to request a review, understand the evaluation process and plan the longer stay that transplant care needs.',
+    about: [
+      'A heart transplant replaces a severely failing heart with a healthy heart from a deceased donor. It is considered for end-stage heart failure when medicines, devices and other surgery can no longer control symptoms.',
+      'The transplant team first carries out a detailed evaluation of the heart, other organs, infections and overall fitness. Suitable patients are listed through the official organ-sharing system. While waiting, some patients are supported with a left ventricular assist device (LVAD), a mechanical pump that helps the heart.',
+    ],
+    conditions: ['End-stage heart failure', 'Dilated cardiomyopathy', 'Ischaemic cardiomyopathy after heart attacks', 'Restrictive or hypertrophic cardiomyopathy', 'Complex congenital heart disease', 'Life-threatening arrhythmias not controlled by other treatment'],
+    procedures: [
+      ['Transplant evaluation', 'A full assessment of heart function, lungs, kidneys, liver, infections and psychological readiness to decide whether a transplant is suitable.'],
+      ['Orthotopic heart transplant', 'The diseased heart is removed and replaced with a donor heart in a major operation performed by a specialist transplant team.'],
+      ['LVAD implantation', 'A mechanical pump that supports the heart, either as a bridge to transplant or as long-term therapy when a transplant is not possible.'],
+      ['Advanced heart failure care', 'Optimised medicines, CRT devices and other treatment that may improve symptoms before or instead of transplant.'],
+      ['Post-transplant care', 'Anti-rejection medicines, heart biopsies and close monitoring to protect the new heart.'],
+      ['Combined heart and lung assessment', 'For selected patients whose lungs are also affected, the team discusses combined options.'],
+    ],
+    diagnosis: ['Echocardiogram', 'Right heart catheterisation', 'Cardiopulmonary exercise test', 'Blood group and tissue typing', 'CT or MRI scans', 'Kidney, liver and lung function tests'],
+    stay: [['Evaluation', 'About 1–2 weeks'], ['After transplant', 'About 2–3 weeks in hospital'], ['In India after discharge', 'Often 2–3 months for close follow-up']],
+    whyIndia: [
+      ['Experienced transplant centres', 'Leading cardiac transplant centres in India have dedicated heart failure, transplant and LVAD programmes.'],
+      ['Lawful, regulated process', 'Organ donation and allocation follow the Transplantation of Human Organs and Tissues Act and the official organ-sharing network.'],
+      ['Support for a long stay', 'We help plan accommodation near the hospital for you and a caregiver during the months of follow-up.'],
+    ],
+    prepare: 'Transplant centres usually ask for recent echocardiograms, cardiac reports and treatment history. Organ allocation follows Indian law and the centre’s authorisation process.',
+    faqs: [
+      { question: 'Can Emjay Meditrip arrange a donor heart?', answer: 'No. Donor hearts are allocated through the official organ-sharing process under Indian law. We coordinate access to the transplant centre, which explains eligibility and waiting arrangements.' },
+      { question: 'Can foreign patients have a heart transplant in India?', answer: 'International patients can be evaluated at authorised centres. Eligibility, waiting-list rules and documentation are set by the centre and the applicable authorities, so ask us to request their current requirements.' },
+      { question: 'What is an LVAD?', answer: 'A left ventricular assist device is a battery-powered pump implanted to help a weak heart pump blood. It can support patients waiting for a transplant or be used long term.' },
+      { question: 'How long will I need to stay in India?', answer: 'Heart transplant care needs a long stay, often a few months, because of evaluation, waiting time and close follow-up. The centre gives an estimate after reviewing your case.' },
+    ],
+    related: ['cardiology', 'pulmonology', 'liver-transplant'],
+  },
+];

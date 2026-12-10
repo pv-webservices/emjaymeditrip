@@ -174,7 +174,10 @@
 /* Hospital groups with links to their official websites. */
 .hospital-list-title { margin-top: clamp(2.5rem, 5vw, 3.5rem); font: 600 clamp(1.3rem, 1.1rem + .6vw, 1.6rem)/1.25 var(--serif); color: var(--ink); }
 .hospital-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1.1rem; }
-.hospital-link { display: flex; align-items: center; gap: .9rem; height: 100%; padding: 1rem 1.15rem; color: inherit; text-decoration: none; }
+.hospital-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; overflow: hidden; }
+.hospital-logo { display: grid; place-items: center; height: 120px; padding: 1.25rem 1.5rem; background: var(--white); border-bottom: 1px solid var(--line); }
+.hospital-logo img { width: auto; height: 58px; max-width: min(210px, 85%); object-fit: contain; }
+.hospital-link-text { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.15rem; }
 .hospital-link strong { display: block; color: var(--ink); font-size: 1.05rem; }
 .hospital-link small { display: block; color: var(--text); font-size: .9rem; }
 .hospital-link-arrow { margin-left: auto; flex: none; color: var(--blue-ink); transition: transform .3s var(--ease); }
@@ -189,3 +192,24 @@
 .steps-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .steps-grid .feature-card { display: grid; gap: .75rem; align-content: start; }
 .actions--center { justify-content: center; margin-top: 2.5rem; }
+
+/* ---------- Treatment detail pages: about, conditions, tests, stay ---------- */
+.prose p { margin-top: 1rem; color: var(--text); line-height: 1.7; }
+.conditions-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.check-list--two { grid-template-columns: 1fr 1fr; gap: .9rem 1.5rem; }
+.tests-card { padding: clamp(1.4rem, 3vw, 2rem); }
+.tests-card h3 { margin-top: 1rem; font-size: 1.35rem; }
+.tests-card p { margin-top: .4rem; color: var(--text); font-size: .95rem; }
+.tag-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.tag-list li { padding: .4rem .85rem; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 600; font-size: .9rem; }
+.stay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
+.stay-grid li { display: grid; gap: .4rem; padding: 1.4rem 1.5rem; }
+.stay-grid svg { color: var(--green-ink); }
+.stay-grid strong { color: var(--ink); font: 600 1.15rem/1.3 var(--serif); }
+.stay-grid span { color: var(--text); }
+.why-title { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+@media (max-width: 900px) {
+  .conditions-grid { grid-template-columns: 1fr; }
+  .stay-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .check-list--two { grid-template-columns: 1fr; } }
