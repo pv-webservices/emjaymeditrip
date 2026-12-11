@@ -2,10 +2,14 @@
  * Shared handler for the enquiry and partner forms (form[data-enquiry]).
  * - "direct" mode: the visitor picks WhatsApp or Email (submit buttons with data-channel) and the
  *   message opens pre-filled in that app. No server needed.
- * - "api" mode: POST /api/enquiry (requires an approved server adapter).
+ * - "api" mode: multipart POST /api/enquiry (api/enquiry.ts), which emails the enquiry and any attached
+ *   files to the team. Status text comes from the form's data-msg-* attributes, in the page language.
  * Message lines are built from every control with a data-label, in document order.
  */
+import { ATTACHMENT_LIMITS } from '../data/enquiry';
+
 type Channel = 'whatsapp' | 'email';
+type ApiMessages = { sending: string; success: string; error: string; tooLarge: string; tooMany: string; badType: string };
 
 const SUCCESS_API = 'Your enquiry has been received. Our team will contact you about next steps.';
 const SUCCESS: Record<Channel, string> = {
@@ -57,15 +61,38 @@ function openDirect(url: string, channel: Channel): void {
   else location.href = url;
 }
 
+function apiMessages(form: HTMLFormElement): ApiMessages {
+  const d = form.dataset;
+  return {
+    sending: d.msgSending ?? 'Sending…', success: d.msgSuccess ?? SUCCESS_API, error: d.msgError ?? ERROR_API,
+    tooLarge: d.msgTooLarge ?? 'Your files are too large.', tooMany: d.msgTooMany ?? 'Too many files.', badType: d.msgBadType ?? 'Unsupported file type.',
+  };
+}
+
+/** Returns an error message if the attached files break the limits, otherwise null. */
+function attachmentProblem(form: HTMLFormElement, messages: ApiMessages): string | null {
+  const input = form.querySelector<HTMLInputElement>('input[type="file"]');
+  const files = input?.files ? [...input.files] : [];
+  const allowed: readonly string[] = ATTACHMENT_LIMITS.extensions;
+  if (files.length > ATTACHMENT_LIMITS.maxFiles) return messages.tooMany;
+  if (files.some((file) => !allowed.includes(file.name.split('.').pop()?.toLowerCase() ?? ''))) return messages.badType;
+  if (files.reduce((sum, file) => sum + file.size, 0) > ATTACHMENT_LIMITS.totalBytes) return messages.tooLarge;
+  return null;
+}
+
 async function sendToApi(form: HTMLFormElement): Promise<void> {
-  const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value).trim()]));
+  const body = new FormData(form);
+  // The team reads enquiries in English, so send the English specialty name alongside its value.
+  const specialty = form.elements.namedItem('specialty');
+  if (specialty instanceof HTMLSelectElement) body.set('specialtyName', specialty.selectedOptions[0]?.dataset.en ?? specialty.value);
+  body.set('form', form.dataset.subject ?? 'enquiry');
   const response = await fetch('/api/enquiry', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: { Accept: 'application/json' },
     credentials: 'same-origin',
     redirect: 'error',
-    body: JSON.stringify({ ...values, form: form.dataset.subject ?? 'enquiry' }),
-    signal: AbortSignal.timeout(12000),
+    body,
+    signal: AbortSignal.timeout(30000),
   });
   if (!response.ok || !(response.headers.get('content-type') ?? '').startsWith('application/json')) throw new Error('Bad response');
   const result: unknown = await response.json();
@@ -121,6 +148,9 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry
       return;
     }
 
+    const messages = apiMessages(form);
+    const fileProblem = attachmentProblem(form, messages);
+    if (fileProblem) return setStatus(status, fileProblem, 'error');
     const button = buttons[0];
     const buttonText = button.querySelector('span');
     const idleText = buttonText?.textContent ?? '';
@@ -128,13 +158,13 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry
     form.setAttribute('aria-busy', 'true');
     status.textContent = '';
     delete status.dataset.state;
-    if (buttonText) buttonText.textContent = 'Sending…';
+    if (buttonText) buttonText.textContent = messages.sending;
     try {
       await sendToApi(form);
       form.reset();
-      setStatus(status, SUCCESS_API, 'success');
+      setStatus(status, messages.success, 'success');
     } catch {
-      setStatus(status, ERROR_API, 'error');
+      setStatus(status, messages.error, 'error');
     } finally {
       form.removeAttribute('aria-busy');
       if (buttonText) buttonText.textContent = idleText;

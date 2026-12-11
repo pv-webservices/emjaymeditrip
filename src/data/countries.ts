@@ -5,3 +5,12 @@ const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 export const countries: [string, string][] = codes.split(' ')
   .map((code): [string, string] => [code, regionNames.of(code) ?? code])
   .sort((a, b) => a[1].localeCompare(b[1], 'en'));
+
+/** [ISO code, country name in the given language] pairs, sorted for that language. */
+export function countriesIn(locale: string): [string, string][] {
+  if (locale === 'en') return countries;
+  const names = new Intl.DisplayNames([locale], { type: 'region' });
+  return codes.split(' ')
+    .map((code): [string, string] => [code, names.of(code) ?? code])
+    .sort((a, b) => a[1].localeCompare(b[1], locale));
+}

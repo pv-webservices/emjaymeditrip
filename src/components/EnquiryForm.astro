@@ -1,22 +1,35 @@
 ---
 import FormActions from './FormActions.astro';
 import { treatments } from '../data/treatments';
-import { countries } from '../data/countries';
+import { countriesIn } from '../data/countries';
+import { ATTACHMENT_ACCEPT } from '../data/enquiry';
+import type { HomeLocale } from '../data/languages';
+import { formText } from '../i18n/forms';
+import { treatmentText } from '../i18n/chrome';
 
-/** api: POST /api/enquiry (requires approved server adapter). direct: pre-filled WhatsApp or email hand-off (no server needed). */
-const mode = import.meta.env.PUBLIC_ENABLE_ENQUIRY === 'true' ? 'api' : 'direct';
-const consentId = 'consent-' + Math.random().toString(36).slice(2, 8);
+/**
+ * Patient enquiry: posts multipart form data (fields plus optional medical reports) to POST /api/enquiry,
+ * which emails it to the team (api/enquiry.ts). The visible text follows the page language.
+ */
+interface Props { locale?: HomeLocale }
+const { locale = 'en' } = Astro.props;
+const t = formText[locale];
+const uid = Math.random().toString(36).slice(2, 8);
+const privacyHref = '/privacy-policy';
 ---
-<FormActions mode={mode} subject="Patient enquiry – free medical opinion" intro="Hello Emjay Meditrip, I would like a free medical opinion."
-  note={mode === 'api'
-    ? 'All fields are required. Keep your message brief — share medical records only through an agreed secure channel.'
-    : 'All fields are required. Choose WhatsApp or Email — your enquiry opens ready to send. Please keep medical records out of this first message.'}>
-  <legend class="sr-only">Your enquiry details</legend>
-  <label>Full name <span aria-hidden="true">*</span><input name="name" data-label="Name" autocomplete="name" maxlength="120" placeholder="Your full name" required /></label>
-  <label>Email address <span aria-hidden="true">*</span><input name="email" data-label="Email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required /></label>
-  <label>Phone / WhatsApp with country code <span aria-hidden="true">*</span><input name="phone" data-label="Phone / WhatsApp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="\+(?=(?:\D*\d){7,15}\D*$)[1-9][0-9 \(\)\-]{6,22}" title="Start with + and include your country code." placeholder="+44 7700 900123" required /></label>
-  <label>Your country <span aria-hidden="true">*</span><select name="country" data-label="Country" autocomplete="country" required><option value="">Select country</option>{countries.map(([code, name]) => <option value={code}>{name}</option>)}</select></label>
-  <label class="field-wide">Preferred treatment specialty <span aria-hidden="true">*</span><select name="specialty" data-label="Specialty" required><option value="">Select a specialty</option>{treatments.map((item) => <option value={item.slug}>{item.name}</option>)}<option value="unsure">Other / Not sure yet</option></select></label>
-  <label class="field-wide">Message <span aria-hidden="true">*</span><textarea name="message" data-label="Message" rows="3" maxlength="800" placeholder="Briefly tell us what support you need" required></textarea></label>
-  <div class="consent field-wide"><input type="checkbox" name="consent" id={consentId} value="yes" required /><label for={consentId}>I agree to be contacted about this enquiry. <a href="/privacy-policy">Privacy Policy</a></label></div>
+<FormActions mode="api" subject="Patient enquiry – free medical opinion" intro="Hello Emjay Meditrip, I would like a free medical opinion." note={t.note}
+  messages={{ submit: t.submit, sending: t.sending, success: t.success, error: t.error, tooLarge: t.tooLarge, tooMany: t.tooMany, badType: t.badType }}>
+  <legend class="sr-only">{t.legend}</legend>
+  <input type="hidden" name="language" value={locale} />
+  <label>{t.name} <span aria-hidden="true">*</span><input name="name" data-label="Name" autocomplete="name" maxlength="120" placeholder={t.namePh} required /></label>
+  <label>{t.email} <span aria-hidden="true">*</span><input name="email" data-label="Email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" dir="ltr" required /></label>
+  <label>{t.phone} <span aria-hidden="true">*</span><input name="phone" data-label="Phone / WhatsApp" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" pattern="\+(?=(?:\D*\d){7,15}\D*$)[1-9][0-9 \(\)\-]{6,22}" title={t.phoneTitle} placeholder={t.phonePh} dir="ltr" required /></label>
+  <label>{t.country} <span aria-hidden="true">*</span><select name="country" data-label="Country" autocomplete="country" required><option value="">{t.countrySelect}</option>{countriesIn(locale).map(([code, name]) => <option value={code}>{name}</option>)}</select></label>
+  <label class="field-wide">{t.specialty} <span aria-hidden="true">*</span><select name="specialty" data-label="Specialty" required><option value="">{t.specialtySelect}</option>{treatments.map((item) => <option value={item.slug} data-en={item.name}>{treatmentText(locale, item).name}</option>)}<option value="unsure" data-en="Other / Not sure yet">{t.unsure}</option></select></label>
+  <label class="field-wide">{t.message} <span aria-hidden="true">*</span><textarea name="message" data-label="Message" rows="3" maxlength="2000" placeholder={t.messagePh} required></textarea></label>
+  <label class="field-wide file-field" for={'files-' + uid}>{t.attachments}
+    <input id={'files-' + uid} name="attachments" type="file" multiple accept={ATTACHMENT_ACCEPT} aria-describedby={'files-hint-' + uid} />
+    <span class="file-hint" id={'files-hint-' + uid}>{t.attachHint}</span>
+  </label>
+  <div class="consent field-wide"><input type="checkbox" name="consent" id={'consent-' + uid} value="yes" required /><label for={'consent-' + uid}>{t.consent} <a href={privacyHref}>{t.privacy}</a></label></div>
 </FormActions>

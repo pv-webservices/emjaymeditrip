@@ -1,11 +1,15 @@
 ---
 import { socialProfiles } from '../data/site';
-interface Props { class?: string; size?: number; label?: string }
-const { class: className, size = 18, label = 'Emjay Meditrip on social media' } = Astro.props;
+import { chrome } from '../i18n/chrome';
+import type { HomeLocale } from '../data/languages';
+interface Props { class?: string; size?: number; label?: string; locale?: HomeLocale }
+const { class: className, size = 18, locale = 'en' } = Astro.props;
+const t = chrome[locale];
+const label = Astro.props.label ?? t.socialLabel;
 ---
 <nav class:list={['social-links', className]} aria-label={label}>
   {socialProfiles.map(({ icon, label: name, href }) => (
-    <a href={href} target="_blank" rel="noopener" aria-label={'Emjay Meditrip on ' + name} title={name}>
+    <a class={'social-brand social-brand--' + icon} href={href} target="_blank" rel="noopener" aria-label={t.socialOn(name)} title={name}>
       <img src={'/social-icons/' + icon + '.svg'} width={size} height={size} alt="" loading="lazy" />
     </a>
   ))}

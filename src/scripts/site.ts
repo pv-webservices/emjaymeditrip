@@ -1,7 +1,7 @@
 const header = document.querySelector<HTMLElement>('.site-header');
 const drawer = document.querySelector<HTMLDialogElement>('#site-drawer');
 const openButton = document.querySelector<HTMLButtonElement>('[data-drawer-open]');
-const desktop = matchMedia('(min-width: 1320px)');
+const desktop = matchMedia('(min-width: 1024px)');
 const canHover = matchMedia('(hover: hover) and (pointer: fine)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 

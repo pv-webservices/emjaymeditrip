@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
 import { pageInfo } from '../data/site';
 import { treatments, treatmentPath } from '../data/treatments';
+import { localizedHomes } from '../data/languages';
 
 export const GET: APIRoute = ({ site }) => {
   const paths = [
     ...Object.keys(pageInfo),
+    ...Object.values(localizedHomes),
     ...treatments.map((item) => treatmentPath(item.slug)),
   ];
   return new Response(

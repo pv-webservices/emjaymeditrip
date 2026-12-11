@@ -2,12 +2,16 @@
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
 import { treatmentPath, type Treatment } from '../data/treatments';
-interface Props { item: Treatment; compact?: boolean; delay?: number }
-const { item, compact = false, delay = 0 } = Astro.props;
+import type { HomeLocale } from '../data/languages';
+import { chrome, treatmentText } from '../i18n/chrome';
+interface Props { item: Treatment; compact?: boolean; delay?: number; locale?: HomeLocale }
+const { item, compact = false, delay = 0, locale = 'en' } = Astro.props;
+const { name, description } = treatmentText(locale, item);
+const t = chrome[locale];
 ---
 {compact ? (
   <a class="specialty-tile card card--hover" href={treatmentPath(item.slug)}>
-    <span class="icon-chip"><Icon name={item.icon} size={22} /></span><span>{item.name}</span><Icon name="arrow" size={18} class="tile-arrow" />
+    <span class="icon-chip"><Icon name={item.icon} size={22} /></span><span>{name}</span><Icon name="arrow" size={18} class="tile-arrow" />
   </a>
 ) : (
   <article class={'treatment-card card card--hover delay-' + (delay % 4)} data-reveal>
@@ -19,9 +23,9 @@ const { item, compact = false, delay = 0 } = Astro.props;
       </div>
       <div class="treatment-content">
         <span class="treatment-icon"><Icon name={item.icon} size={22} /></span>
-        <h3>{item.name}</h3>
-        <p>{item.description}</p>
-        <span class="treatment-link">Explore <span class="treatment-link-full">treatment</span> <Icon name="arrow" size={16} /></span>
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <span class="treatment-link">{t.explore1} <span class="treatment-link-full">{t.explore2}</span> <Icon name="arrow" size={16} /></span>
       </div>
     </a>
   </article>

@@ -391,3 +391,40 @@
 .hospital-logos a:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 .hospital-logos img { width: auto; height: 42px; max-width: 100%; object-fit: contain; }
 @media (max-width: 420px) { .hospital-logos { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Right-to-left homepage (/ar): mirror the layout details that use physical sides ---------- */
+@media (min-width: 1024px) {
+  /* The photo is mirrored so the people sit opposite the text, and the dark wash sits behind the text. */
+  [dir='rtl'] .hero-poster, [dir='rtl'] .hero-video { transform: scaleX(-1); }
+  [dir='rtl'] .hero-poster { animation: none; }
+  [dir='rtl'] .hero-media::after {
+    background:
+      linear-gradient(270deg, rgb(8 31 44 / .92) 0%, rgb(8 31 44 / .78) 30%, rgb(8 31 44 / .25) 58%, rgb(8 31 44 / 0) 75%),
+      linear-gradient(0deg, rgb(8 31 44 / .55) 0%, rgb(8 31 44 / 0) 30%);
+  }
+}
+[dir='rtl'] .hero-video-toggle { right: auto; left: var(--gutter); }
+@media (max-width: 1023px) { [dir='rtl'] .hero-video-toggle { left: 1rem; } }
+[dir='rtl'] .trust-strip li + li { border-left: 0; border-right: 1px solid var(--line); }
+@media (max-width: 900px) { [dir='rtl'] .trust-strip li:nth-child(3) { border-right: 0; } }
+[dir='rtl'] .marquee { direction: ltr; }
+[dir='rtl'] .marquee li { direction: rtl; }
+[dir='rtl'] .intro-visual { padding: 0 0 14% 12%; }
+[dir='rtl'] .intro-sub { right: auto; left: 0; }
+[dir='rtl'] .intro-badge { left: auto; right: clamp(-1rem, -2vw, 0rem); }
+@media (max-width: 900px) { [dir='rtl'] .intro-badge { right: auto; } }
+[dir='rtl'] .treatment-icon { left: auto; right: 1rem; }
+@media (max-width: 560px) { [dir='rtl'] .treatment-icon { right: .75rem; } }
+[dir='rtl'] .journey-steps li:not(:last-child)::after { right: auto; left: calc(-1 * clamp(1rem, 2vw, 1.5rem)); }
+@media (max-width: 600px) {
+  [dir='rtl'] .journey-steps { padding-left: 0; padding-right: 1.5rem; }
+  [dir='rtl'] .journey-steps::before { left: auto; right: .35rem; border-left: 0; border-right: 2px dashed rgb(128 197 45 / .5); }
+  [dir='rtl'] .journey-steps li::before { left: auto; right: calc(-1.5rem + .35rem - 6px); }
+}
+[dir='rtl'] .opinion-steps li > svg { margin-left: 0; margin-right: auto; }
+[dir='rtl'] .air-media figcaption { left: auto; right: 1rem; }
+[dir='rtl'] .treatments-help-links a:hover, [dir='rtl'] .contact-card-links a:hover { transform: translateX(-3px); }
+@media (hover: hover) { [dir='rtl'] .treatment-card:hover .treatment-link svg { transform: scaleX(-1) translateX(5px); } }
+/* Russian words run longer: a slightly smaller hero headline keeps the buttons above the fold. */
+:lang(ru) .hero h1 { font-size: clamp(2.2rem, 1rem + 3vw, 3.6rem); }
+@media (max-width: 700px) { :lang(ru) .hero h1 { font-size: clamp(2rem, 8.6vw, 2.5rem); } }

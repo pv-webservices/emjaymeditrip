@@ -40,16 +40,28 @@ export const heart: Treatment[] = [
   {
     slug: 'heart-transplant', name: 'Heart Transplant', icon: 'heart-plus', photo: 'heart-transplant',
     alt: 'Cardiac surgeon holding a heart anatomy teaching model',
-    description: 'Heart transplant opinions and coordination of transplant-centre evaluation for advanced heart failure.',
-    seoTitle: 'Heart Transplant in India for International Patients',
-    seoDescription: 'Heart transplant in India: evaluation for end-stage heart failure, LVAD options and transplant-centre coordination for international patients. Request a free opinion.',
+    description: 'Adult and pediatric heart transplant opinions and coordination of transplant-centre evaluation for advanced heart failure.',
+    seoTitle: 'Heart Transplant and Pediatric Heart Transplant in India',
+    seoDescription: 'Heart transplant in India for adults and children: pediatric heart transplant, evaluation for end-stage heart failure, LVAD options and transplant-centre coordination. Request a free opinion.',
     overview: 'A heart transplant is considered for advanced heart failure when other treatments are no longer enough. We help you contact an experienced cardiac transplant centre in India to request a review, understand the evaluation process and plan the longer stay that transplant care needs.',
     about: [
       'A heart transplant replaces a severely failing heart with a healthy heart from a deceased donor. It is considered for end-stage heart failure when medicines, devices and other surgery can no longer control symptoms.',
       'The transplant team first carries out a detailed evaluation of the heart, other organs, infections and overall fitness. Suitable patients are listed through the official organ-sharing system. While waiting, some patients are supported with a left ventricular assist device (LVAD), a mechanical pump that helps the heart.',
     ],
-    conditions: ['End-stage heart failure', 'Dilated cardiomyopathy', 'Ischaemic cardiomyopathy after heart attacks', 'Restrictive or hypertrophic cardiomyopathy', 'Complex congenital heart disease', 'Life-threatening arrhythmias not controlled by other treatment'],
+    conditions: ['End-stage heart failure', 'Heart failure in children (pediatric cardiomyopathy)', 'Dilated cardiomyopathy', 'Ischaemic cardiomyopathy after heart attacks', 'Restrictive or hypertrophic cardiomyopathy', 'Complex congenital heart disease', 'Life-threatening arrhythmias not controlled by other treatment'],
+    highlight: {
+      label: 'Specialised programme',
+      title: 'Pediatric heart transplant',
+      cta: 'Request a pediatric review',
+      text: 'Heart transplants for infants, children and teenagers are carried out by dedicated pediatric cardiac teams at selected transplant centres in India. We help families request a review of the child’s reports, understand the evaluation and plan a long stay together near the hospital.',
+      points: [
+        'Pediatric cardiologists, cardiac surgeons and pediatric intensive care in one team',
+        'For cardiomyopathy and complex congenital heart disease when other treatment is no longer enough',
+        'Planning for a parent or caregiver to stay throughout evaluation, waiting time and recovery',
+      ],
+    },
     procedures: [
+      ['Pediatric heart transplant', 'Transplants for infants, children and teenagers with end-stage heart failure, performed by specialist pediatric cardiac transplant teams with child-sized donor matching and pediatric intensive care.'],
       ['Transplant evaluation', 'A full assessment of heart function, lungs, kidneys, liver, infections and psychological readiness to decide whether a transplant is suitable.'],
       ['Orthotopic heart transplant', 'The diseased heart is removed and replaced with a donor heart in a major operation performed by a specialist transplant team.'],
       ['LVAD implantation', 'A mechanical pump that supports the heart, either as a bridge to transplant or as long-term therapy when a transplant is not possible.'],
@@ -68,6 +80,7 @@ export const heart: Treatment[] = [
     faqs: [
       { question: 'Can Emjay Meditrip arrange a donor heart?', answer: 'No. Donor hearts are allocated through the official organ-sharing process under Indian law. We coordinate access to the transplant centre, which explains eligibility and waiting arrangements.' },
       { question: 'Can foreign patients have a heart transplant in India?', answer: 'International patients can be evaluated at authorised centres. Eligibility, waiting-list rules and documentation are set by the centre and the applicable authorities, so ask us to request their current requirements.' },
+      { question: 'Do you help with pediatric heart transplants?', answer: 'Yes. We help families send the child’s reports to pediatric cardiac transplant teams in India, understand the evaluation and waiting process, and plan accommodation for the parents during the stay. Donor hearts for children must closely match the child’s size and blood group, so waiting times vary.' },
       { question: 'What is an LVAD?', answer: 'A left ventricular assist device is a battery-powered pump implanted to help a weak heart pump blood. It can support patients waiting for a transplant or be used long term.' },
       { question: 'How long will I need to stay in India?', answer: 'Heart transplant care needs a long stay, often a few months, because of evaluation, waiting time and close follow-up. The centre gives an estimate after reviewing your case.' },
     ],

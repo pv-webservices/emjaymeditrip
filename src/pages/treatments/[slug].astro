@@ -21,6 +21,22 @@ const whatsapp = business.whatsapp + '?text=' + encodeURIComponent('Hello Emjay 
   label={item.name} parent={['/treatments', 'Treatments']} service={item.name + ' in India for international patients'} faq={item.faqs} footerCta={false}>
   <InnerHero label="Medical specialties" title={item.name + ' in India'} description={item.description} photo={item.photo} alt={item.alt} cta href={href} />
 
+  {item.highlight && (
+    <section class="section section--tight highlight-band" aria-labelledby="highlight-heading">
+      <div class="wrap highlight-inner" data-reveal>
+        <div class="highlight-copy">
+          <p class="highlight-label"><Icon name="badge" size={18} /> {item.highlight.label}</p>
+          <h2 id="highlight-heading">{item.highlight.title}</h2>
+          <p class="lead">{item.highlight.text}</p>
+        </div>
+        <div class="highlight-side">
+          <ul class="highlight-points">{item.highlight.points.map((point) => <li><Icon name="check" size={18} />{point}</li>)}</ul>
+          <Button href={href} variant="light">{item.highlight.cta}</Button>
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section" aria-labelledby="about-heading">
     <div class="wrap detail-intro">
       <div data-reveal>
@@ -53,7 +69,14 @@ const whatsapp = business.whatsapp + '?text=' + encodeURIComponent('Hello Emjay 
     <div class="wrap">
       <div class="section-head"><div><p class="eyebrow">{item.name}</p><h2 id="procedures-heading">Treatments and procedures <em>available in India</em></h2></div><Button href={href} variant="outline">Request an opinion</Button></div>
       <ul class="feature-grid procedure-grid">
-        {item.procedures.map(([title, text], i) => <li class={'card card--hover feature-card delay-' + (i % 3)} data-reveal><span class="procedure-num tnum" aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}
+        {item.procedures.map(([title, text], i) => {
+          const featured = title === item.highlight?.title;
+          return <li class:list={['card card--hover feature-card delay-' + (i % 3), { 'feature-card--highlight': featured }]} data-reveal>
+            <span class="procedure-num tnum" aria-hidden="true">0{i + 1}</span>
+            {featured && <span class="feature-flag">{item.highlight?.label}</span>}
+            <h3>{title}</h3><p>{text}</p>
+          </li>;
+        })}
       </ul>
     </div>
   </section>

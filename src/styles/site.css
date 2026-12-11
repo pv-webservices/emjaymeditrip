@@ -274,8 +274,9 @@ img.focus-top { object-position: 50% 6%; }
 .icon-btn--solid { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .icon-btn--solid:hover { background: var(--blue-ink); border-color: var(--blue-ink); color: var(--white); }
 @media (min-width: 700px) { .nav-cta { display: inline-flex; } }
-/* Desktop menu from 1320px (the full menu plus the call-to-action needs about that width); keep in step with src/scripts/site.ts. */
-@media (min-width: 1320px) {
+/* Desktop menu from 1024px so small laptops (1280px screens, or 1536px at 125% scaling) get the full menu;
+   keep in step with src/scripts/site.ts. Between 1024px and 1319px the header is compacted to fit. */
+@media (min-width: 1024px) {
   .site-nav { display: block; }
   .nav-actions { margin-left: 0; }
   .menu-toggle, .nav-call { display: none; }
@@ -284,6 +285,26 @@ img.focus-top { object-position: 50% 6%; }
   .navbar { gap: .6rem; }
   .nav-link { padding-inline: .6rem; font-size: .95rem; }
 }
+@media (min-width: 1024px) and (max-width: 1319px) {
+  .navbar { gap: .5rem; }
+  .nav-list { gap: 0; }
+  .nav-link { padding-inline: .5rem; font-size: .9rem; }
+  .brand { gap: .5rem; }
+  .brand img { width: 48px; }
+  .brand-name { font-size: 1.1rem; }
+  .brand-tag { font-size: .58rem; letter-spacing: .1em; }
+  .nav-cta { padding-inline: 1rem; }
+}
+/* Narrowest laptops: the call-to-action drops its arrow and the brand keeps only its name. */
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .wrap.navbar { width: min(var(--wrap), 100% - 2rem); }
+  .brand-tag { display: none; }
+  .nav-link { padding-inline: .42rem; font-size: .86rem; }
+  .nav-cta { padding-inline: .9rem; }
+  .nav-cta .icon-end { display: none; }
+}
+.nav-cta-short { display: none; }
+@media (min-width: 1024px) and (max-width: 1139px) { .nav-cta-long { display: none; } .nav-cta-short { display: inline; } }
 @media (max-width: 420px) {
   :root { --header: 68px; }
   .brand img { width: 48px; }
@@ -558,3 +579,66 @@ body > .skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-fram
   letter-spacing: -.018em; text-transform: none; color: var(--white);
 }
 .panel-note .text-link svg, .panel-note .button svg { margin-bottom: 0; }
+
+/* ---------- Social icons in each network's own colours (white glyph on the brand colour) ---------- */
+.social-links a.social-brand, .social-links a.social-brand:hover { border: 0; color: var(--white); box-shadow: 0 4px 12px -6px rgb(8 31 44 / .45); }
+.social-links a.social-brand img, .social-links a.social-brand:hover img { filter: brightness(0) invert(1); opacity: 1; }
+.social-links a.social-brand:hover { transform: translateY(-2px) scale(1.06); filter: brightness(1.08); }
+.social-links a.social-brand--instagram, .social-links a.social-brand--instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.social-links a.social-brand--facebook, .social-links a.social-brand--facebook:hover { background: #1877f2; }
+.social-links a.social-brand--x, .social-links a.social-brand--x:hover { background: #000; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+.social-links a.social-brand--youtube, .social-links a.social-brand--youtube:hover { background: #ff0000; }
+.social-links a.social-brand--linkedin, .social-links a.social-brand--linkedin:hover { background: #0a66c2; }
+.social-links--topbar { gap: .4rem; }
+.social-links--topbar a.social-brand { width: 28px; height: 28px; }
+.social-links--topbar a.social-brand img { width: 14px; height: 14px; }
+@media (max-width: 899px) { .social-links--topbar a.social-brand { width: 32px; height: 32px; } .social-links--topbar a.social-brand img { width: 15px; height: 15px; } }
+
+/* ---------- Enquiry form: file attachments ---------- */
+.enquiry-form .file-field input[type='file'] { padding: .7rem .8rem; border-style: dashed; background: var(--paper, #f7f9f8); font: 500 .9rem/1.4 var(--sans); cursor: pointer; }
+.enquiry-form .file-field input[type='file']::file-selector-button {
+  margin-inline-end: .8rem; padding: .45rem .9rem; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--white); font: 700 .85rem/1.2 var(--sans); cursor: pointer;
+}
+.enquiry-form .file-hint { flex: 1 1 100%; color: var(--muted); font-size: .82rem; font-weight: 500; }
+
+/* ---------- Arabic (/ar) and Russian (/ru) homepages ---------- */
+/* Latin text keeps the site fonts; Arabic letters fall back to Noto Naskh Arabic, glyph by glyph. */
+:root:lang(ar) {
+  --serif: 'Literata Variable', 'Noto Naskh Arabic Variable', 'Segoe UI', Tahoma, serif;
+  --sans: 'Atkinson Hyperlegible Next Variable', 'Noto Naskh Arabic Variable', 'Segoe UI', Tahoma, sans-serif;
+}
+/* Arabic script has no italics or letter-spacing, and joined letters break if spaced. */
+:lang(ar) em, :lang(ar) i { font-style: normal; }
+:lang(ar) body, :lang(ar) body * { letter-spacing: 0 !important; }
+:lang(ar) .eyebrow, :lang(ar) .brand-tag { text-transform: none; }
+:lang(ar) body { line-height: 1.75; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.45; }
+/* Arrows and chevrons point the reading direction. */
+[dir='rtl'] .icon-end, [dir='rtl'] .text-link svg, [dir='rtl'] .treatment-link svg, [dir='rtl'] .hero-air svg:last-child,
+[dir='rtl'] .drawer-nav a svg, [dir='rtl'] .faq-answer a svg, [dir='rtl'] .menu-foot svg, [dir='rtl'] .drawer-sub-all svg { transform: scaleX(-1); }
+/* Phone numbers, emails and the brand name stay left-to-right inside Arabic text. */
+[dir='rtl'] .tnum, [dir='rtl'] .brand-name { direction: ltr; unicode-bidi: isolate; }
+[dir='rtl'] .topbar-context { margin-right: 0; margin-left: auto; }
+@media (max-width: 899px) { [dir='rtl'] .topbar-phone, [dir='rtl'] .topbar-icons { margin-right: 0; margin-left: auto; } }
+[dir='rtl'] .social-links--topbar { padding-left: 0; border-left: 0; padding-right: 1rem; border-right: 1px solid rgb(255 255 255 / .15); }
+@media (max-width: 899px) { [dir='rtl'] .social-links--topbar { padding-right: 0; border-right: 0; } }
+[dir='rtl'] .nav-actions { margin-left: 0; margin-right: auto; }
+@media (min-width: 1024px) { [dir='rtl'] .nav-actions { margin-right: 0; } }
+[dir='rtl'] .enquiry-form select { padding-right: 1rem; padding-left: 3rem; background-position: left 1rem center; }
+@supports (appearance: base-select) {
+  [dir='rtl'] .enquiry-form select { padding-left: 1rem; }
+  [dir='rtl'] .enquiry-form select::picker-icon { margin-left: 0; margin-right: auto; }
+}
+[dir='rtl'] .form-notice { border-left: 0; border-right: 4px solid var(--blue); }
+[dir='rtl'] .skip-link { left: auto; right: 1rem; }
+/* The topbar stays one line: the tagline gives way first, then hides on narrow laptops. */
+.topbar-context { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-context svg { flex: none; }
+.topbar-contact a { white-space: nowrap; }
+@media (min-width: 900px) and (max-width: 1139px) {
+  .topbar-context { display: none; }
+  .topbar-contact { margin-inline-end: auto; }
+}
+/* Narrow laptops: a slightly narrower Treatments panel stays inside the window. */
+@media (min-width: 1024px) and (max-width: 1199px) { .menu-panel { width: 680px; } .menu-grid a { font-size: .92rem; } }
