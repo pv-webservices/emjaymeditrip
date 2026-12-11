@@ -30,4 +30,7 @@ export type Treatment = {
   prepare: string;
   faqs: Faq[];
   related: string[];
+  /** A programme the client wants featured: shown as a highlighted band near the top of the page,
+   *  and its matching procedure card (same title) is highlighted too. */
+  highlight?: { label: string; title: string; text: string; points: string[]; cta: string };
 };

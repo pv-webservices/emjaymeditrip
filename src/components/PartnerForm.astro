@@ -4,7 +4,8 @@ import { treatments } from '../data/treatments';
 import { countries } from '../data/countries';
 import { partnershipTypes } from '../data/partners';
 
-const mode = import.meta.env.PUBLIC_ENABLE_ENQUIRY === 'true' ? 'api' : 'direct';
+/** Partnership enquiries open pre-filled in WhatsApp or the visitor's email app (patient enquiries use the email API). */
+const mode = 'direct';
 const consentId = 'partner-consent-' + Math.random().toString(36).slice(2, 8);
 ---
 <FormActions mode={mode} subject="Partnership enquiry" intro="Hello Emjay Meditrip, we would like to discuss a partnership."

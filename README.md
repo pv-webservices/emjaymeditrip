@@ -25,11 +25,16 @@ Use `npm run dev` during development. The production build writes to `dist/`.
 | Legal | `/privacy-policy`, `/terms-and-conditions`, `/disclaimer` |
 | Other | Custom 404, `/sitemap.xml`, `/robots.txt` |
 
-## Enquiry integration
+## Enquiry form (email with attachments)
 
-The existing website’s public contact form posts to its own contact page. Its storage or delivery destination and successful delivery could not be confirmed from public evidence. The existing form and any connected services were left untouched. The new site builds with sending disabled and offers a direct phone link. Phone, email and WhatsApp links are independent of the form. The contact map loads only when requested.
+The patient enquiry form (homepage, `/ar`, `/ru` and `/free-medical-opinion`) posts `multipart/form-data` to `POST /api/enquiry`. That route is the Vercel serverless function in `api/enquiry.ts`. It validates the fields and up to 5 attached medical reports (PDF, JPG, PNG, WebP, HEIC or Word, 4 MB in total; Vercel limits request bodies to 4.5 MB). It then emails the enquiry, with the files attached, to the team over SMTP. Reply-To is set to the patient's address. The form reports success only after the mail server accepts the message.
 
-Once the client confirms the existing approved destination and authorizes the connection, the hosting environment can expose a same-origin `POST /api/enquiry` adapter. The form posts JSON with `name`, `email`, `phone`, `country` (ISO country code), `specialty` (listed slug or `unsure`), `message`, `consent` (`yes`) and an empty `_website` honeypot. Return `{ "received": true }` with a successful JSON response only after confirmed acceptance. The adapter should validate the field allowlist and lengths, consent, format and origin, enforce server-side spam and rate controls, and avoid logging contact or treatment details. Confirm delivery with authorized test data before setting `PUBLIC_ENABLE_ENQUIRY=true`. Client-side form controls are implemented and can be exercised against a local mock.
+- **Setup:** add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` (and optionally `ENQUIRY_TO` and `ENQUIRY_FROM`) under Vercel → Settings → Environment Variables, then redeploy. For Gmail, use `smtp.gmail.com`, port `465`, the Gmail address and an App Password (this needs 2-Step Verification). Until these are set, the endpoint answers `503 not_configured` and the form shows an error that points visitors to WhatsApp and email.
+- **Check:** `GET /api/enquiry` returns `{"configured": true}` once the variables are in place.
+- **Protection:** same-origin check, honeypot field, field and file allowlists, size limits, a per-instance rate limit (5 per 10 minutes per IP) and no logging of personal or medical details.
+- **Tests:** `npm test` runs `tests/enquiry.test.ts`, which covers validation, attachments, origin, honeypot, rate limiting and mail failure with a fake mail sender.
+
+The partnership form still opens pre-filled in WhatsApp or the visitor's email app.
 
 ## Release checks
 
@@ -39,13 +44,6 @@ Once the client confirms the existing approved destination and authorizes the co
 - Serve `dist/` with HTTPS, extensionless URLs and a 404 response using `404.html`. The site uses the current site’s `https://www.emjaymeditrip.com` canonical host. Confirm the preferred host and HTTPS redirect at deployment.
 - Configure HTTP 301s from `dist/_redirects` where the host supports that format, or port the rules from `src/data/redirects.mjs`. Current main pages keep their paths. Legacy treatment, service, partner-hospital and policy URLs with direct equivalents have explicit rules. Review other legacy URLs before cutover, including gallery, blog, partner intake, refund policy, and legacy specialties that have no equivalent in the approved brief. The static redirect HTML for migrated pages is a fallback where the host has yet to apply HTTP redirects.
 - Apply the security and cache headers in `dist/_headers` using the active host’s syntax. Verify the host’s redirects, headers, 404, robots, sitemap and the approved integration on the deployed domain.
-
-## Enquiry form modes
-
-- **Default (`PUBLIC_ENABLE_ENQUIRY` unset or false):** the form validates the input, then opens WhatsApp with the enquiry pre-filled for the visitor to send. No server is needed.
-- **`PUBLIC_ENABLE_ENQUIRY=true`:** the form posts JSON to `POST /api/enquiry`, using the contract described below.
-
-Selects use the themed customizable `<select>` (`appearance: base-select`) where supported and fall back to a styled native control elsewhere.
 
 ## Hero video
 
@@ -78,6 +76,7 @@ The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller br
 - The mobile drawer (open, Treatments accordion, close, scroll position), the desktop mega menu, the themed select, and the WhatsApp form hand-off were checked in a browser.
 - Axe and Lighthouse have not been re-run since the redesign. The figures from the previous design no longer apply.
 
-## Translator
+## Languages
 
-The language picker (topbar and mobile menu) offers English (default), Arabic and Russian, set in `src/data/languages.ts`, and uses the Google Translate element. Arabic text is translated but the layout stays left-to-right. The Google script loads only after a visitor picks a non-English language; the choice is kept in Google's `googtrans` cookie. The CSP in `vercel.json` and `public/_headers` allows the Google Translate hosts.
+- **Translator:** the language picker (topbar and mobile menu) offers about 100 languages through the Google Translate element. The list, with the most likely patient languages first, is in `src/data/languages.ts`. The Google script loads only after a visitor picks a language other than English. The choice is kept in Google's `googtrans` cookie. The widget runs an inline script in a sandboxed frame, so the CSP in `vercel.json` and `public/_headers` includes `'unsafe-inline'` in `script-src`, plus the Google Translate hosts. Without it the widget loads but translates nothing.
+- **Arabic and Russian homepages:** `/ar` (right-to-left, Noto Naskh Arabic font) and `/ru` are hand-translated homepages to share with clients. Their text is in `src/i18n/home.ts`, `src/i18n/chrome.ts` (header, footer, treatment names) and `src/i18n/forms.ts` (enquiry form). All three homepages render from `src/components/HomePage.astro` and link to each other with `hreflang`. Picking Arabic or Russian on the English homepage opens the dedicated page. From `/ar` or `/ru`, the English inner pages open machine-translated into that language.

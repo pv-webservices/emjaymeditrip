@@ -1,63 +1,59 @@
 ---
-import { business, enquiry, mailto, navigation, pageInfo } from '../data/site';
+import { business, enquiry, mailto, navigation } from '../data/site';
 import { treatments, treatmentPath } from '../data/treatments';
-import { medicalDisclaimer } from '../data/legal';
+import { chrome, treatmentText } from '../i18n/chrome';
+import type { HomeLocale } from '../data/languages';
 import Icon from './Icon.astro';
 import Button from './Button.astro';
 import SocialLinks from './SocialLinks.astro';
-interface Props { cta?: boolean }
-const { cta = true } = Astro.props;
+interface Props { cta?: boolean; locale?: HomeLocale }
+const { cta = true, locale = 'en' } = Astro.props;
+const t = chrome[locale];
+const home = locale === 'en' ? '/' : '/' + locale;
 const year = new Date().getFullYear();
 const quick = [...navigation.slice(1), '/howwework', '/faq'] as const;
-const legalLinks = [
-  ['/privacy-policy', 'Privacy Policy'],
-  ['/terms-and-conditions', 'Terms and Conditions'],
-  ['/disclaimer', 'Medical Disclaimer'],
-  ['/free-medical-opinion', 'Patient Enquiry'],
-  ['/partner-with-us', 'Partner With Us'],
-] as const;
 ---
 <footer class="site-footer">
   <div class="wrap">
     {cta && <div class="footer-cta">
-      <h2>Planning treatment in India? Start with a free opinion.</h2>
+      <h2>{t.footerCta}</h2>
       <div class="actions">
-        <Button href={enquiry} variant="light">Get Free Medical Opinion</Button>
-        <Button href={business.whatsapp} variant="glass" lead="whatsapp" icon={false}>Chat on WhatsApp</Button>
+        <Button href={enquiry} variant="light">{t.getOpinion}</Button>
+        <Button href={business.whatsapp} variant="glass" lead="whatsapp" icon={false}>{t.chatWhatsapp}</Button>
       </div>
     </div>}
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="Emjay Meditrip home">
+        <a class="brand" href={home} aria-label={t.homeAria}>
           <img src="/images/brand-mark.webp" width="168" height="123" alt="" loading="lazy" />
-          <span class="brand-text"><span class="brand-name" translate="no">Emjay Meditrip</span><span class="brand-tag">Medical travel · India</span></span>
+          <span class="brand-text"><span class="brand-name" translate="no">Emjay Meditrip</span><span class="brand-tag">{t.brandTag}</span></span>
         </a>
-        <p>Emjay Meditrip is an India-based medical tourism consultancy. We help international patients connect with suitable hospitals and specialists in India and coordinate their medical travel journey.</p>
-        <SocialLinks class="footer-social" label="Social media" />
+        <p>{t.footerAbout}</p>
+        <SocialLinks class="footer-social" locale={locale} />
       </div>
-      <div><h2>Explore</h2><ul class="footer-links">{quick.map((link) => <li><a href={link}>{pageInfo[link][0]}</a></li>)}</ul></div>
-      <div><h2>Specialties</h2><ul class="footer-links">{treatments.slice(0, 6).map((item) => <li><a href={treatmentPath(item.slug)}>{item.name}</a></li>)}<li><a href="/treatments">All specialties →</a></li></ul></div>
+      <div><h2>{t.explore}</h2><ul class="footer-links">{quick.map((link) => <li><a href={link}>{t.nav[link]}</a></li>)}</ul></div>
+      <div><h2>{t.specialties}</h2><ul class="footer-links">{treatments.slice(0, 6).map((item) => <li><a href={treatmentPath(item.slug)}>{treatmentText(locale, item).name}</a></li>)}<li><a href="/treatments">{t.allSpecialties}</a></li></ul></div>
       <div class="footer-contact">
-        <h2>Contact us</h2>
+        <h2>{t.contactUs}</h2>
         <address>
-          <a href={business.whatsapp}><Icon name="whatsapp" size={18} /> <span><span class="tnum">{business.phone}</span> (WhatsApp)</span></a>
+          <a href={business.whatsapp}><Icon name="whatsapp" size={18} /> <span><span class="tnum" dir="ltr">{business.phone}</span> {t.whatsappSuffix}</span></a>
           <a href={mailto('Website enquiry')}><Icon name="mail" size={18} /> <span>{business.email}</span></a>
-          <p><Icon name="pin" size={18} /> <span>Office: {business.address}</span></p>
+          <p><Icon name="pin" size={18} /> <span>{t.office}: {t.officeValue}</span></p>
         </address>
         <div class="footer-icons">
-          <a class="contact-icon contact-icon--wa" href={business.whatsapp} aria-label="WhatsApp Emjay Meditrip"><Icon name="whatsapp" size={22} /></a>
-          <a class="contact-icon contact-icon--mail" href={mailto('Website enquiry')} aria-label={'Email ' + business.email}><Icon name="mail" size={22} /></a>
+          <a class="contact-icon contact-icon--wa" href={business.whatsapp} aria-label={t.whatsappAria}><Icon name="whatsapp" size={22} /></a>
+          <a class="contact-icon contact-icon--mail" href={mailto('Website enquiry')} aria-label={t.emailAria(business.email)}><Icon name="mail" size={22} /></a>
         </div>
       </div>
     </div>
-    <p class="footer-disclaimer"><strong>Medical disclaimer:</strong> {medicalDisclaimer}</p>
+    <p class="footer-disclaimer"><strong>{t.disclaimerLabel}</strong> {t.disclaimer}</p>
     <div class="footer-bottom">
-      <small>© <span class="tnum">{year}</span> Emjay Meditrip. All rights reserved.</small>
-      <nav aria-label="Legal">{legalLinks.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
+      <small>© <span class="tnum">{year}</span> {t.rights}</small>
+      <nav aria-label={t.legalAria}>{t.legal.map(([href, label]) => <a href={href}>{label}</a>)}</nav>
     </div>
   </div>
 </footer>
 <div class="float-actions">
-  <a class="float-btn float-btn--mail" href={mailto('Website enquiry')} aria-label={'Email Emjay Meditrip at ' + business.email}><Icon name="mail" size={24} /></a>
-  <a class="float-btn wa-float" href={business.whatsapp} aria-label="Chat with Emjay Meditrip on WhatsApp"><Icon name="whatsapp" size={32} /></a>
+  <a class="float-btn float-btn--mail" href={mailto('Website enquiry')} aria-label={t.floatMail(business.email)}><Icon name="mail" size={24} /></a>
+  <a class="float-btn wa-float" href={business.whatsapp} aria-label={t.floatWa}><Icon name="whatsapp" size={32} /></a>
 </div>
