@@ -28,7 +28,7 @@ const en: Chrome = {
   homeAria: 'Emjay Meditrip home', mainNav: 'Main navigation', socialLabel: 'Social media',
   socialOn: (network) => 'Emjay Meditrip on ' + network, whatsappAria: 'WhatsApp Emjay Meditrip', emailAria: (email) => 'Email ' + email,
   nav: {
-    '/': 'Home', '/about': 'About EMJAY', '/treatments': 'Treatments', '/hospitals-and-doctors': 'Hospitals & Doctors',
+    '/': 'Home', '/about': 'About us', '/treatments': 'Treatments', '/hospitals': 'Hospitals', '/doctors': 'Doctors',
     '/patient-services': 'Patient Services', '/partner-with-us': 'Partner With Us', '/contact': 'Contact',
     '/howwework': 'How We Work', '/faq': 'FAQ', '/free-medical-opinion': 'Free Medical Opinion',
   },
@@ -52,7 +52,7 @@ const ar: Chrome = {
   homeAria: 'الصفحة الرئيسية لإم جاي ميديتريب', mainNav: 'القائمة الرئيسية', socialLabel: 'وسائل التواصل الاجتماعي',
   socialOn: (network) => 'إم جاي ميديتريب على ' + network, whatsappAria: 'راسل إم جاي ميديتريب عبر واتساب', emailAria: (email) => 'راسلنا على ' + email,
   nav: {
-    '/': 'الرئيسية', '/about': 'من نحن', '/treatments': 'العلاجات', '/hospitals-and-doctors': 'المستشفيات والأطباء',
+    '/': 'الرئيسية', '/about': 'من نحن', '/treatments': 'العلاجات', '/hospitals': 'المستشفيات', '/doctors': 'الأطباء',
     '/patient-services': 'خدمات المرضى', '/partner-with-us': 'كن شريكاً لنا', '/contact': 'اتصل بنا',
     '/howwework': 'كيف نعمل', '/faq': 'الأسئلة الشائعة', '/free-medical-opinion': 'استشارة طبية مجانية',
   },
@@ -93,7 +93,7 @@ const ru: Chrome = {
   homeAria: 'Emjay Meditrip — главная', mainNav: 'Главное меню', socialLabel: 'Социальные сети',
   socialOn: (network) => 'Emjay Meditrip в ' + network, whatsappAria: 'Написать Emjay Meditrip в WhatsApp', emailAria: (email) => 'Написать на ' + email,
   nav: {
-    '/': 'Главная', '/about': 'О компании', '/treatments': 'Лечение', '/hospitals-and-doctors': 'Клиники и врачи',
+    '/': 'Главная', '/about': 'О компании', '/treatments': 'Лечение', '/hospitals': 'Клиники', '/doctors': 'Врачи',
     '/patient-services': 'Услуги', '/partner-with-us': 'Партнёрам', '/contact': 'Контакты',
     '/howwework': 'Как мы работаем', '/faq': 'Вопросы и ответы', '/free-medical-opinion': 'Бесплатная консультация',
   },

@@ -1,0 +1,79 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { business, mailto } from '../data/site';
+import { treatments } from '../data/treatments';
+import { hospitals } from '../data/hospitals';
+import { doctors, specialtiesAt } from '../data/doctors';
+
+const standards = [
+  ['shield', 'Accredited hospitals', 'We work with multispecialty hospitals holding recognised accreditation such as NABH (India) or JCI (international). Ask us to confirm the accreditation of the specific campus.'],
+  ['hospital', 'International patient departments', 'Hospitals with dedicated teams for international patients, including help with admission, billing, interpreters and medical visa letters.'],
+  ['scan', 'Advanced diagnostics and technology', 'Facilities with modern imaging, laboratories, operating theatres and intensive care to support complex treatment.'],
+];
+const cities = ['Delhi NCR', 'Mumbai', 'Chennai', 'Bengaluru', 'Hyderabad', 'Kolkata'];
+const steps = [
+  ['file', 'Share your case', 'Tell us your condition and the treatment you are looking for, on WhatsApp or by email.'],
+  ['hospital', 'We match hospitals', 'We contact suitable hospitals for your condition, preferred city and budget.'],
+  ['clipboard', 'Compare opinions and costs', 'You receive hospital profiles, preliminary opinions and cost estimates to compare.'],
+  ['calendar', 'Choose and plan your visit', 'Once you decide, we arrange appointments, your medical visa letter, travel and stay.'],
+];
+const specialtyNames = new Map(treatments.map((item) => [item.slug, item.name]));
+const cards = hospitals.map((hospital) => ({
+  ...hospital,
+  specialties: specialtiesAt(hospital.id),
+  doctorCount: doctors.filter((doctor) => doctor.hospital === hospital.id).length,
+}));
+---
+<Site path="/hospitals" service="Hospital selection for international patients" footerCta={false}>
+  <InnerHero label="Our hospitals" title="Accredited hospitals in India for international patients" description="We help you compare leading hospitals by specialty, location and accreditation, and share their opinions and estimates so you can choose with confidence." photo="hospital" alt="Illustrative image of a contemporary hospital building" cta />
+
+  <section class="section" aria-labelledby="network-heading">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Leading hospitals in our network</p><h2 id="network-heading">Hospitals we <em>work with</em></h2><p class="lead">Choose a hospital to see its doctors, or pick a specialty to go straight to the specialists in that field.</p></div><Button href="/doctors" variant="outline">All doctors</Button></div>
+      <ul class="hospital-list">
+        {cards.map(({ id, name, location, logo, width, height, specialties, doctorCount }, i) => <li class={'card hospital-card delay-' + (i % 2)} data-reveal>
+          <div class="hospital-card-head">
+            <span class="hospital-logo"><img src={logo} width={width} height={height} alt="" loading="lazy" decoding="async" /></span>
+            <div>
+              <h3 translate="no">{name}</h3>
+              <p><Icon name="pin" size={16} /> {location}</p>
+            </div>
+          </div>
+          <ul class="tag-list hospital-tags" aria-label={'Specialties with doctors listed at ' + name}>
+            {specialties.map((slug) => <li><a href={'/doctors?hospital=' + id + '#' + slug}>{specialtyNames.get(slug)}</a></li>)}
+          </ul>
+          <Button href={'/doctors?hospital=' + id} variant="text">See {doctorCount} senior doctors</Button>
+        </li>)}
+      </ul>
+      <div class="city-strip" data-reveal>
+        <strong><Icon name="pin" size={20} /> Medical cities</strong>
+        <ul>{cities.map((city) => <li>{city}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="standards-heading">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">What we look for</p><h2 id="standards-heading">How we choose <em>a hospital for you</em></h2></div></div>
+      <ul class="feature-grid">{standards.map(([icon, title, text], i) => <li class={'card card--hover feature-card delay-' + i} data-reveal><span class="icon-chip"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ul>
+      <p class="small-note">Accreditation applies to a named hospital campus. Ask us to confirm the accrediting body, scope and validity for any hospital you consider. Clinical decisions are made by your treating doctors. <a href="/disclaimer">Read the medical disclaimer.</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-heading">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">How it works</p><h2 id="steps-heading">Get hospital options <em>for your case</em></h2></div></div>
+      <ol class="feature-grid steps-grid">{steps.map(([icon, title, text], i) => <li class={'card feature-card delay-' + (i % 4)} data-reveal><span class="procedure-num tnum" aria-hidden="true">0{i + 1}</span><span class="icon-chip icon-chip--blue"><Icon name={icon} size={24} /></span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      <div class="actions actions--center">
+        <Button href={business.whatsapp} variant="wa" lead="whatsapp" icon={false}>Ask for hospitals on WhatsApp</Button>
+        <Button href={mailto('Request for hospital options')} variant="outline" lead="mail" icon={false}>Ask for hospitals by email</Button>
+      </div>
+    </div>
+  </section>
+
+  <OpinionBand />
+</Site>

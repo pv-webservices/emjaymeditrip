@@ -8,12 +8,14 @@ import Faq from '../../components/Faq.astro';
 import OpinionBand from '../../components/OpinionBand.astro';
 import { business, enquiry } from '../../data/site';
 import { treatments, treatmentPath, type Treatment } from '../../data/treatments';
+import { doctorsFor, doctorsPath } from '../../data/doctors';
 
 export function getStaticPaths() {
   return treatments.map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props as { item: Treatment };
 const href = enquiry + '?specialty=' + item.slug + '#enquiry';
+const doctorCount = doctorsFor(item.slug).length;
 const related = item.related.map((slug) => treatments.find((treatment) => treatment.slug === slug)!);
 const whatsapp = business.whatsapp + '?text=' + encodeURIComponent('Hello Emjay Meditrip, I would like an opinion on ' + item.name + ' in India.');
 ---
@@ -98,6 +100,7 @@ const whatsapp = business.whatsapp + '?text=' + encodeURIComponent('Hello Emjay 
         <p>Once you have a plan, we help with your medical visa letter, airport pickup, accommodation near the hospital and translation.</p>
         <div class="actions">
           <Button href={whatsapp} variant="wa" lead="whatsapp" icon={false}>Ask on WhatsApp</Button>
+          {doctorCount > 0 && <Button href={doctorsPath(item.slug)} variant="outline">See {doctorCount} doctors for this specialty</Button>}
           <Button href="/howwework" variant="text">How we work</Button>
         </div>
       </div>

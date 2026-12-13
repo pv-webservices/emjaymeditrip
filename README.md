@@ -19,20 +19,30 @@ Use `npm run dev` during development. The production build writes to `dist/`.
 
 | Area | Routes |
 | --- | --- |
-| Main pages | `/`, `/about`, `/howwework`, `/hospitals-and-doctors`, `/patient-services`, `/partner-with-us`, `/faq`, `/contact`, `/free-medical-opinion` |
+| Main pages | `/`, `/about`, `/howwework`, `/hospitals`, `/doctors`, `/patient-services`, `/partner-with-us`, `/faq`, `/contact`, `/free-medical-opinion` |
 | Treatment directory | `/treatments` |
 | Specialties | Fifteen pages at `/treatments/<slug>`. Their content (overview, conditions, procedures, tests, typical stay, why India, FAQs and the SEO title and description) lives in `src/data/treatment-content/`; `src/data/treatments.ts` sets the order |
 | Legal | `/privacy-policy`, `/terms-and-conditions`, `/disclaimer` |
 | Other | Custom 404, `/sitemap.xml`, `/robots.txt` |
 
-## Enquiry form (email with attachments)
+## Hospitals and doctors
 
-The patient enquiry form (homepage, `/ar`, `/ru` and `/free-medical-opinion`) posts `multipart/form-data` to `POST /api/enquiry`. That route is the Vercel serverless function in `api/enquiry.ts`. It validates the fields and up to 5 attached medical reports (PDF, JPG, PNG, WebP, HEIC or Word, 4 MB in total; Vercel limits request bodies to 4.5 MB). It then emails the enquiry, with the files attached, to the team over SMTP. Reply-To is set to the patient's address. The form reports success only after the mail server accepts the message.
+- `/hospitals` lists the six hospital groups with the specialties we have doctors for. Each links to the matching doctors.
+- `/doctors` lists doctors by specialty, with a specialty and a hospital filter. It can be linked to directly, for example `/doctors?hospital=medanta#cardiology`. Each treatment page links to its own specialty.
+- The data is in `src/data/doctors/`, one file per hospital. It was compiled from each hospital's public website in December 2026: name, designation, campus, and qualifications or years of experience. It holds a selection of the most senior doctors listed for each specialty, with no photos or biographies. A specialty is left out where a hospital lists no one for it. The build fails if a row has an unknown specialty or a doctor is listed twice.
+- **Before release, ask each hospital to confirm its list.** Doctors move and titles change. When you update a file, change `LISTINGS_CHECKED` in `src/data/doctors/index.ts`, which is the date shown on the page.
 
-- **Setup:** add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` (and optionally `ENQUIRY_TO` and `ENQUIRY_FROM`) under Vercel → Settings → Environment Variables, then redeploy. For Gmail, use `smtp.gmail.com`, port `465`, the Gmail address and an App Password (this needs 2-Step Verification). Until these are set, the endpoint answers `503 not_configured` and the form shows an error that points visitors to WhatsApp and email.
+## Enquiry form (WhatsApp or email)
+
+The patient enquiry form (homepage, `/ar`, `/ru` and `/free-medical-opinion`) has two submit buttons. The form takes no file uploads.
+
+- **Send via WhatsApp** opens WhatsApp with the enquiry filled in, in English labels, and the visitor presses send. It needs no setup.
+- **Send via Email** posts the form to `POST /api/enquiry`, the Vercel serverless function in `api/enquiry.ts`. It validates the fields and emails the enquiry to the team over SMTP, with Reply-To set to the patient. The form reports success only after the mail server accepts the message.
+
+- **Setup:** add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` (and optionally `ENQUIRY_TO` and `ENQUIRY_FROM`) under Vercel → Settings → Environment Variables, then redeploy. For Gmail, use `smtp.gmail.com`, port `465`, the Gmail address and an App Password (this needs 2-Step Verification). Until these are set, the endpoint answers `503 not_configured` and the form shows an error that points visitors to the WhatsApp button.
 - **Check:** `GET /api/enquiry` returns `{"configured": true}` once the variables are in place.
-- **Protection:** same-origin check, honeypot field, field and file allowlists, size limits, a per-instance rate limit (5 per 10 minutes per IP) and no logging of personal or medical details.
-- **Tests:** `npm test` runs `tests/enquiry.test.ts`, which covers validation, attachments, origin, honeypot, rate limiting and mail failure with a fake mail sender.
+- **Protection:** same-origin check, honeypot field, field validation, a 64 KB body limit, a per-instance rate limit (5 per 10 minutes per IP) and no logging of personal or medical details.
+- **Tests:** `npm test` runs `tests/enquiry.test.ts`, which covers validation, body size, origin, honeypot, rate limiting and mail failure with a fake mail sender.
 
 The partnership form still opens pre-filled in WhatsApp or the visitor's email app.
 
@@ -66,7 +76,7 @@ Phones and visitors with Data Saver or reduced-motion settings keep the poster i
 
 ## Imagery
 
-The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller brand mark and favicon are derived from that file. Photography in `public/images/` was generated for the site, including the generic hospital exterior. The redesign adds the four images listed above and reuses all existing specialty and support photos. The social links (Instagram, Facebook, X, YouTube) are set in `src/data/site.ts`. A company-specific LinkedIn profile URL is pending. The homepage air ambulance photo and the three newest specialty photos are generated from `scripts/images/manifest.mjs`. The Hospitals & Doctors page and the homepage show six hospital groups (`src/data/hospitals.ts`) with the client-supplied logos in `public/images/logos/`, linked to their official websites.
+The source logo is supplied in `public/emjay-meditrip-logo.webp`. The smaller brand mark and favicon are derived from that file. Photography in `public/images/` was generated for the site, including the generic hospital exterior. The redesign adds the four images listed above and reuses all existing specialty and support photos. The social links (Instagram, Facebook, X, YouTube) are set in `src/data/site.ts`. A company-specific LinkedIn profile URL is pending. The homepage air ambulance photo and the three newest specialty photos are generated from `scripts/images/manifest.mjs`. The Hospitals page and the homepage show six hospital groups (`src/data/hospitals.ts`) with the client-supplied logos in `public/images/logos/`. They are not linked to the hospitals’ own websites.
 
 ## Local verification
 

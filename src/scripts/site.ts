@@ -33,7 +33,27 @@ drawer?.addEventListener('click', (event) => {
   const target = event.target as HTMLElement;
   if (target === drawer || target.closest('[data-drawer-close]') || target.closest('a[href]')) closeDrawer();
 });
-desktop.addEventListener('change', (event) => { if (event.matches) closeDrawer(); });
+desktop.addEventListener('change', (event) => { if (event.matches && !header?.classList.contains('is-compact')) closeDrawer(); });
+
+/* ---------- Desktop menu that no longer fits ----------
+   Translated pages can have much longer menu labels than the English the header is designed for. If the menu
+   would run off the screen, show the menu button instead. The class is removed and re-applied before paint. */
+const navbar = header?.querySelector<HTMLElement>('.navbar');
+const navList = header?.querySelector<HTMLElement>('.nav-list');
+const navActions = header?.querySelector<HTMLElement>('.nav-actions');
+if (header && navbar && navList && navActions && 'ResizeObserver' in window) {
+  const fitMenu = (): void => {
+    header.classList.remove('is-compact');
+    // Compare edges rather than scrollWidth, which also counts the hidden Treatments panel.
+    const bar = navbar.getBoundingClientRect();
+    const actions = navActions.getBoundingClientRect();
+    const isTooWide = desktop.matches && (actions.right > bar.right + 1 || actions.left < bar.left - 1);
+    header.classList.toggle('is-compact', isTooWide);
+    if (desktop.matches && !isTooWide) closeDrawer();
+  };
+  const observer = new ResizeObserver(fitMenu);
+  for (const element of [navbar, navList]) observer.observe(element);
+}
 
 /* ---------- Desktop treatments mega menu (click, keyboard, and hover on fine pointers) ---------- */
 for (const item of document.querySelectorAll<HTMLElement>('[data-menu]')) {

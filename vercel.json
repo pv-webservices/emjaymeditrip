@@ -11,8 +11,9 @@
   "redirects": [
     { "source": "/index", "destination": "/", "statusCode": 301 },
     { "source": "/services", "destination": "/patient-services", "statusCode": 301 },
-    { "source": "/partnerhospitals", "destination": "/hospitals-and-doctors", "statusCode": 301 },
-    { "source": "/hospital-network", "destination": "/hospitals-and-doctors", "statusCode": 301 },
+    { "source": "/partnerhospitals", "destination": "/hospitals", "statusCode": 301 },
+    { "source": "/hospital-network", "destination": "/hospitals", "statusCode": 301 },
+    { "source": "/hospitals-and-doctors", "destination": "/hospitals", "statusCode": 301 },
     { "source": "/pp", "destination": "/privacy-policy", "statusCode": 301 },
     { "source": "/tc", "destination": "/terms-and-conditions", "statusCode": 301 },
     { "source": "/orthopedics", "destination": "/treatments/orthopedics", "statusCode": 301 },

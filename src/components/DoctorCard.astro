@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/site';
+import { hospitalName } from '../data/hospitals';
+import type { Doctor } from '../data/doctors';
+
+interface Props { doctor: Doctor; specialty: string }
+const { doctor, specialty } = Astro.props;
+const hospital = hospitalName(doctor.hospital);
+
+/** "Dr (Col) S. V. Kotwal" → "SK": first letters of the first and last names, without titles. */
+function initials(name: string): string {
+  const words = name.replace(/\([^)]*\)/g, ' ').split(/[\s.]+/).filter((word) => word && !/^(dr|prof)$/i.test(word));
+  return [words[0], words.length > 1 ? words.at(-1) : ''].map((word) => word?.[0] ?? '').join('').toUpperCase();
+}
+const message = 'Hello Emjay Meditrip, I would like to ask about ' + doctor.name + ' at ' + hospital + ' for ' + specialty + '.';
+---
+<li class="card doctor-card" data-hospital={doctor.hospital}>
+  <span class="doctor-mono" aria-hidden="true" translate="no">{initials(doctor.name)}</span>
+  <div class="doctor-body">
+    <h4 translate="no">{doctor.name}</h4>
+    <p class="doctor-title">{doctor.title}</p>
+    <p class="doctor-place"><Icon name="hospital" size={16} /><span><strong translate="no">{hospital}</strong>{doctor.campus && <>, {doctor.campus}</>}</span></p>
+    {doctor.detail && <p class="doctor-detail"><Icon name="award" size={16} /><span>{doctor.detail}</span></p>}
+    <a class="doctor-ask" href={business.whatsapp + '?text=' + encodeURIComponent(message)} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} />Ask about this doctor<span class="sr-only">: {doctor.name} (opens WhatsApp)</span></a>
+  </div>
+</li>

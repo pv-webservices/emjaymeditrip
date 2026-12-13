@@ -1,28 +1,29 @@
 /**
- * Shared handler for the enquiry and partner forms (form[data-enquiry]).
- * - "direct" mode: the visitor picks WhatsApp or Email (submit buttons with data-channel) and the
- *   message opens pre-filled in that app. No server needed.
- * - "api" mode: multipart POST /api/enquiry (api/enquiry.ts), which emails the enquiry and any attached
- *   files to the team. Status text comes from the form's data-msg-* attributes, in the page language.
+ * Shared handler for the enquiry and partner forms (form[data-enquiry]). Both offer two submit buttons:
+ * - WhatsApp (data-channel="whatsapp") opens WhatsApp with the message filled in. No server needed.
+ * - Email (data-channel="email") depends on the form's mode. "api" posts to /api/enquiry (api/enquiry.ts),
+ *   which emails the team; "direct" opens the visitor's email app with the message filled in.
+ * Status text comes from the form's data-msg-* attributes, in the page language.
  * Message lines are built from every control with a data-label, in document order.
  */
-import { ATTACHMENT_LIMITS } from '../data/enquiry';
 
 type Channel = 'whatsapp' | 'email';
-type ApiMessages = { sending: string; success: string; error: string; tooLarge: string; tooMany: string; badType: string };
+type ApiMessages = { sending: string; success: string; error: string };
 
 const SUCCESS_API = 'Your enquiry has been received. Our team will contact you about next steps.';
 const SUCCESS: Record<Channel, string> = {
   whatsapp: 'WhatsApp has opened with your message. Press send in WhatsApp to share it with our team.',
   email: 'Your email app has opened with your message. Press send to share it with our team.',
 };
-const ERROR_API = 'We could not confirm receipt of your enquiry. Your details are still here. Try again or contact us on WhatsApp.';
+const ERROR_API = 'We could not confirm receipt of your enquiry. Your details are still here. Try again or send it on WhatsApp.';
 const ERROR_SPAM = 'Your message could not be sent. Please contact our team on WhatsApp or email.';
 const FALLBACK_WHATSAPP = 'https://wa.me/918699903616';
 
+/** Visible text of a choice, in English where the page is in another language (our team reads English). */
 function controlText(control: Element, value: string): string {
-  if (control instanceof HTMLSelectElement) return [...control.options].find((option) => option.value === value)?.text ?? value;
-  return value;
+  if (!(control instanceof HTMLSelectElement)) return value;
+  const option = [...control.options].find((item) => item.value === value);
+  return option?.dataset.en ?? option?.text ?? value;
 }
 
 /** "Label: value" lines for every labelled control; checkbox groups are joined. */
@@ -63,21 +64,7 @@ function openDirect(url: string, channel: Channel): void {
 
 function apiMessages(form: HTMLFormElement): ApiMessages {
   const d = form.dataset;
-  return {
-    sending: d.msgSending ?? 'Sending…', success: d.msgSuccess ?? SUCCESS_API, error: d.msgError ?? ERROR_API,
-    tooLarge: d.msgTooLarge ?? 'Your files are too large.', tooMany: d.msgTooMany ?? 'Too many files.', badType: d.msgBadType ?? 'Unsupported file type.',
-  };
-}
-
-/** Returns an error message if the attached files break the limits, otherwise null. */
-function attachmentProblem(form: HTMLFormElement, messages: ApiMessages): string | null {
-  const input = form.querySelector<HTMLInputElement>('input[type="file"]');
-  const files = input?.files ? [...input.files] : [];
-  const allowed: readonly string[] = ATTACHMENT_LIMITS.extensions;
-  if (files.length > ATTACHMENT_LIMITS.maxFiles) return messages.tooMany;
-  if (files.some((file) => !allowed.includes(file.name.split('.').pop()?.toLowerCase() ?? ''))) return messages.badType;
-  if (files.reduce((sum, file) => sum + file.size, 0) > ATTACHMENT_LIMITS.totalBytes) return messages.tooLarge;
-  return null;
+  return { sending: d.msgSending ?? 'Sending…', success: d.msgSuccess ?? SUCCESS_API, error: d.msgError ?? ERROR_API };
 }
 
 async function sendToApi(form: HTMLFormElement): Promise<void> {
@@ -140,21 +127,19 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry
     if (buttons.some((button) => button.disabled) || !groupsValid(form)) return;
     if (String(new FormData(form).get('_website') ?? '')) return setStatus(status, ERROR_SPAM, 'error');
 
-    if (mode !== 'api') {
-      const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
-      const channel: Channel = submitter?.dataset.channel === 'email' ? 'email' : 'whatsapp';
+    const submitter = event.submitter instanceof HTMLButtonElement ? event.submitter : null;
+    const channel: Channel = submitter?.dataset.channel === 'email' ? 'email' : 'whatsapp';
+    if (channel === 'whatsapp' || mode !== 'api') {
       openDirect(directUrl(form, channel), channel);
-      setStatus(status, SUCCESS[channel], 'success');
+      setStatus(status, (channel === 'whatsapp' && form.dataset.msgWhatsapp) || SUCCESS[channel], 'success');
       return;
     }
 
     const messages = apiMessages(form);
-    const fileProblem = attachmentProblem(form, messages);
-    if (fileProblem) return setStatus(status, fileProblem, 'error');
-    const button = buttons[0];
+    const button = submitter ?? buttons[0];
     const buttonText = button.querySelector('span');
     const idleText = buttonText?.textContent ?? '';
-    button.disabled = true;
+    for (const item of buttons) item.disabled = true;
     form.setAttribute('aria-busy', 'true');
     status.textContent = '';
     delete status.dataset.state;
@@ -168,7 +153,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-enquiry
     } finally {
       form.removeAttribute('aria-busy');
       if (buttonText) buttonText.textContent = idleText;
-      button.disabled = false;
+      for (const item of buttons) item.disabled = false;
     }
   });
   fields.disabled = false;

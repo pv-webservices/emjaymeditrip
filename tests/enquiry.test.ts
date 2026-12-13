@@ -2,7 +2,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { handleEnquiry, LIMITS, escapeHtml, type Mail } from '../api/enquiry.ts';
-import { ATTACHMENT_LIMITS } from '../src/data/enquiry.ts';
 
 const ORIGIN = 'https://www.emjaymeditrip.com';
 const ENV = { SMTP_HOST: 'smtp.example.test', SMTP_USER: 'site@example.test', SMTP_PASS: 'test-only', ENQUIRY_TO: 'team@example.test' };
@@ -38,11 +37,9 @@ function recorder(): { sent: Mail[]; send: (mail: Mail) => Promise<void> } {
   return { sent, send: async (mail) => { sent.push(mail); } };
 }
 
-test('emails a valid enquiry with its attachment and replies to the patient', async () => {
+test('emails a valid enquiry and replies to the patient', async () => {
   const { sent, send } = recorder();
-  const form = validForm();
-  form.append('attachments', new File([new Uint8Array([37, 80, 68, 70])], 'echo report.pdf', { type: 'application/pdf' }));
-  const response = await handleEnquiry(request(form), { env: ENV, send });
+  const response = await handleEnquiry(request(validForm()), { env: ENV, send });
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { received: true });
   assert.equal(sent.length, 1);
@@ -50,17 +47,18 @@ test('emails a valid enquiry with its attachment and replies to the patient', as
   assert.equal(mail.to, 'team@example.test');
   assert.match(mail.replyTo, /amina@example\.com/);
   assert.match(mail.subject, /Amina Yusuf \(United Arab Emirates\) – Heart Transplant/);
-  assert.equal(mail.attachments.length, 1);
-  assert.equal(mail.attachments[0].filename, 'echo report.pdf');
   assert.match(mail.text, /Website language: Arabic/);
   assert.ok(mail.html.includes('&lt;b&gt;Thanks&lt;/b&gt;'), 'message HTML is escaped');
 });
 
-test('accepts an enquiry without attachments', async () => {
+test('ignores uploaded files and never forwards them', async () => {
   const { sent, send } = recorder();
-  const response = await handleEnquiry(request(validForm()), { env: ENV, send });
+  const form = validForm();
+  form.append('attachments', new File(['x'], 'script.exe'));
+  const response = await handleEnquiry(request(form), { env: ENV, send });
   assert.equal(response.status, 200);
-  assert.equal(sent[0].attachments.length, 0);
+  assert.ok(!('attachments' in sent[0]));
+  assert.ok(!sent[0].text.includes('script.exe'));
 });
 
 test('rejects requests from another origin', async () => {
@@ -97,20 +95,20 @@ test('rejects missing consent, bad email, bad phone and missing message', async 
   }
 });
 
-test('rejects disallowed file types, too many files and oversized files', async () => {
-  const cases: File[][] = [
-    [new File(['x'], 'script.exe')],
-    Array.from({ length: LIMITS.maxFiles + 1 }, (_, i) => new File(['x'], 'scan' + i + '.jpg')),
-    [new File([new Uint8Array(LIMITS.totalBytes + 1)], 'big.pdf')],
-  ];
-  for (const files of cases) {
-    const { sent, send } = recorder();
-    const form = validForm();
-    for (const file of files) form.append('attachments', file);
-    const response = await handleEnquiry(request(form), { env: ENV, send });
-    assert.equal(response.status, 422);
-    assert.equal(sent.length, 0);
-  }
+test('rejects a request body larger than the form can produce', async () => {
+  const { sent, send } = recorder();
+  const oversized = request(validForm(), { 'content-length': String(LIMITS.maxBodyBytes + 1) });
+  const response = await handleEnquiry(oversized, { env: ENV, send });
+  assert.equal(response.status, 413);
+  assert.equal(sent.length, 0);
+});
+
+test('the longest allowed enquiry fits inside the body limit', async () => {
+  const form = validForm();
+  form.set('name', 'ن'.repeat(120));
+  form.set('message', '漢'.repeat(2000));
+  const size = (await new Response(form).arrayBuffer()).byteLength;
+  assert.ok(size < LIMITS.maxBodyBytes, size + ' bytes');
 });
 
 test('strips line breaks from the subject (no header injection)', async () => {
@@ -141,12 +139,6 @@ test('rate-limits repeated submissions from one address', async () => {
   }
   assert.equal(statuses.at(-1), 429);
   assert.ok(statuses.slice(0, -1).every((status) => status === 200));
-});
-
-test('browser and server attachment limits agree', () => {
-  assert.equal(ATTACHMENT_LIMITS.maxFiles, LIMITS.maxFiles);
-  assert.equal(ATTACHMENT_LIMITS.totalBytes, LIMITS.totalBytes);
-  assert.deepEqual([...ATTACHMENT_LIMITS.extensions], [...LIMITS.extensions]);
 });
 
 test('escapeHtml escapes markup characters', () => {

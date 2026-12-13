@@ -15,7 +15,7 @@ const cta = locale === 'en' ? enquiry : '#enquiry';
 const name = (item: { slug: string; name: string; description: string }): string => treatmentText(locale, item).name;
 const treatmentActive = path.startsWith('/treatments');
 const desktopNav = navigation.filter((link) => link !== '/');
-const drawerNav = [...navigation.slice(0, 6), '/howwework', '/faq', '/contact'] as const;
+const drawerNav = [...navigation.filter((link) => link !== '/contact'), '/howwework', '/faq', '/contact'] as const;
 const current = (link: string) => (path === link ? 'page' as const : undefined);
 ---
 <a href="#main" class="skip-link">{t.skip}</a>
