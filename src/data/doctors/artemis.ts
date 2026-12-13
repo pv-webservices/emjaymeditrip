@@ -1,0 +1,41 @@
+import { fromRows } from './types';
+
+const GURUGRAM = 'Gurugram';
+
+/** Source: artemishospitals.com doctor profiles, December 2026. The detail is the listed clinical focus. */
+export const artemis = fromRows('artemis', [
+  ['Dr Amit Kumar Chaurasia', 'Chief, Cath Lab and TAVI (Unit I)', GURUGRAM, ['cardiology'], 'Interventional cardiology, TAVI / TAVR'],
+  ['Dr Rahul Mehrotra', 'Chief, Non-Invasive and Clinical Cardiology', GURUGRAM, ['cardiology'], 'Clinical and non-invasive cardiology'],
+  ['Dr Kuldeep Arora', 'Unit Head and Chief, Cath Lab (Unit II)', GURUGRAM, ['cardiology'], 'Interventional cardiology'],
+  ['Dr Sameer Mehrotra', 'Unit Chief, Interventional Cardiology and Electrophysiology', GURUGRAM, ['cardiology'], 'Electrophysiology, interventional cardiology'],
+  ['Dr Aseem R. Srivastava', 'Chief, Paediatric CTVS and Adult CTVS', GURUGRAM, ['heart-transplant', 'cardiology'], 'Paediatric heart and lung transplant, congenital heart disease'],
+  ['Dr Biswarup Purkayastha', 'Consultant, Heart and Lung Transplant and Vascular Surgery', GURUGRAM, ['heart-transplant'], 'Heart and lung transplant'],
+  ['Dr I P S Oberoi', 'Chairperson, Orthopaedics, and Chief, Robotic Joint Replacement', GURUGRAM, ['orthopedics'], 'Robotic joint replacement, arthroscopy'],
+  ['Dr Sanjay Sarup', 'Head, Orthopaedics (Unit II), and Chief, Paediatric Orthopaedics and Spine Surgery', GURUGRAM, ['orthopedics'], 'Children’s orthopaedics and spine surgery'],
+  ['Dr (Prof.) Ravi Sauhta', 'Chief and HOD, Orthopaedics and Joint Replacement (Unit VI)', GURUGRAM, ['orthopedics'], 'Orthopaedics, joint replacement'],
+  ['Dr Hitesh Garg', 'Head, Ortho Spine Surgery', GURUGRAM, ['orthopedics', 'neurosurgery'], 'Spine and scoliosis surgery'],
+  ['Dr Lalit Kumar', 'Chairperson, Oncology and BMT', GURUGRAM, ['oncology', 'bone-marrow-transplant'], 'Medical oncology, bone marrow transplant'],
+  ['Dr Parveen Yadav', 'Chairperson, Surgical Oncology and Thoracic Surgery', GURUGRAM, ['oncology'], 'Cancer surgery'],
+  ['Dr Hari Goyal', 'Chief, Medical Oncology', GURUGRAM, ['oncology'], 'Medical oncology'],
+  ['Dr Deepak Jha', 'Chief, Surgical Oncology and Breast Surgery', GURUGRAM, ['oncology'], 'Breast surgery'],
+  ['Dr S Jayalakshmi', 'Chief, Radiation Oncology and CyberKnife Centre', GURUGRAM, ['oncology'], 'Radiation oncology'],
+  ['Dr Rajiv Yadav', 'Chairperson, Urology, and Head, Urologic Oncology and Robotic Surgery', GURUGRAM, ['prostate-cancer', 'urology'], 'Urology, robotic surgery, kidney transplant'],
+  ['Dr Varun Mittal', 'Head, Kidney Transplant, and Associate Chief, Uro-Oncology and Robotic Surgery', GURUGRAM, ['prostate-cancer', 'urology', 'liver-transplant'], 'Kidney transplant, robotic surgery'],
+  ['Dr (Col) S. V. Kotwal', 'Chairperson Emeritus, Urology', GURUGRAM, ['urology'], 'Urology'],
+  ['Dr Manju Aggarwal', 'Chief, Medical Services, and Chairperson, Nephrology', GURUGRAM, ['nephrology'], 'Nephrology, kidney transplant'],
+  ['Dr Dinesh Bansal', 'Chief, Nephrology (Unit III)', GURUGRAM, ['nephrology'], 'Nephrology'],
+  ['Dr Giriraj Bora', 'Chairperson, Liver Transplant', GURUGRAM, ['liver-transplant'], 'Liver transplant, GI and HPB surgery'],
+  ['Dr Shyam Sunder Mahansaria', 'Head, Liver Transplant', GURUGRAM, ['liver-transplant'], 'Liver transplant, GI and HPB surgery'],
+  ['Dr Rahul Naithani', 'Chief, Haematology, Oncology and Bone Marrow Transplant', GURUGRAM, ['bone-marrow-transplant'], 'Stem cell transplant, haematology'],
+  ['Dr Arun Singh Danewa', 'Senior Consultant, Paediatric Haemato-Oncology and BMT (Unit II)', GURUGRAM, ['bone-marrow-transplant'], 'Paediatric haemato-oncology and BMT'],
+  ['Dr Aditya Gupta', 'Chairperson, Neurosurgery and CNS Radiosurgery', GURUGRAM, ['neurosurgery'], 'Neuro-oncology, CNS radiosurgery'],
+  ['Dr S K Rajan', 'Chief, Neuro Spine Surgery, and Co-Chair, Neurosurgery', GURUGRAM, ['neurosurgery'], 'Spine surgery'],
+  ['Dr Pawan Goyal', 'Associate Director, Neurosurgery, and Head, Neuroendoscopy', GURUGRAM, ['neurosurgery'], 'Neurosurgery, neuroendoscopy'],
+  ['Dr Kapil Dev Jamwal', 'Chief, GI Interventions, and Head, Gastroenterology and Hepatology', GURUGRAM, ['gastroenterology'], 'Gastroenterology, liver disease'],
+  ['Dr M. A. Mir', 'Head, Gastroenterology, Liver and Digestive Diseases (Unit III)', GURUGRAM, ['gastroenterology'], 'Gastroenterology'],
+  ['Dr Atul Sharma', 'Chief, Motility and Third Space', GURUGRAM, ['gastroenterology'], 'Gastroenterology, liver disease'],
+  ['Dr Parul Prakash', 'Head, Reproductive Medicine (IVF)', GURUGRAM, ['fertility-ivf'], 'IVF and reproductive medicine'],
+  ['Dr Kiran Arora', 'Unit Head, Reproductive Medicine (Unit II)', GURUGRAM, ['fertility-ivf'], 'IVF and reproductive medicine'],
+  ['Dr Shashidhar TB', 'Chief, ENT Surgery', GURUGRAM, ['dental-ent'], 'Ear, nose and throat surgery'],
+  ['Dr Anjana Satyajit', 'Head, Dentistry', GURUGRAM, ['dental-ent'], 'Dentistry'],
+]);

@@ -170,20 +170,69 @@
   .service-table td { margin-top: .5rem; }
 }
 
-/* ---------- Hospitals & doctors ---------- */
-/* Hospital groups with links to their official websites. */
-.hospital-list-title { margin-top: clamp(2.5rem, 5vw, 3.5rem); font: 600 clamp(1.3rem, 1.1rem + .6vw, 1.6rem)/1.25 var(--serif); color: var(--ink); }
-.hospital-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; margin-top: 1.1rem; }
-.hospital-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; overflow: hidden; }
-.hospital-logo { display: grid; place-items: center; height: 120px; padding: 1.25rem 1.5rem; background: var(--white); border-bottom: 1px solid var(--line); }
-.hospital-logo img { width: auto; height: 58px; max-width: min(210px, 85%); object-fit: contain; }
-.hospital-link-text { display: flex; align-items: center; gap: .75rem; padding: 1rem 1.15rem; }
-.hospital-link strong { display: block; color: var(--ink); font-size: 1.05rem; }
-.hospital-link small { display: block; color: var(--text); font-size: .9rem; }
-.hospital-link-arrow { margin-left: auto; flex: none; color: var(--blue-ink); transition: transform .3s var(--ease); }
-.hospital-link:hover .hospital-link-arrow { transform: translate(2px, -2px); }
-@media (max-width: 900px) { .hospital-list { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .hospital-list { grid-template-columns: 1fr; } }
+/* ---------- Hospitals page ---------- */
+.hospital-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.5rem); }
+.hospital-card { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: clamp(1.25rem, 2.2vw, 1.9rem); }
+.hospital-card-head { display: flex; align-items: center; gap: 1.25rem; }
+.hospital-logo { display: grid; place-items: center; flex: none; width: 168px; height: 96px; padding: .9rem 1.1rem; background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+.hospital-logo img { width: auto; height: 52px; max-width: 100%; object-fit: contain; }
+.hospital-card h3 { font-size: 1.3rem; }
+.hospital-card-head p { display: flex; align-items: center; gap: .35rem; margin-top: .25rem; font-size: .95rem; }
+.hospital-card-head p svg { flex: none; color: var(--green-ink); }
+.hospital-tags { margin-top: 0; }
+.hospital-tags.tag-list li { padding: 0; background: none; }
+.hospital-tags a { display: block; padding: .4rem .85rem; border-radius: 999px; background: var(--sky); color: var(--ink); text-decoration: none; transition: background .25s; }
+.hospital-tags a:hover { background: var(--green-soft); }
+.hospital-card > .text-link { margin-top: auto; }
+@media (max-width: 900px) { .hospital-list { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .hospital-card-head { gap: .9rem; }
+  .hospital-logo { width: 116px; height: 76px; padding: .6rem .7rem; }
+  .hospital-logo img { height: 40px; }
+}
+
+/* ---------- Doctors page ---------- */
+.doctor-tiles .specialty-tile { height: 100%; }
+.specialty-tile > span:not(.icon-chip) { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.specialty-tile .tile-arrow { flex: none; }
+.specialty-tile small { display: block; color: var(--muted); font-size: .88rem; font-weight: 500; }
+.specialty-tile[aria-current] { border-color: var(--blue-ink); background: var(--sky); }
+.doctor-finder { margin-top: clamp(2.25rem, 4vw, 3.25rem); }
+.doctor-filters { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 18rem) 1fr; align-items: end; gap: 1rem; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--mint); }
+.doctor-count { justify-self: end; align-self: center; color: var(--ink); font-weight: 700; }
+.doctor-group { margin-top: 2rem; scroll-margin-top: 1rem; }
+.doctor-group-head { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-bottom: 1.1rem; }
+.doctor-group-head h3 { font-size: clamp(1.35rem, 1.15rem + .7vw, 1.75rem); }
+.doctor-group-head p { color: var(--muted); font-size: .95rem; }
+.doctor-group-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-left: auto; }
+.doctor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: .9rem; }
+.doctor-card { display: flex; align-items: flex-start; gap: 1rem; padding: 1.15rem 1.2rem; }
+.doctor-mono { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--sky); color: var(--blue-ink); font: 600 1.05rem/1 var(--serif); }
+.doctor-body { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; min-width: 0; height: 100%; }
+.doctor-body h4 { margin: 0; color: var(--ink); font: 600 1.14rem/1.3 var(--serif); }
+.doctor-title { color: var(--ink); font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.doctor-place, .doctor-detail { display: flex; gap: .45rem; color: var(--text); font-size: .92rem; line-height: 1.45; }
+.doctor-place strong { color: var(--ink); }
+.doctor-place svg, .doctor-detail svg { flex: none; margin-top: .2rem; color: var(--green-ink); }
+.doctor-ask { display: inline-flex; align-items: center; gap: .4rem; margin-top: auto; padding-top: .45rem; padding-bottom: .2rem; color: var(--green-ink); font-size: .93rem; font-weight: 700; text-underline-offset: 3px; }
+.doctor-ask:hover { color: var(--ink); }
+.doctor-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-top: 1.5rem; padding: 1.4rem 1.5rem; }
+.doctor-empty > svg { flex: none; color: var(--blue-ink); }
+.doctor-empty > div { flex: 1 1 18rem; }
+.doctor-empty strong { color: var(--ink); }
+@media (max-width: 800px) {
+  .doctor-filters { grid-template-columns: 1fr 1fr; }
+  .doctor-count { grid-column: 1 / -1; justify-self: start; }
+  .doctor-group-links { margin-left: 0; width: 100%; }
+}
+/* On phones the two menus do the same job as fifteen tiles, so the tiles step aside once the menus work. */
+@media (max-width: 560px) {
+  .doctor-filters { grid-template-columns: 1fr; }
+  .doctor-tiles:has(+ .doctor-finder .doctor-filters:not([hidden])) { display: none; }
+  .doctor-finder { margin-top: 0; }
+}
+
+/* Shared by the Hospitals page */
 .city-strip { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; padding: 1.1rem 1.4rem; border-radius: 20px; background: var(--mint); }
 .city-strip strong { display: inline-flex; align-items: center; gap: .5rem; color: var(--ink); }
 .city-strip strong svg { color: var(--green-ink); }

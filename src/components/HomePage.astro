@@ -195,8 +195,8 @@ const journey = c.journey.steps.map((item, i) => ({ ...item, icon: journeyIcons[
         <h2 id="hospital-heading">{c.hospitals.title} <em>{c.hospitals.titleEm}</em></h2>
         <p class="lead">{c.hospitals.lead}</p>
         <ul class="criteria-list">{criteria.map(([icon, title, text]) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}</ul>
-        <ul class="hospital-logos" aria-label={c.hospitals.logosAria}>{hospitals.map(({ name, href, logo, width, height }) => <li><a href={href} target="_blank" rel="noopener" title={name}><img src={logo} width={width} height={height} alt={name} loading="lazy" decoding="async" /></a></li>)}</ul>
-        <Button href="/hospitals-and-doctors" variant="text">{c.hospitals.button}</Button>
+        <ul class="hospital-logos" aria-label={c.hospitals.logosAria}>{hospitals.map(({ name, logo, width, height }) => <li><img src={logo} width={width} height={height} alt={name} loading="lazy" decoding="async" /></li>)}</ul>
+        <div class="hospitals-links"><Button href="/hospitals" variant="text">{c.hospitals.button}</Button><Button href="/doctors" variant="text">{c.hospitals.doctorsButton}</Button></div>
       </div>
     </div>
   </section>

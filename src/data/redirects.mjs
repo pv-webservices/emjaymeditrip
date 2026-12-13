@@ -1,8 +1,9 @@
 export const redirects = {
   '/index': '/',
   '/services': '/patient-services',
-  '/partnerhospitals': '/hospitals-and-doctors',
-  '/hospital-network': '/hospitals-and-doctors',
+  '/partnerhospitals': '/hospitals',
+  '/hospital-network': '/hospitals',
+  '/hospitals-and-doctors': '/hospitals',
   '/pp': '/privacy-policy',
   '/tc': '/terms-and-conditions',
   '/orthopedics': '/treatments/orthopedics',

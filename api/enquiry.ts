@@ -1,9 +1,8 @@
 /**
  * POST /api/enquiry — Vercel serverless function (Node.js runtime, Web request/response signature).
  *
- * Receives the patient enquiry form as multipart/form-data, validates every field and any attached
- * medical reports, and emails it to the team over SMTP, with the files attached and Reply-To set to
- * the patient. Responds with JSON: { received: true } only after the mail server accepts the message.
+ * Receives the patient enquiry form as multipart/form-data, validates every field and emails it to the
+ * team over SMTP, with Reply-To set to the patient. File uploads are not accepted and are ignored. Responds with JSON: { received: true } only after the mail server accepts the message.
  *
  * Configuration (Vercel → Project → Settings → Environment Variables), never committed:
  *   SMTP_HOST, SMTP_PORT (465 or 587), SMTP_USER, SMTP_PASS   e.g. smtp.gmail.com / 465 / the Gmail address / a Gmail app password
@@ -12,13 +11,9 @@
  */
 import nodemailer from 'nodemailer';
 
-/** Keep in step with src/data/enquiry.ts (the browser checks the same limits first). */
 export const LIMITS = {
-  maxFiles: 5,
-  totalBytes: 4 * 1024 * 1024,
-  /** Vercel rejects bodies over 4.5 MB; the form fields add a little on top of the files. */
-  maxBodyBytes: Math.floor(4.5 * 1024 * 1024),
-  extensions: ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'heic', 'heif', 'doc', 'docx'],
+  /** Text fields only: the longest valid enquiry is well under this. */
+  maxBodyBytes: 64 * 1024,
   perWindow: 5,
   windowMs: 10 * 60 * 1000,
 } as const;
@@ -27,14 +22,13 @@ const DEFAULT_TO = 'emjaymeditrip@gmail.com';
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const PHONE = /^\+(?=(?:\D*\d){7,15}\D*$)[1-9][0-9 ()-]{6,22}$/;
 
-export type Attachment = { filename: string; content: Buffer; contentType?: string };
-export type Mail = { to: string; from: string; replyTo: string; subject: string; text: string; html: string; attachments: Attachment[] };
+export type Mail = { to: string; from: string; replyTo: string; subject: string; text: string; html: string };
 export type Env = Record<string, string | undefined>;
 export type Deps = { env: Env; send: (mail: Mail, env: Env) => Promise<void>; now?: () => number };
 
 export type Enquiry = {
   name: string; email: string; phone: string; country: string; countryName: string;
-  specialty: string; specialtyName: string; message: string; language: string; files: File[];
+  specialty: string; specialtyName: string; message: string; language: string;
 };
 
 class InputError extends Error {}
@@ -58,23 +52,6 @@ export function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 }
 
-function safeFilename(name: string, index: number): string {
-  const base = name.normalize('NFKC').replace(/[^\p{L}\p{N}._ -]/gu, '_').replace(/^\.+/, '').slice(-100);
-  return base || 'attachment-' + (index + 1);
-}
-
-export function checkFiles(entries: FormDataEntryValue[]): File[] {
-  const files = entries.filter((entry): entry is File => typeof entry !== 'string' && entry.size > 0);
-  if (files.length > LIMITS.maxFiles) throw new InputError('too many files');
-  if (files.reduce((sum, file) => sum + file.size, 0) > LIMITS.totalBytes) throw new InputError('files too large');
-  const allowed: readonly string[] = LIMITS.extensions;
-  for (const file of files) {
-    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
-    if (!allowed.includes(ext)) throw new InputError('file type not allowed');
-  }
-  return files;
-}
-
 export function parseEnquiry(data: FormData): Enquiry {
   if (clean(data.get('consent'), 10) !== 'yes') throw new InputError('consent required');
   const email = clean(data.get('email'), 254);
@@ -95,33 +72,28 @@ export function parseEnquiry(data: FormData): Enquiry {
     specialtyName: clean(data.get('specialtyName'), 120, false) || specialty,
     message: typeof data.get('message') === 'string' ? String(data.get('message')).trim().slice(0, 2000) : '',
     language,
-    files: checkFiles(data.getAll('attachments')),
   };
 }
 
 const LANGUAGE_NAMES: Record<string, string> = { en: 'English', ar: 'Arabic (/ar page)', ru: 'Russian (/ru page)' };
 
-export async function buildMail(enquiry: Enquiry, env: Env): Promise<Mail> {
+export function buildMail(enquiry: Enquiry, env: Env): Mail {
   if (!enquiry.message) throw new InputError('missing message');
   const rows: [string, string][] = [
     ['Name', enquiry.name], ['Email', enquiry.email], ['Phone / WhatsApp', enquiry.phone],
     ['Country', enquiry.countryName + ' (' + enquiry.country + ')'], ['Specialty', enquiry.specialtyName],
     ['Website language', LANGUAGE_NAMES[enquiry.language] ?? enquiry.language],
-    ['Attachments', enquiry.files.length ? enquiry.files.map((f) => f.name + ' (' + Math.ceil(f.size / 1024) + ' KB)').join(', ') : 'None'],
   ];
   const text = ['New patient enquiry from the website', '', ...rows.map(([k, v]) => k + ': ' + v), '', 'Message:', enquiry.message].join('\n');
   const html = '<h2 style="font-family:sans-serif">New patient enquiry</h2><table style="font-family:sans-serif;border-collapse:collapse">'
     + rows.map(([k, v]) => '<tr><th align="left" style="padding:4px 12px 4px 0;vertical-align:top">' + escapeHtml(k) + '</th><td style="padding:4px 0">' + escapeHtml(v) + '</td></tr>').join('')
     + '</table><h3 style="font-family:sans-serif">Message</h3><p style="font-family:sans-serif;white-space:pre-wrap">' + escapeHtml(enquiry.message) + '</p>';
-  const attachments = await Promise.all(enquiry.files.map(async (file, i): Promise<Attachment> => ({
-    filename: safeFilename(file.name, i), content: Buffer.from(await file.arrayBuffer()), contentType: file.type || undefined,
-  })));
   return {
     to: env.ENQUIRY_TO || DEFAULT_TO,
     from: '"Emjay Meditrip website" <' + (env.ENQUIRY_FROM || env.SMTP_USER) + '>',
     replyTo: '"' + oneLine(enquiry.name).replace(/["\\]/g, '') + '" <' + enquiry.email + '>',
     subject: oneLine('New enquiry: ' + enquiry.name + ' (' + enquiry.countryName + ') – ' + enquiry.specialtyName).slice(0, 200),
-    text, html, attachments,
+    text, html,
   };
 }
 
@@ -168,7 +140,7 @@ export async function handleEnquiry(request: Request, deps: Deps): Promise<Respo
 
   let mail: Mail;
   try {
-    mail = await buildMail(parseEnquiry(data), env);
+    mail = buildMail(parseEnquiry(data), env);
   } catch (error) {
     if (error instanceof InputError) return json(422, { received: false, error: 'invalid_input', detail: error.message });
     throw error;

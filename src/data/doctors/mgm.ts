@@ -1,0 +1,40 @@
+import { fromRows, years } from './types';
+
+const CHENNAI = 'Chennai';
+
+/** Source: mgmhealthcare.in doctor profiles and specialty pages, December 2026. */
+export const mgm = fromRows('mgm', [
+  ['Dr K R Balakrishnan', 'Chairman, Cardiac Sciences, and Director, Heart and Lung Transplant', CHENNAI, ['heart-transplant', 'cardiology'], 'MCh (Cardiothoracic Surgery)'],
+  ['Dr Suresh Rao KG', 'Co-Director, Heart and Lung Transplant', CHENNAI, ['heart-transplant'], years('Nearly 30')],
+  ['Dr R. Ravi Kumar', 'Senior Consultant Cardiologist, Heart Failure and Heart Transplant', CHENNAI, ['heart-transplant'], years('30+')],
+  ['Dr A B Gopalamurugan', 'Senior Consultant, Interventional Cardiology, and Director, TAVR', CHENNAI, ['cardiology'], years('20+')],
+  ['Dr Kailash A Jain', 'Director and Clinical Lead, Cardiothoracic and Vascular Surgery', CHENNAI, ['cardiology'], years('20+')],
+  ['Dr Madan Mohan B', 'Senior Consultant, Interventional Cardiology', CHENNAI, ['cardiology'], years('20+')],
+  ['Dr Govindaraj AB', 'Director and Senior Consultant, Orthopaedics', CHENNAI, ['orthopedics'], years('35+')],
+  ['Dr Ram Chidambaram', 'Clinical Director, Shoulder, Elbow, Hand and Sports Injuries', CHENNAI, ['orthopedics'], years('25+')],
+  ['Dr Kesavan A R', 'Clinical Lead and Senior Consultant, Trauma and Orthopaedics', CHENNAI, ['orthopedics'], years('25+')],
+  ['Dr L. V. Lakshminarayanan', 'Senior Consultant and Robotic Surgeon, Orthopaedics', CHENNAI, ['orthopedics'], years('15+')],
+  ['Dr Veda Padma Priya', 'Clinical Lead and Senior Consultant, Breast Surgery', CHENNAI, ['oncology']],
+  ['Dr Kirti Katherine Kabeer', 'Consultant, Breast and Oncoplastic Surgery', CHENNAI, ['oncology']],
+  ['Dr V Chandrasekaran', 'Senior Consultant and Clinical Lead, Nephrology', CHENNAI, ['nephrology'], years('25+')],
+  ['Dr Vairakkani R', 'Senior Consultant, Nephrology', CHENNAI, ['nephrology']],
+  ['Dr Thiagarajan Srinivasan', 'Senior Consultant and Director, Liver Diseases, Transplant and HPB Surgery', CHENNAI, ['liver-transplant']],
+  ['Prof. Dr Anil Vaidya', 'Chair and Director, Multi-Visceral and Abdominal Organ Transplant', CHENNAI, ['multivisceral-transplant']],
+  ['Dr Venkatesh B.S', 'Consultant, Multi-Visceral Transplant', CHENNAI, ['multivisceral-transplant'], 'Hepatology and liver transplant'],
+  ['Dr M Deenadayalan', 'HOD and Clinical Lead, Paediatric Haematology, Oncology and BMT', CHENNAI, ['bone-marrow-transplant'], years('18+')],
+  ['Dr Vimal Kumar G', 'Senior Consultant, Paediatric Haematology, Oncology and BMT', CHENNAI, ['bone-marrow-transplant'], years('12+')],
+  ['Dr Karunakaran S', 'Director and Senior Consultant, Spine Surgery', CHENNAI, ['neurosurgery', 'orthopedics'], years('25+')],
+  ['Dr Roopesh Kumar', 'Director, Neurosurgery', CHENNAI, ['neurosurgery'], years('20+')],
+  ['Dr Vijay Sundar Ilangovan', 'Senior Consultant, Neurosurgery', CHENNAI, ['neurosurgery'], years('15+')],
+  ['Dr Malathi Sathiyasekaran', 'Senior Consultant, Gastroenterology and Hepatology', CHENNAI, ['gastroenterology'], years('30+')],
+  ['Dr Deepak Subramanian', 'Senior Consultant and Clinical Lead, GI and Bariatric Surgery', CHENNAI, ['gastroenterology'], years('14+')],
+  ['Dr D Babu Vinish', 'Senior Consultant, Gastroenterology', CHENNAI, ['gastroenterology']],
+  ['Dr Sudharsan S B', 'Senior Consultant and Clinical Lead, Urology and Renal Transplant', CHENNAI, ['urology']],
+  ['Dr Prasanna Kumar Thomas', 'Senior Consultant, Pulmonology', CHENNAI, ['pulmonology'], years('Nearly 40')],
+  ['Dr Jayaraman S', 'Senior Consultant, Pulmonary Medicine', CHENNAI, ['pulmonology'], years('20')],
+  ['Dr Sridhar R', 'Senior Consultant, Interventional Pulmonology', CHENNAI, ['pulmonology'], years('10+')],
+  ['Dr Dakshayani D', 'Head of Varam IVF', CHENNAI, ['fertility-ivf'], years('25+')],
+  ['Dr Rajani C', 'Senior Consultant, Reproductive Medicine and Gynaecology', CHENNAI, ['fertility-ivf']],
+  ['Prof. Dr Sanjeev Mohanty', 'Senior Consultant and HOD, ENT, Head and Neck Surgery', CHENNAI, ['dental-ent'], years('25+')],
+  ['Dr Deepthi P', 'Consultant, ENT, Head and Neck Surgery', CHENNAI, ['dental-ent']],
+]);

@@ -1,0 +1,101 @@
+---
+import Site from '../layouts/Site.astro';
+import InnerHero from '../components/InnerHero.astro';
+import OpinionBand from '../components/OpinionBand.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import { business, enquiry, mailto } from '../data/site';
+import { treatments, treatmentPath } from '../data/treatments';
+import { hospitals } from '../data/hospitals';
+import { doctorsFor, LISTINGS_CHECKED } from '../data/doctors';
+
+const groups = treatments
+  .map((item) => ({ item, doctors: doctorsFor(item.slug) }))
+  .filter(({ doctors }) => doctors.length > 0);
+
+const doctorCriteria = [
+  ['award', 'Qualified specialists', 'Doctors with recognised postgraduate and super-specialty qualifications, such as MD, MS, DM or MCh, in their field.'],
+  ['badge', 'Experience in their specialty', 'Senior consultants with years of experience in the procedures relevant to your case.'],
+  ['message', 'Clear communication', 'Specialists who explain your diagnosis, options, risks and recovery in English, with translation support when you need it.'],
+];
+---
+<Site path="/doctors" service="Specialist doctor selection for international patients" footerCta={false}>
+  <InnerHero label="Our doctors" title="Find a specialist doctor in India" description="See senior doctors by specialty at Medanta, Fortis, Artemis, Max, Apollo and MGM Healthcare, then ask us for an opinion, an estimate or an appointment." photo="consultation" alt="Indian doctor talking with a patient in a light-filled clinic" cta />
+
+  <section class="section" aria-labelledby="specialty-heading">
+    <div class="wrap">
+      <div class="section-head"><div><p class="eyebrow">Doctors by specialty</p><h2 id="specialty-heading">Find specialists <em>in your field</em></h2><p class="lead">Choose a specialty to see its doctors.</p></div></div>
+      <ul class="specialty-grid doctor-tiles">
+        {groups.map(({ item, doctors }) => <li>
+          <a class="specialty-tile card card--hover" href={'#' + item.slug} data-doctor-tile>
+            <span class="icon-chip"><Icon name={item.icon} size={22} /></span>
+            <span>{item.name}<small class="tnum">{doctors.length} doctors</small></span>
+            <Icon name="arrow-down" size={18} class="tile-arrow" />
+          </a>
+        </li>)}
+      </ul>
+
+      <div class="doctor-finder" data-doctor-finder>
+        <div class="doctor-filters enquiry-form" data-doctor-filters hidden>
+          <label>Specialty
+            <select name="specialty" autocomplete="off">
+              <option value="all">All specialties</option>
+              {groups.map(({ item }) => <option value={item.slug}>{item.name}</option>)}
+            </select>
+          </label>
+          <label>Hospital
+            <select name="hospital" autocomplete="off" translate="no">
+              <option value="all">All hospitals</option>
+              {hospitals.map(({ id, name }) => <option value={id}>{name}</option>)}
+            </select>
+          </label>
+          <p class="doctor-count tnum" role="status" data-doctor-count></p>
+        </div>
+
+        {groups.map(({ item, doctors }) => <section class="doctor-group" id={item.slug} data-doctor-group aria-labelledby={'doctors-' + item.slug}>
+          <div class="doctor-group-head">
+            <span class="icon-chip icon-chip--blue"><Icon name={item.icon} size={24} /></span>
+            <div><h3 id={'doctors-' + item.slug}>{item.name}</h3><p class="tnum" data-group-count>{doctors.length} doctors</p></div>
+            <div class="doctor-group-links">
+              <a class="text-link" href={treatmentPath(item.slug)}>About this treatment</a>
+              <Button href={enquiry + '?specialty=' + item.slug + '#enquiry'} variant="outline" size="sm">Request an opinion</Button>
+            </div>
+          </div>
+          <ul class="doctor-grid">{doctors.map((doctor) => <DoctorCard doctor={doctor} specialty={item.name} />)}</ul>
+        </section>)}
+
+        <div class="doctor-empty card" data-doctor-empty hidden>
+          <Icon name="users" size={30} />
+          <div><strong>This hospital lists no doctors here for this specialty.</strong><p>See the same specialty at our other hospitals, or ask our team to check for you.</p></div>
+          <button class="button button--outline button--sm" type="button" data-doctor-reset>Show all hospitals</button>
+        </div>
+      </div>
+
+      <p class="small-note">Designations, qualifications and experience are as published by each hospital in {LISTINGS_CHECKED}. This is a selection of senior doctors, not a full list or a ranking. Doctors work for their hospitals, not for Emjay Meditrip, and we confirm availability when you enquire. <a href="/disclaimer">Read the medical disclaimer.</a></p>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap split">
+      <div class="media" data-reveal><Photo name="review" alt="Specialist reviewing a patient's scans and notes at a clinic workstation" /></div>
+      <div class="split-copy" data-reveal>
+        <p class="eyebrow">How we choose</p>
+        <h2>Specialists chosen <em>for your condition</em></h2>
+        <p class="lead">Your reports are reviewed by specialists in the relevant field — not a general enquiry desk.</p>
+        <ul class="criteria-list">{doctorCriteria.map(([icon, title, text]) => <li><span class="icon-chip"><Icon name={icon} size={22} /></span><div><strong>{title}</strong><span>{text}</span></div></li>)}</ul>
+        <div class="actions">
+          <Button href={business.whatsapp} variant="wa" lead="whatsapp" icon={false}>Request profiles on WhatsApp</Button>
+          <Button href={mailto('Request for doctor profiles')} variant="outline" lead="mail" icon={false}>Request profiles by email</Button>
+        </div>
+        <Button href="/hospitals" variant="text">See the hospitals they work at</Button>
+      </div>
+    </div>
+  </section>
+
+  <OpinionBand />
+</Site>
+<script>
+  import '../scripts/doctors';
+</script>

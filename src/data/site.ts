@@ -19,10 +19,11 @@ export const socialProfiles = [
 
 export const pageInfo = {
   '/': ['Home', 'Medical Tourism Company in India for International Patients', 'Emjay Meditrip is a medical tourism company in India: free medical opinions, top accredited hospitals, cost estimates, medical visa help and air ambulance support.'],
-  '/about': ['About EMJAY', 'About Our Medical Travel Consultancy', 'Meet Emjay Meditrip, an India-based medical tourism consultancy, and learn how we support international patients.'],
+  '/about': ['About us', 'About Our Medical Travel Consultancy', 'Meet Emjay Meditrip, an India-based medical tourism consultancy, and learn how we support international patients.'],
   '/treatments': ['Treatments', 'Medical Treatment in India for International Patients', 'Medical treatment in India across fifteen specialties: heart surgery, cancer treatment, organ transplants, joint replacement, spine surgery, IVF and more. Free opinion.'],
   '/howwework': ['How We Work', 'How Medical Travel to India Works', 'Follow the steps from your first medical enquiry to specialist review, treatment planning, travel and hospital consultation in India.'],
-  '/hospitals-and-doctors': ['Hospitals & Doctors', 'Best Hospitals and Doctors in India for International Patients', 'Top hospitals in India for international patients, including Medanta, Fortis, Artemis, Max, Apollo and MGM Healthcare. Request hospital and doctor profiles for your case.'],
+  '/hospitals': ['Hospitals', 'Best Hospitals in India for International Patients', 'Compare leading hospitals in India for international patients: Medanta, Fortis, Artemis, Max, Apollo and MGM Healthcare. See specialties and doctors, and request estimates.'],
+  '/doctors': ['Doctors', 'Top Specialist Doctors in India by Specialty', 'Find senior doctors in India by specialty and hospital: heart, cancer, transplant, orthopaedics, neurosurgery, IVF and more. Request an opinion or appointment.'],
   '/patient-services': ['Patient Services', 'International Patient Services in India', 'Get help coordinating medical opinions, hospital appointments, travel, accommodation and practical support during your stay in India.'],
   '/faq': ['FAQ', 'Medical Tourism FAQs', 'Find answers about medical opinions, hospital selection, cost estimates, medical travel and accommodation for international patients in India.'],
   '/partner-with-us': ['Partner With Us', 'Partner With Emjay Meditrip', 'Hospitals, clinics, facilitators, insurers and travel partners can work with Emjay Meditrip to support international patients travelling to India.'],
@@ -35,7 +36,7 @@ export const pageInfo = {
 export type PagePath = keyof typeof pageInfo;
 
 export const enquiry = '/free-medical-opinion';
-export const navigation: PagePath[] = ['/', '/about', '/treatments', '/hospitals-and-doctors', '/patient-services', '/partner-with-us', '/contact'];
+export const navigation: PagePath[] = ['/', '/about', '/treatments', '/hospitals', '/doctors', '/patient-services', '/partner-with-us', '/contact'];
 
 /** Patient services, as listed by the client: service and what we explain/do. */
 export const support = [
@@ -60,12 +61,12 @@ export const journey = [
 export const faqs = [
   { group: 'Medical consultations', question: 'How do I request a medical opinion?', answer: 'Start on the free medical opinion page or call our team. Share your contact details, country, preferred specialty and a brief description of the support you need.', link: ['/free-medical-opinion', 'Free medical opinion'] },
   { group: 'Treatment costs', question: 'Can I get a treatment cost estimate before I travel?', answer: 'We can help request a preliminary estimate from the hospital. Ask what is included and allow for changes if assessment, tests or the treatment plan differ after you arrive.' },
-  { group: 'Hospital selection', question: 'How do you help me choose a hospital?', answer: 'We discuss your specialty, preferred location and practical needs. We can help you ask about the appropriate care team, applicable accreditation and appointment availability.', link: ['/hospitals-and-doctors', 'Hospitals & doctors'] },
+  { group: 'Hospital selection', question: 'How do you help me choose a hospital?', answer: 'We discuss your specialty, preferred location and practical needs. We can help you ask about the appropriate care team, applicable accreditation and appointment availability.', link: ['/hospitals', 'Hospitals we work with'] },
   { group: 'Medical travel', question: 'Will you assist with travel arrangements?', answer: 'We can help coordinate airport arrival, accommodation and local transport around your appointments. Confirm travel and entry requirements with the appropriate authorities before booking.', link: ['/patient-services', 'International patient services'] },
   { group: 'Medical travel', question: 'Can you arrange an air ambulance?', answer: 'Yes. If a patient is too unwell to travel on a scheduled flight, we help arrange an air ambulance with a medical team on board and coordinate admission with the hospital in India. Share the patient’s condition and location on WhatsApp so we can check options and costs.', link: ['/contact', 'Contact our team'] },
   { group: 'Accommodation', question: 'Can a family member accompany me?', answer: 'Tell us who plans to travel with you so we can discuss accommodation and transport needs. Check the hospital’s visitor rules and each traveller’s entry requirements before booking.' },
   { group: 'General enquiries', question: 'How do I contact Emjay Meditrip?', answer: 'Message us on WhatsApp at +91 8699903616, email emjaymeditrip@gmail.com or use the WhatsApp and email buttons on our contact page.', link: ['/contact', 'Contact details'] },
-  { group: 'Treatment planning', question: 'What information do I need for my first enquiry?', answer: 'Share your name, email, phone number with country code, country, preferred specialty and a short message. If you have recent medical reports, attach them to the enquiry form (up to 5 files, 4 MB in total) so the specialist can review your case sooner. Keep passport details out of your first enquiry.' },
+  { group: 'Treatment planning', question: 'What information do I need for my first enquiry?', answer: 'Share your name, email, phone number with country code, country, preferred specialty and a short message. You can send your enquiry on WhatsApp or by email. If you have recent medical reports, share them with our team in the WhatsApp or email conversation so the specialist can review your case sooner. Keep passport details out of your first enquiry.' },
   { group: 'Patient assistance', question: 'What support can I request after treatment?', answer: 'Speak with your treating team about discharge instructions and follow-up. Where available, we can help coordinate appointments and practical arrangements before or after you return home.' },
 ];
 

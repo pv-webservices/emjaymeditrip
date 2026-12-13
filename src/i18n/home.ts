@@ -27,7 +27,7 @@ export type HomeContent = {
   treatments: { eyebrow: string; title: string; text: string; viewAll: string; helpTitle: string; helpText: string; askWhatsapp: string; askEmail: string; emailSubject: string };
   journey: { eyebrow: string; title: string; titleEm: string; seeAll: string; step: string; steps: Item[] };
   care: { eyebrow: string; title: string; titleEm: string; lead: string; button: string; alt: string; figcaption: string };
-  hospitals: { alt: string; eyebrow: string; title: string; titleEm: string; lead: string; criteria: Pair[]; logosAria: string; button: string };
+  hospitals: { alt: string; eyebrow: string; title: string; titleEm: string; lead: string; criteria: Pair[]; logosAria: string; button: string; doctorsButton: string };
   faq: { eyebrow: string; title: string; items: FaqItem[]; viewAll: string };
   contact: { alt: string; title: string; text: string; whatsapp: string; email: string };
 };
@@ -90,7 +90,7 @@ const en: HomeContent = {
       ['Facility and accreditation', 'Ask about current accreditation for the specific campus and its services.'],
       ['Location and logistics', 'Weigh appointment availability, travel, accommodation and companion needs.'],
     ],
-    logosAria: 'Leading hospitals in our network', button: 'Explore hospitals & doctors',
+    logosAria: 'Leading hospitals in our network', button: 'Explore hospitals', doctorsButton: 'Find a doctor',
   },
   faq: { eyebrow: 'FAQ', title: 'Common questions', items: faqs.slice(0, 4), viewAll: 'View all FAQs' },
   contact: {
@@ -175,14 +175,14 @@ const ar: HomeContent = {
       ['المنشأة والاعتماد', 'استفسر عن الاعتماد الحالي للفرع المحدد وخدماته.'],
       ['الموقع والترتيبات', 'وازن بين توفر المواعيد والسفر والإقامة واحتياجات المرافقين.'],
     ],
-    logosAria: 'مستشفيات رائدة ضمن شبكتنا', button: 'استكشف المستشفيات والأطباء',
+    logosAria: 'مستشفيات رائدة ضمن شبكتنا', button: 'استكشف المستشفيات', doctorsButton: 'ابحث عن طبيب',
   },
   faq: {
     eyebrow: 'الأسئلة الشائعة', title: 'أسئلة متكررة', viewAll: 'عرض كل الأسئلة الشائعة',
     items: [
       { question: 'كيف أطلب رأياً طبياً؟', answer: 'املأ نموذج الاستشارة الطبية المجانية أدناه أو تواصل مع فريقنا. شاركنا بيانات التواصل وبلدك والتخصص المطلوب ووصفاً موجزاً للدعم الذي تحتاجه.', link: ['#enquiry', 'نموذج الاستشارة المجانية'] },
       { question: 'هل يمكنني معرفة تكلفة العلاج قبل السفر؟', answer: 'يمكننا المساعدة في طلب تقدير مبدئي من المستشفى. اسأل عمّا يشمله التقدير، وضع في اعتبارك أنه قد يتغيّر إذا اختلف التقييم أو الفحوصات أو خطة العلاج بعد وصولك.' },
-      { question: 'كيف تساعدونني في اختيار المستشفى؟', answer: 'نناقش معك التخصص والموقع المفضّل واحتياجاتك العملية، ونساعدك على الاستفسار عن فريق الرعاية المناسب والاعتمادات المعمول بها وتوفر المواعيد.', link: ['/hospitals-and-doctors', 'المستشفيات والأطباء'] },
+      { question: 'كيف تساعدونني في اختيار المستشفى؟', answer: 'نناقش معك التخصص والموقع المفضّل واحتياجاتك العملية، ونساعدك على الاستفسار عن فريق الرعاية المناسب والاعتمادات المعمول بها وتوفر المواعيد.', link: ['/hospitals', 'المستشفيات'] },
       { question: 'هل تساعدون في ترتيبات السفر؟', answer: 'يمكننا المساعدة في تنسيق الاستقبال من المطار والإقامة والتنقل المحلي حول مواعيدك. تحقّق من متطلبات السفر والدخول لدى الجهات المختصة قبل الحجز.', link: ['/patient-services', 'خدمات المرضى الدوليين'] },
     ],
   },
@@ -268,14 +268,14 @@ const ru: HomeContent = {
       ['Клиника и аккредитация', 'Уточняйте актуальную аккредитацию конкретного филиала и его услуг.'],
       ['Расположение и логистика', 'Учитываем сроки записи, дорогу, проживание и потребности сопровождающих.'],
     ],
-    logosAria: 'Ведущие клиники нашей сети', button: 'Клиники и врачи',
+    logosAria: 'Ведущие клиники нашей сети', button: 'Все клиники', doctorsButton: 'Найти врача',
   },
   faq: {
     eyebrow: 'Вопросы и ответы', title: 'Частые вопросы', viewAll: 'Все вопросы и ответы',
     items: [
       { question: 'Как получить заключение врача?', answer: 'Заполните форму бесплатной консультации ниже или свяжитесь с нашей командой. Укажите контактные данные, страну, нужное направление и кратко опишите, какая помощь вам требуется.', link: ['#enquiry', 'Форма заявки'] },
       { question: 'Можно ли узнать стоимость лечения до поездки?', answer: 'Мы поможем запросить у клиники предварительную смету. Уточните, что в неё входит, и учитывайте, что она может измениться после обследования, анализов или пересмотра плана лечения на месте.' },
-      { question: 'Как вы помогаете выбрать клинику?', answer: 'Мы обсуждаем нужное направление, предпочтительный город и ваши практические потребности, помогаем узнать о профильной команде врачей, аккредитации и сроках записи.', link: ['/hospitals-and-doctors', 'Клиники и врачи'] },
+      { question: 'Как вы помогаете выбрать клинику?', answer: 'Мы обсуждаем нужное направление, предпочтительный город и ваши практические потребности, помогаем узнать о профильной команде врачей, аккредитации и сроках записи.', link: ['/hospitals', 'Клиники'] },
       { question: 'Помогаете ли вы с организацией поездки?', answer: 'Мы поможем организовать встречу в аэропорту, проживание и транспорт к месту приёма. Перед бронированием уточните визовые и въездные требования в компетентных органах.', link: ['/patient-services', 'Услуги для иностранных пациентов'] },
     ],
   },

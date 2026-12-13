@@ -281,6 +281,10 @@ img.focus-top { object-position: 50% 6%; }
   .nav-actions { margin-left: 0; }
   .menu-toggle, .nav-call { display: none; }
 }
+/* Set by src/scripts/site.ts when translated labels make the desktop menu too wide. */
+.site-header.is-compact .site-nav { display: none; }
+.site-header.is-compact .nav-actions { margin-inline-start: auto; }
+.site-header.is-compact .menu-toggle { display: inline-grid; }
 @media (min-width: 1320px) and (max-width: 1440px) {
   .navbar { gap: .6rem; }
   .nav-link { padding-inline: .6rem; font-size: .95rem; }
@@ -593,14 +597,6 @@ body > .skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-fram
 .social-links--topbar a.social-brand { width: 28px; height: 28px; }
 .social-links--topbar a.social-brand img { width: 14px; height: 14px; }
 @media (max-width: 899px) { .social-links--topbar a.social-brand { width: 32px; height: 32px; } .social-links--topbar a.social-brand img { width: 15px; height: 15px; } }
-
-/* ---------- Enquiry form: file attachments ---------- */
-.enquiry-form .file-field input[type='file'] { padding: .7rem .8rem; border-style: dashed; background: var(--paper, #f7f9f8); font: 500 .9rem/1.4 var(--sans); cursor: pointer; }
-.enquiry-form .file-field input[type='file']::file-selector-button {
-  margin-inline-end: .8rem; padding: .45rem .9rem; border: 0; border-radius: 999px;
-  background: var(--ink); color: var(--white); font: 700 .85rem/1.2 var(--sans); cursor: pointer;
-}
-.enquiry-form .file-hint { flex: 1 1 100%; color: var(--muted); font-size: .82rem; font-weight: 500; }
 
 /* ---------- Arabic (/ar) and Russian (/ru) homepages ---------- */
 /* Latin text keeps the site fonts; Arabic letters fall back to Noto Naskh Arabic, glyph by glyph. */
